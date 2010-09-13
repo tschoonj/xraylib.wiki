@@ -1,18 +1,19 @@
 h1. Welcome to the xraylib wiki!
 
 
-The best source of information is the paper A. Brunetti, M. Sanchez del Rio, B. Golosio, A. Simionovici and A. Somogyi, "A library for X-ray matter interaction cross sections for X-ray fluorescence applications",  "Spectrochimica Acta B 59 (2004) 1725-1731":http://dx.doi.org/10.1016/j.sab.2004.03.014
-
-
 h2. Introduction
 
-Quantitative estimate of elemental composition by spectroscopic and imaging techniques using X-ray fluorescence requires the availability of accurate data of X-ray interaction with matter. Although a wide number of computer codes and data sets are reported in literature, none of them is presented in the form of freely available library functions which can be easily included in software applications for X-ray fluorescence. This work presents a compilation of data sets from different published works and an xraylib interface in the form of callable functions. Although the target applications are on X-ray fluorescence, cross sections of interactions like photoionization, coherent scattering and Compton scattering, as well as form factors and anomalous scattering functions, are also available. (taken from the aforementioned paper)
+Quantitative estimate of elemental composition by spectroscopic and imaging techniques using X-ray fluorescence requires the availability of accurate data of X-ray interaction with matter. Although a wide number of computer codes and data sets are reported in literature, none of them is presented in the form of freely available library functions which can be easily included in software applications for X-ray fluorescence. This work presents a compilation of data sets from different published works and an xraylib interface in the form of callable functions. Although the target applications are on X-ray fluorescence, cross sections of interactions like photoionization, coherent scattering and Compton scattering, as well as form factors and anomalous scattering functions, are also available.
+
+A paper was published concerning __xraylib__  by A. Brunetti, M. Sanchez del Rio, B. Golosio, A. Simionovici and A. Somogyi, "A library for X-ray matter interaction cross sections for X-ray fluorescence applications",  "Spectrochimica Acta B 59 (2004) 1725-1731":http://dx.doi.org/10.1016/j.sab.2004.03.014
+
+You are kindly requested to include this paper in the reference list of your published work when you would decide to use __xraylib__ for scientific purposes.
 
 h2. Features
 
-__xraylib__ provides access to some of the most respected databases of physical data in the field of x-rays. The core of __xraylib__ is a library, written in ANSI C, containing over 40 functions to be used to retrieve data from these databases. This C library can be directly linked with any program written in C, C++ or Objective-C. Furthermore, the __xraylib__ package contains bindings to several popular programming languages: Fortran 2003, Perl, Python and IDL, as well as a command-line utility which can be used as a pocket-calculator.
+__xraylib__ provides access to some of the most respected databases of physical data in the field of x-rays. The core of __xraylib__ is a library, written in ANSI C, containing over 40 functions to be used to retrieve data from these databases. This C library can be directly linked with any program written in C, C++ or Objective-C. Furthermore, the __xraylib__ package contains bindings to several popular programming languages: Fortran 2003, Perl, Python, Java and IDL, as well as a command-line utility which can be used as a pocket-calculator.
 
-The source code is known to compile and run on the following platforms: Linux, Mac OS X, Solaris and Windows (cygwin). It is very likely that __xraylib__ will also work on other platforms: we would be grateful if you would report your successes in this regard. Please note that not all of the bindings are currently working on all platforms.
+The source code is known to compile and run on the following platforms: Linux, Mac OS X, Solaris, FreeBSD and Windows (cygwin). It is very likely that __xraylib__ will also work on other platforms: we would be grateful if you would report your successes in this regard. Please note that not all of the bindings are currently working on all platforms.
 
 h2. Installation instructions
 
@@ -51,8 +52,11 @@ bq. @su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key.noarch.rpm'@
 
 The __xraylib__ packages themselves can then be downloaded using yum:
 
-bq. @su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran'@
+bq. @su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl'@
 
+Updates can be installed in a similar way:
+
+bq. @su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl'@
 
 h2. Using the C library
 
@@ -97,6 +101,14 @@ To use the IDL bindings, update the IDL_PATH and IDL_DLM_PATH environment variab
 bq. @@xraylib@
 
 to your IDL scripts or your IDL startup script (recommended).
+
+h3. Java
+
+To load the xraylib bindings at runtime, include the line
+
+bq. @System.loadLibrary("xraylib");@
+
+in your java code. You may have to update the CLASSPATH environment variable to make sure that it points to the location of the xraylib class variables at compile- and runtime.
 
 h2. Command-line utility
 
