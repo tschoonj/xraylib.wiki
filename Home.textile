@@ -13,15 +13,51 @@ Quantitative estimate of elemental composition by spectroscopic and imaging tech
 
 h2. Installation instructions
 
+__xraylib__ will for now only be distributed through the source code which has to compiled by the user. There are no pre-compiled libraries available at this time. The installation occurs by means of an interactive shell script which will prompt the user which components of the library to install. The only obligatory component is the C shared library. Optional are the IDL, Fortran 2003, C++, Perl, Octave/Matlab and Python bindings. The optional components are, however, not available for all platforms. The following table summarizes the support for the three major platforms:
+
+|\2/2=. __xraylib__ bindings|\6=. *Languages*|
+|  IDL  |  Fortran 2003  | C++  | Perl | Octave/Matlab | Python|
+|/3=. *Platforms*|Linux|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok[1]|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok|
+|Mac OS X|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok[1]|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok|={background-color:grey;color=black}.?|={background-color:red;color=black}.no|
+|Windows|={background-color:grey;color=black}.?|={background-color:grey;color=black}.?|={background-color:grey;color=black}.?|={background-color:grey;color=black}.?|={background-color:grey;color=black}.?|={background-color:grey;color=black}.?|
+
+See further for more specific instructions on how to make use of these bindings in your software.
+
+fn1. Fortran compiler must support F2003 C interoperability features. Compilers known to work are gfortran 4.3, Intel Fortran 10.0 and g95
+
 h3. Linux
+
+Prerequisites: glibc headers and the gcc compiler. These can be installed on distros using an rpm based package manager with:
+
+bq. @yum install glibc-headers gcc@
+
+To install the package itself, follow these steps:
+
+# Download the source code
+# Unpack the archive:
+
+bq. @tar xvfz xraylib_vx.y.tgz@
+
+# cd to the directory:
+
+bq. @cd xraylib_vx.y@
+
+# Run the installer, answer the questions and follow the instructions that appear at the end:
+
+bq. @./install.sh@
+
+The default installation location will be $HOME/.xraylib If you would like to perform a system wide installation (in /usr/local), have a look at the install2local.sh file in the package.
 
 h3. Mac OS X
 
+Prerequisites: glibc-headers and gcc compiler. The easiest way to obtain these is by installing xcode.
+The installation steps of the __xraylib__ package on the Mac platform are identical to the steps for linux.
+
 h3. Windows
 
-h2. Using the C shared library
+Compiling xraylib is unknown to work on Windows. It should though, as the code contains only calls to standard libc functions. Feel free to try it, and let us know if you are successful.
 
-h2. Available routines
+h2. Using the C shared library
 
 h2. Bindings to other languages
 
@@ -34,6 +70,8 @@ h3. Perl
 h3. IDL
 
 h3. Octave/Matlab
+
+h2. Available routines
 
 h2. References
 
