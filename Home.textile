@@ -127,11 +127,195 @@ Help can be requested:
 
 bq. @xraylib -h@
 
+h2. Available routines
+
+h3. Atomic weight
+
+@float AtomicWeight(int Z)@
+
+Given an element Z, returns its atomic weight
+
+h3. Cross sections
+
+@float CS_Total(int Z, float E)@
+@float CS_Photo(int Z, float E)@
+@float CS_Rayl(int Z, float E)@
+@float CS_Compt(int Z, float E)@
+
+Given an element Z and an energy E (expressed in keV), these functions will return respectively the total absorption cross section, the photoionization cross section, the Rayleigh scattering cross section and the Compton scattering cross section, expressed in cm2/g.
+
+@float CSb_Total(int Z, float E)@
+@float CSb_Photo(int Z, float E)@
+@float CSb_Rayl(int Z, float E)@
+@float CSb_Compt(int Z, float E)@
+
+Identical to the last four functions, but the cross section is returned expressed in barn/atom.
+
+@float CS_KN(float E)@
+
+Given an energy E (expressed in keV), returns the Total Klein-Nishina cross section expressed in barn.
+
+@float CS_Photo_Partial(int Z, int shell, float E)@
+
+Given an element Z, shelltype shell (xraylib macro) and energy E (expressed in keV), returns the partial photoionization cross section expressed in cm2/g.
+
+@float CSb_Photo_Partial(int Z, int shell, float E)@
+
+Identical to the last function, but the cross section is returned in barn/electron.
+
+@float CS_Total_Kissel(int Z, float E)@
+@float CSb_Total_Kissel(int Z, float E)@
+
+Identical to CS_Total and CSb_Total, but the photoionization contribution is calculated using the Kissel cross sections.
+
+@float CS_Total_CP(const char compound[], float E)@
+@float CS_Photo_CP(const char compound[], float E)@
+@float CS_Rayl_CP(const char compound[], float E)@
+@float CS_Compt_CP(const char compound[], float E)@
+@float CSb_Total_CP(const char compound[], float E)@
+@float CSb_Photo_CP(const char compound[], float E)@
+@float CSb_Rayl_CP(const char compound[], float E)@
+@float CSb_Compt_CP(const char compound[], float E)@
+@float CS_Total_Kissel_CP(const char compound[], float E)@
+@float CSb_Total_Kissel_CP(const char compound[], float E)@
+
+Identical to the earlier mentioned functions, but require a chemical formula as first argument.
+
+h3. Unpolarized differential scattering cross sections
+
+@float DCS_Thoms(float theta)@
+
+Given a scattering polar angle theta (expressed in rad), returns the Thomson differential cross section expressed in barn.
+
+@float DCS_KN(float E, float theta)@
+
+Given an energy E (expressed in keV) and a scattering polar angle theta (expressed in rad), returns the Klein-Nishina differential scattering cross section expressed in barn.
+
+@float DCS_Rayl(int Z, float E, float theta)@
+@float DCS_Compt(int Z, float E, float theta)@
+
+Given an element Z, energy E (expressed in keV) and a scattering polar angle theta (expressed in rad), returns respectively the differential Rayleigh and the differential Compton scattering cross section expressed in cm2/g/sterad.
+
+@float DCSb_Rayl(int Z, float E, float theta)@
+@float DCSb_Compt(int Z, float E, float theta)@
+
+Identical to the last two functions, but the cross section is returned expressed in barn/atom/sterad.
+
+@float DCS_Rayl_CP(const char compound[], float E, float theta)@
+@float DCS_Compt_CP(const char compound[], float E, float theta)@
+@float DCSb_Rayl_CP(const char compound[], float E, float theta)@
+@float DCSb_Compt_CP(const char compound[], float E, float theta)@
+
+Identical to the earlier mentioned functions, but these require a chemical compound as first argument.
+
+h3. Polarized differential scattering cross sections
+
+@float DCSP_Thoms(float theta, float phi)@
+
+Given a scattering polar angle theta (expressed in rad) and scattering azimuthal angle phi (expressed in rad), returns the Thomson differential cross section for a polarized beam expressed in barn.
+
+@float DCSP_KN(float E, float theta, float phi)@
+
+Given an energy E (expressed in keV), a scattering polar angle theta (expressed in rad) and scattering azimuthal angle phi (expressed in rad), returns the Klein-Nishina differential cross section for a polarized beam expressed in barn.
+
+@float DCSP_Rayl(int Z, float E, float theta, float phi)@
+@float DCSP_Compt(int Z, float E, float theta, float phi)@
+
+Given an element E, an energy E (expressed in keV), a scattering polar angle theta (expressed in rad) and scattering azimuthal angle phi (expressed in rad), returns respectively the Rayleigh differential and Compton differential cross sections for a polarized beam expressed in cm2/g/sterad.
+
+@float DCSPb_Rayl(int Z, float E, float theta, float phi)@
+@float DCSPb_Compt(int Z, float E, float theta, float phi)@
+
+Identical to the last two functions, but the cross section is returned expressed in barn/atom/sterad.
+
+@float DCSP_Rayl_CP(const char compound[], float E, float theta, float phi)@
+@float DCSP_Compt_CP(const char compound[], float E, float theta, float phi)@
+@float DCSPb_Rayl_CP(const char compound[], float E, float theta, float phi)@
+@float DCSPb_Compt_CP(const char compound[], float E, float theta, float phi)@
+
+Identical to the earlier mentioned functions, but these require a chemical compound as first argument.
+
+h3. Scattering factors
+
+@float  FF_Rayl(int Z, float q)@
+
+Given an element Z and a momentum transfer q, returns the atomic form factor for Rayleigh scattering.
+
+@float  SF_Compt(int Z, float q)@
+
+Given an element Z and a momentum transfer q, returns the incoherent scattering function for Compton scattering.
+
+@float  MomentTransf(float E, float theta)@
+
+Given an energy E (expressed in keV) and a scattering polar angle theta (expressed in rad), returns the momentum transfer for X-ray photon scattering expressed in Angstrom-1.
+
+@float Fi(int Z, float E)@
+@float Fii(int Z, float E)@
+
+Given an element Z and and energy E, returns respectively the anomalous scattering factors Fi and Fii.
+
+h3. X-ray fluorescent line energy
+
+@float LineEnergy(int Z, int line)@
+
+Given an element Z and linetype line (xraylib macro), returns the line energy of the requested line expressed in keV.
+
+h3. Fluorescence yield
+
+@float  FluorYield(int Z, int shell)@
+
+Given an element Z and shelltype shell (xraylib macro), returns the corresponding fluorescence yield (dimensionless quantity).
+
+h3. Coster-Kronig transition probability
+
+@float  CosKronTransProb(int Z, int trans)@
+
+Given an element Z and transition type trans (xraylib macro), returns the corresponding Coster-Kronig transition probability.
+
+h3. Absorption edge energy
+
+@float EdgeEnergy(int Z, int shell)@
+
+Given an element Z and shelltype shell (xraylib macro), returns the absorption edge energy expressed in keV.
+
+h3. Jump factor
+
+@float  JumpFactor(int Z, int shell)@
+
+Given an element Z and shelltype shell (xraylib macro), returns the jump factor.
+
+h3. XRF cross sections
+
+@float CS_FluorLine(int Z, int line, float E)@
+
+Given an element Z, a linetype line (xraylib macro) and an energy E (expressed in keV), returns the XRF cross section expressed in cm2/g
+
+@float CSb_FluorLine(int Z, int line, float E)@
+
+Identical to the latter, but returns the cross section expressed in barn/atom.
+
+h3. Fractional radiative rate
+
+@float RadRate(int Z, int line)@
+
+Given an element Z and a linetype line (xraylib macro), returns the radiative rate.
+
+h3. Compton energy
+
+@float ComptonEnergy(float E0, float theta)@
+
+Given an initial photon energy E0 (expressed in keV) and a scattering polar angle theta (expressed in rad), returns the photon energy after Compton scattering.
+
+h3. Refractive index
+
+@float Refractive_Index_Re(const char compound[], float E, float density)@
+@float Refractive_Index_Im(const char compound[], float E, float density)@
+
+Given a  chemical formula, energy E (expressed in keV) and a density (expressed in g/cm3), return respectively the real and imaginary parts of the refractive index.
+
 h2. Examples
 
 Examples demonstrating the usage of the C library and the bindings can be found in the example folder of the __xraylib__ package. These examples will be compiled and executed when @make check@ is invoked after @make@ during the installation.
-
-h2. Available routines
 
 h2. References
 
