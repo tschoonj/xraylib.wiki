@@ -19,6 +19,8 @@ h3. Mac OS X
 
 h3. Windows
 
+h2. Using the C shared library
+
 h2. Available routines
 
 h2. Bindings to other languages
