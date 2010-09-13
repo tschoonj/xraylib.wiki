@@ -1,7 +1,5 @@
 h1. Welcome to the xraylib wiki!
 
-You can download the latest version of __xraylib__ by going to the "Downloads":http://github.com/tschoonj/xraylib/downloads tab.
-
 
 The best source of information is the paper A. Brunetti, M. Sanchez del Rio, B. Golosio, A. Simionovici and A. Somogyi, "A library for X-ray matter interaction cross sections for X-ray fluorescence applications",  "Spectrochimica Acta B 59 (2004) 1725-1731":http://dx.doi.org/10.1016/j.sab.2004.03.014
 
@@ -17,6 +15,9 @@ __xraylib__ provides access to some of the most respected databases of physical 
 The source code is known to compile and run on the following platforms: Linux, Mac OS X, Solaris and Windows (cygwin). It is very likely that __xraylib__ will also work on other platforms: we would be grateful if you would report your successes in this regard. Please note that not all of the bindings are currently working on all platforms.
 
 h2. Installation instructions
+
+You can download the latest version of __xraylib__ by going to the "Downloads":http://github.com/tschoonj/xraylib/downloads tab.
+I would advise NOT to download the tagged version, since this version does not come with the configure file[1].
 
 The main distribution channel of xraylib is through the source code. The user is expected to download the tarball and compile the software. This is accomplished in the following manner:
 
@@ -99,7 +100,7 @@ h2. Command-line utility
 
 The command-line utility called @xraylib@ will be installed in the bin subfolder of the requested installation path (default: /usr/local/bin). If your shell does not pick this up after the installation, update your PATH environment variable accordingly.
 
-A example of usage (fluorescence line energy of Ca-Kalpha):
+An example of usage (fluorescence line energy of Ca-Kalpha):
 
 bq. @xraylib "LineEnergy(20,KA_LINE)"@
 
@@ -122,3 +123,5 @@ The __xraylib__ source code is distributed under the BSD license.
 
 
 I will try to add more information when possible...
+
+fn1. It is still possible though do compile the software based on this package, if you run @autoreconf -i@ after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!!).
