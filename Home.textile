@@ -21,9 +21,11 @@ I would advise NOT to download the tagged version, since this version does not c
 
 The main distribution channel of xraylib is through the source code. The user is expected to download the tarball and compile the software. This is accomplished in the following manner:
 
-bq. @tar xvfz xraylib-version.tar.gz@
+bq. @gunzip xraylib-version.tar.gz@
 
-bq. @cd xraylib-version.tar.gz@
+bq. @tar xvf xraylib-version.tar@
+
+bq. @cd xraylib-version@
 
 bq. @./configure@
 
@@ -122,6 +124,4 @@ The __xraylib__ source code is distributed under the BSD license.
 
 
 
-I will try to add more information when possible...
-
-fn1. It is still possible though do compile the software based on this package, if you run @autoreconf -i@ after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!!).
+fn1. It is still possible though to compile the software based on this package, if you run @autoreconf -i@ after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!!).
