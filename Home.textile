@@ -1,9 +1,40 @@
 h1. Welcome to the xraylib wiki!
 
-You can download the latest version of xraylib by going to the "Downloads" tab.
+You can download the latest version of __xraylib__ by going to the "Downloads" tab.
 
 
 For now, the best source of information would be the paper A. Brunetti, M. Sanchez del Rio, B. Golosio, A. Simionovici and A. Somogyi, "A library for X-ray matter interaction cross sections for X-ray fluorescence applications",  "Spectrochimica Acta B 59 (2004) 1725-1731":http://dx.doi.org/10.1016/j.sab.2004.03.014
+
+There are also a number of files in the doc folder of the package which can be useful.
+
+h2. Introduction
+
+Quantitative estimate of elemental composition by spectroscopic and imaging techniques using X-ray fluorescence requires the availability of accurate data of X-ray interaction with matter. Although a wide number of computer codes and data sets are reported in literature, none of them is presented in the form of freely available library functions which can be easily included in software applications for X-ray fluorescence. This work presents a compilation of data sets from different published works and an xraylib interface in the form of callable functions. Although the target applications are on X-ray fluorescence, cross sections of interactions like photoionization, coherent scattering and Compton scattering, as well as form factors and anomalous scattering functions, are also available. (taken from the aforementioned paper)
+
+h2. Installation instructions
+
+h3. Linux
+
+h3. Mac OS X
+
+h3. Windows
+
+h2. Available routines
+
+h2. Bindings to other languages
+
+h3. Fortran
+
+h3. Python
+
+h3. Perl
+
+h3. IDL
+
+h3. Octave/Matlab
+
+h2. References
+
 
 
 
