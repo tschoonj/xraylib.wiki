@@ -3,79 +3,119 @@ h1. Welcome to the xraylib wiki!
 You can download the latest version of __xraylib__ by going to the "Downloads":http://github.com/tschoonj/xraylib/downloads tab.
 
 
-For now, the best source of information would be the paper A. Brunetti, M. Sanchez del Rio, B. Golosio, A. Simionovici and A. Somogyi, "A library for X-ray matter interaction cross sections for X-ray fluorescence applications",  "Spectrochimica Acta B 59 (2004) 1725-1731":http://dx.doi.org/10.1016/j.sab.2004.03.014
+The best source of information is the paper A. Brunetti, M. Sanchez del Rio, B. Golosio, A. Simionovici and A. Somogyi, "A library for X-ray matter interaction cross sections for X-ray fluorescence applications",  "Spectrochimica Acta B 59 (2004) 1725-1731":http://dx.doi.org/10.1016/j.sab.2004.03.014
 
-There are also a number of files in the doc folder of the package which can be useful.
 
 h2. Introduction
 
 Quantitative estimate of elemental composition by spectroscopic and imaging techniques using X-ray fluorescence requires the availability of accurate data of X-ray interaction with matter. Although a wide number of computer codes and data sets are reported in literature, none of them is presented in the form of freely available library functions which can be easily included in software applications for X-ray fluorescence. This work presents a compilation of data sets from different published works and an xraylib interface in the form of callable functions. Although the target applications are on X-ray fluorescence, cross sections of interactions like photoionization, coherent scattering and Compton scattering, as well as form factors and anomalous scattering functions, are also available. (taken from the aforementioned paper)
 
+h2. Features
+
+__xraylib__ provides access to some of the most respected databases of physical data in the field of x-rays. The core of __xraylib__ is a library, written in ANSI C, containing over 40 functions to be used to retrieve data from these databases. This C library can be directly linked with any program written in C, C++ or Objective-C. Furthermore, the __xraylib__ package contains bindings to several popular programming languages: Fortran 2003, Perl, Python and IDL, as well as a command-line utility which can be used as a pocket-calculator.
+
+The source code is known to compile and run on the following platforms: Linux, Mac OS X, Solaris and Windows (cygwin). It is very likely that __xraylib__ will also work on other platforms: we would be grateful if you would report your successes in this regard. Please note that not all of the bindings are currently working on all platforms.
+
 h2. Installation instructions
 
-__xraylib__ will for now only be distributed through the source code which has to compiled by the user. There are no pre-compiled libraries available at this time. The installation occurs by means of an interactive shell script which will prompt the user which components of the library to install. The only obligatory component is the C shared library. Optional are the IDL, Fortran 2003, C++, Perl, Octave/Matlab and Python bindings. The optional components are, however, not available for all platforms. The following table summarizes the support for the three major platforms:
+The main distribution channel of xraylib is through the source code. The user is expected to download the tarball and compile the software. This is accomplished in the following manner:
 
-|\2/2=. __xraylib__ bindings|\6=. *Languages*|
-|  IDL  |  Fortran 2003  | C++  | Perl | Octave/Matlab | Python|
-|/3=. *Platforms*|Linux|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok[1]|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok|
-|Mac OS X|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok[1]|={background-color:green;color=black}.ok|={background-color:green;color=black}.ok|={background-color:grey;color=black}.?|={background-color:red;color=black}.no|
-|Windows|={background-color:grey;color=black}.?|={background-color:grey;color=black}.?|={background-color:grey;color=black}.?|={background-color:grey;color=black}.?|={background-color:grey;color=black}.?|={background-color:grey;color=black}.?|
+bq. @tar xvfz xraylib-version.tar.gz@
 
-See further for more specific instructions on how to make use of these bindings in your software.
+bq. @cd xraylib-version.tar.gz@
 
-fn1. Fortran compiler must support F2003 C interoperability features. Compilers known to work are gfortran 4.3, Intel Fortran 10.0 and g95
+bq. @./configure@
+
+bq. @make@
+
+Optional, but recommended is to check if the compilation went well:
+
+bq. @make check@
+
+Depending on the requested install location, it may be necessary to perform the installation as a user with administrative privileges
+
+bq. @make install@
+
+configure and make will try to build as many bindings as possible. If some of these would be considered as redundant, it is possible to disable their compilation using --disable-__binding__ options to configure. See ./configure --help for a list of all options. Keep in mind though that for the command-line utility to work, the python bindings are essential.
 
 h3. Linux
 
-Prerequisites: glibc headers and the gcc compiler. These can be installed on distros using an rpm based package manager with:
+To facilitate the installation on linux systems, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat, Ubuntu etc). The developers have built 64-bit RPM packages of __xraylib__ for the Fedora 10 and Fedora 11 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows:
 
-bq. @yum install glibc-headers gcc@
+bq. @su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key.noarch.rpm'@
 
-To install the package itself, follow these steps:
+The __xraylib__ packages themselves can then be downloaded using yum:
 
-# Download the source code
-# Unpack the archive:
+bq. @su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran'@
 
-bq. @tar xvfz xraylib_vx.y.tgz@
 
-# cd to the directory:
+h2. Using the C library
 
-bq. @cd xraylib_vx.y@
+The source code contains a pkg-config file that will facilitate the use of __xraylib__ in combination with your own software.
+For example, you can compile program.c as follows:
 
-# Run the installer, answer the questions and follow the instructions that appear at the end:
+bq. @gcc `pkg-config --cflags libxrl` program.c `pkg-config --libs libxrl`@
 
-bq. @./install.sh@
-
-The default installation location will be $HOME/.xraylib If you would like to perform a system wide installation (in /usr/local), have a look at the install2local.sh file in the package.
-
-h3. Mac OS X
-
-Prerequisites: glibc-headers and gcc compiler. The easiest way to obtain these is by installing xcode.
-The installation steps of the __xraylib__ package on the Mac platform are identical to the steps for linux.
-
-h3. Windows
-
-Compiling xraylib is unknown to work on Windows. It should though, as the code contains only calls to standard libc functions. Feel free to try it, and let us know if you are successful.
-
-h2. Using the C shared library
+This approach makes sure that the preprocessor finds the right headers and that the linker finds the library. Depending on the installation location of the library, it may be necessary to change the LD_LIBRARY_PATH and/or DYLD_LIBRARY_PATH environment variables. On linux systems it is also possible to add a file containing the __xraylib__ library location to the /etc/ld.so.conf.d directory and running ldconfig -a (as administrator) if linking errors appear at runtime.
 
 h2. Bindings to other languages
 
 h3. Fortran
 
+In order to compile the __xraylib__ Fortran bindings, it is necessary that the configure script finds a Fortran compiler on the system that supports the C interoperability features of the Fortran 2003 standard. Compilers known to do the job include: gfortran 4.3 (and newer), Intel Fortran (10.0 and newer), Sun Studio 12 (and newer) and g95 (minimal version unknown).
+
+Similar to the C library, it is possible to link in the Fortran bindings using a pkg-config file. Use the following syntax:
+
+bq. @gfortran `pkg-config --cflags libxrlf03` program.f90 `pkg-config --libs libxrlf03`@
+
+
 h3. Python
+
+To include the __xraylib__ python module in your own scripts add the following line:
+
+bq. @from _xraylib import *@
+
+Depending on the install location of __xraylib__, it may be necessary to adjust the PYTHONPATH environment variable.
 
 h3. Perl
 
+To include the __xraylib__ perl module in your own scripts add the following line:
+
+bq. @use xraylib;@
+
+Depending on the install location of __xraylib__, it may be necessary to adjust the PERL5LIB environment variable.
+
 h3. IDL
 
-h3. Octave/Matlab
+To use the IDL bindings, update the IDL_PATH and IDL_DLM_PATH environment variables to include ${prefix}/pro and ${prefix}/dlm respectively. If you want to take advantage of the xraylib constants, add the line 
+
+bq. @@xraylib@
+
+to your IDL scripts or your IDL startup script (recommended).
+
+h2. Command-line utility
+
+The command-line utility called @xraylib@ will be installed in the bin subfolder of the requested installation path (default: /usr/local/bin). If your shell does not pick this up after the installation, update your PATH environment variable accordingly.
+
+A example of usage (fluorescence line energy of Ca-Kalpha):
+
+bq. @xraylib "LineEnergy(20,KA_LINE)"@
+
+Help can be requested:
+
+bq. @xraylib -h@
+
+h2. Examples
+
+Examples demonstrating the usage of the C library and the bindings can be found in the example folder of the __xraylib__ package. These examples will be compiled and executed when @make check@ is invoked after @make@ during the installation.
 
 h2. Available routines
 
 h2. References
 
+h2. License information
 
+The __xraylib__ source code is distributed under the BSD license.
 
 
 
