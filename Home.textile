@@ -46,7 +46,7 @@ More information can be found in the README and INSTALL files that are included 
 
 h3. Linux
 
-To facilitate the installation on linux systems, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat, Ubuntu etc). The developers have built 64-bit RPM packages of __xraylib__ for the Fedora 10, Fedora 11 and Fedora 12 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows:
+To facilitate the installation on linux systems, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat, Ubuntu etc). The developers have built 64-bit RPM packages of __xraylib__ for the Fedora 10, Fedora 11, Fedora 12 and Fedora 13 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows:
 
 bq. @su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key.noarch.rpm'@
 
@@ -58,6 +58,11 @@ Updates can be installed in a similar way:
 
 bq. @su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl'@
 
+h3. Windows SDK
+
+We have created an xraylib SDK for the WIndows operating system. To install, download the xraylib-{version}-win32.exe file from the Downloads section and click on it twice to activate the installation wizard. This will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
+The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package.
+
 h2. Using the C library
 
 The source code contains a pkg-config file that will facilitate the use of __xraylib__ in combination with your own software.
@@ -65,13 +70,13 @@ For example, you can compile program.c as follows:
 
 bq. @gcc `pkg-config --cflags libxrl` program.c `pkg-config --libs libxrl`@
 
-This approach makes sure that the preprocessor finds the right headers and that the linker finds the library. Depending on the installation location of the library, it may be necessary to change the LD_LIBRARY_PATH and/or DYLD_LIBRARY_PATH environment variables. On linux systems it is also possible to add a file containing the __xraylib__ library location to the /etc/ld.so.conf.d directory and running ldconfig -a (as administrator) if linking errors appear at runtime.
+This approach makes sure that the preprocessor finds the right headers and that the linker finds the library. Depending on the installation location of the library, it may be necessary to change the LD_LIBRARY_PATH and/or DYLD_LIBRARY_PATH environment variables. On linux systems it is also possible to add a file containing the __xraylib__ library location to the /etc/ld.so.conf.d directory and running ldconfig (as administrator) if linking errors appear at runtime.
 
 h2. Bindings to other languages
 
 h3. Fortran
 
-In order to compile the __xraylib__ Fortran bindings, it is necessary that the configure script finds a Fortran compiler on the system that supports the C interoperability features of the Fortran 2003 standard. Compilers known to do the job include: gfortran 4.3 (and newer), Intel Fortran (10.0 and newer), Sun Studio 12 (and newer) and g95 (minimal version unknown).
+In order to compile the __xraylib__ Fortran bindings, it is necessary that the configure script finds a Fortran compiler on the system that supports the C interoperability features of the Fortran 2003 standard. Compilers known to do the job include: gfortran 4.3 (and newer), Intel Fortran (10.0 and newer) and Sun Studio 12 (and newer).
 
 Similar to the C library, it is possible to link in the Fortran bindings using a pkg-config file. Use the following syntax:
 
