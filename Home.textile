@@ -1,1 +1,11 @@
-Welcome to the xraylib wiki!
+h1. Welcome to the xraylib wiki!
+
+You can download the latest version of xraylib by going to the "Downloads" tab.
+
+
+For now, the best source of information would be the paper A. Brunetti, M. Sanchez del Rio, B. Golosio, A. Simionovici and A. Somogyi, "A library for X-ray matter interaction cross sections for X-ray fluorescence applications",  "Spectrochimica Acta B 59 (2004) 1725-1731":http://dx.doi.org/10.1016/j.sab.2004.03.014
+
+
+
+
+I will try to add more information when possible...
