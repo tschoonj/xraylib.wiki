@@ -11,7 +11,7 @@ You are kindly requested to include this paper in the reference list of your pub
 
 h2. Features
 
-__xraylib__ provides access to some of the most respected databases of physical data in the field of x-rays. The core of __xraylib__ is a library, written in ANSI C, containing over 40 functions to be used to retrieve data from these databases. This C library can be directly linked with any program written in C, C++ or Objective-C. Furthermore, the __xraylib__ package contains bindings to several popular programming languages: Fortran 2003, Perl, Python, Java and IDL, as well as a command-line utility which can be used as a pocket-calculator.
+__xraylib__ provides access to some of the most respected databases of physical data in the field of x-rays. The core of __xraylib__ is a library, written in ANSI C, containing over 40 functions to be used to retrieve data from these databases. This C library can be directly linked with any program written in C, C++ or Objective-C. Furthermore, the __xraylib__ package contains bindings to several popular programming languages: Fortran 2003, Perl, Python, Java, IDL and .NET, as well as a command-line utility which can be used as a pocket-calculator.
 
 The source code is known to compile and run on the following platforms: Linux, Mac OS X, Solaris, FreeBSD and Windows (cygwin). It is very likely that __xraylib__ will also work on other platforms: we would be grateful if you would report your successes in this regard. Please note that not all of the bindings are currently working on all platforms.
 
@@ -60,10 +60,20 @@ bq. @su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xray
 
 h3. Windows SDK
 
-We have created an xraylib SDK for the WIndows operating system. To install, download the xraylib-{version}-win32.exe file from the Downloads section and click on it twice to activate the installation wizard. This will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
-The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package.
+We have created an xraylib SDK for the Windows operating system. To install, download the xraylib-{version}-win32.exe file from the Downloads section and click on it twice to activate the installation wizard. This will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
 
-h2. Using the C library
+The SDK also contains bindings for IDL and Python (versions 2.6, 2.7 and 3.1), as well as bindings for the .NET framework.
+The IDL_PATH and IDL_DLM_PATH environment variables will be set correctly during installation making the bindings immediately available to the user. This is not true however, for the Python bindings: the user is requested to set the PYTHONPATH manually. It should point to the __xraylib__ Python folder as well as the __xraylib°° Pythonx.y folder corresponding with the installed Python interpreter.
+
+The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package, as well as some advice on how to use it. The Visual C++ 2008 and 2010 Redistributable libraries will be installed if necessary.
+
+h3. Windows command-line utility
+
+With the release of version 2.14.0, a special version of the __xraylib__ command-line utility was created for the Windows platform. The installer xraylib-{version}-win32-cli.exe can be found in the Downloads section. It will install the executable xraylib.exe, as well as some auxiliary files and the Visual C++ 2008 Redistributable libraries (if necessary). This executable was constructed using "py2exe":www.py2exe.org and contains the __xraylib__ dll, Python bindings and scripts as well as the Python interpreter version 2.7
+
+After the installation, typing in: xraylib.exe at the command prompt will launch the application. The PATH environment variable should pick it up.
+
+h2. Using the C library (*NIX only)
 
 The source code contains a pkg-config file that will facilitate the use of __xraylib__ in combination with your own software.
 For example, you can compile program.c as follows:
@@ -72,7 +82,7 @@ bq. @gcc `pkg-config --cflags libxrl` program.c `pkg-config --libs libxrl`@
 
 This approach makes sure that the preprocessor finds the right headers and that the linker finds the library. Depending on the installation location of the library, it may be necessary to change the LD_LIBRARY_PATH and/or DYLD_LIBRARY_PATH environment variables. On linux systems it is also possible to add a file containing the __xraylib__ library location to the /etc/ld.so.conf.d directory and running ldconfig (as administrator) if linking errors appear at runtime.
 
-h2. Bindings to other languages
+h2. Bindings to other languages (*NIX only)
 
 h3. Fortran
 
@@ -312,6 +322,23 @@ h3. Refractive index
 @float Refractive_Index_Im(const char compound[], float E, float density)@
 
 Given a  chemical formula, energy E (expressed in keV) and a density (expressed in g/cm3), return respectively the real and imaginary parts of the refractive index.
+
+h3. Compton profiles
+
+@float ComptonProfile(int Z, float pz)@
+
+Given an element Z and a momentum pz, returns the Compton scattering profile.
+
+@float ComptonProfile_Partial(int Z, int shell, float pz)@
+
+Given an element Z, a shelltype shell (xraylib macro) and a momentum pz, returns the subshell Compton scattering profile.
+
+h3. Electronic configuration
+
+@float ElectronConfig(int Z, int shell)@
+
+Given an element Z and a shelltype shell (xraylib macro), returns the number of electrons the shell possesses.
+
 
 h2. Examples
 
