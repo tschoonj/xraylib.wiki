@@ -58,6 +58,19 @@ Updates can be installed in a similar way:
 
 bq. @su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl'@
 
+h3. Mac OS X
+
+The easiest way to install __xraylib__ on Mac OS X is through [[Macports|http://www.macports.org/]].
+Launch a Terminal and type in:
+
+bq. @sudo port install xraylib@
+
+which will install xraylib along with its python bindings. It is also possible to install the fortran, perl and java bindings in this manner. Check out the different possibilities by invoking the variants option:
+
+bq. @sudo port variants xraylib@
+
+
+
 h3. Windows SDK
 
 We have created an xraylib SDK for the Windows operating system. To install, download the xraylib-{version}-win32.exe file from the Downloads section and click on it twice to activate the installation wizard. This will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
