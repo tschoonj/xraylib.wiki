@@ -13,7 +13,7 @@ h2. Features
 
 __xraylib__ provides access to some of the most respected databases of physical data in the field of x-rays. The core of __xraylib__ is a library, written in ANSI C, containing over 40 functions to be used to retrieve data from these databases. This C library can be directly linked with any program written in C, C++ or Objective-C. Furthermore, the __xraylib__ package contains bindings to several popular programming languages: Fortran 2003, Perl, Python, Java, IDL and .NET, as well as a command-line utility which can be used as a pocket-calculator.
 
-The source code is known to compile and run on the following platforms: Linux, Mac OS X, Solaris, FreeBSD and Windows (cygwin). It is very likely that __xraylib__ will also work on other platforms: we would be grateful if you would report your successes in this regard. Please note that not all of the bindings are currently working on all platforms.
+The source code is known to compile and run on the following platforms: Linux, Mac OS X, Solaris, FreeBSD and Windows. It is very likely that __xraylib__ will also work on other platforms: we would be grateful if you would report your successes in this regard. Please note that not all of the bindings are currently working on all platforms.
 
 h2. Installation instructions
 
@@ -46,7 +46,7 @@ More information can be found in the README and INSTALL files that are included 
 
 h3. Linux
 
-To facilitate the installation on linux systems, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat, Ubuntu etc). The developers have built 64-bit RPM packages of __xraylib__ for the Fedora 10, Fedora 11, Fedora 12, Fedora 13 and Fedora 14 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows:
+To facilitate the installation on linux systems, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat, Ubuntu etc). The developers have built 64-bit RPM packages of __xraylib__ for the Fedora 10, Fedora 11, Fedora 12, Fedora 13, Fedora 14 and Fedora 15distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows:
 
 bq. @su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key.noarch.rpm'@
 
@@ -110,7 +110,7 @@ h3. Python
 
 To include the __xraylib__ python module in your own scripts add the following line:
 
-bq. @from _xraylib import *@
+bq. @import _xraylib@
 
 Depending on the install location of __xraylib__, it may be necessary to adjust the PYTHONPATH environment variable.
 
@@ -315,13 +315,42 @@ Given an element Z, a linetype line (xraylib macro) and an energy E (expressed i
 
 @float CSb_FluorLine(int Z, int line, float E)@
 
-Identical to the latter, but returns the cross section expressed in barn/atom.
+Identical to the latter, but returns the cross section expressed in barn/atom. The last two functions calculate the XRF cross sections assuming the jump factor approximation. We offer also XRF cross sections calculated using the partial photoelectric effect cross sections calculated by Kissel et al. The corresponding functions are:
+
+@float CS_FluorLine_Kissel(int Z, int line, float E)@
+@float CSb_FluorLine_Kissel(int Z, int line, float E)@
+
+Recently we also introduced XRF cross sections that take into account cascade effects, both those coming from radiative transitions and those from non-radiative transitions (Auger):
+
+@float CS_FluorLine_Kissel_Cascade(int Z, int line, float E)@
+@float CSb_FluorLine_Kissel_Cascade(int Z, int line, float E)@
+@float CS_FluorLine_Kissel_Nonradiative_Cascade(int Z, int line, float E)@
+@float CSb_FluorLine_Kissel_Nonradiative_Cascade(int Z, int line, float E)@
+@float CS_FluorLine_Kissel_Radiative_Cascade(int Z, int line, float E)@
+@float CSb_FluorLine_Kissel_Radiative_Cascade(int Z, int line, float E)@
+@float CS_FluorLine_Kissel_no_Cascade(int Z, int line, float E)@
+@float CSb_FluorLine_Kissel_no_Cascade(int Z, int line, float E)@
+
+CS_FluorLine_Kissel and CbS_FluorLine_Kissel are mapped to resp. CS_FluorLine_Kissel_Cascade and CSb_FluorLine_Kissel_Cascade.
+Using these functions, it is possible to examine the influence of the two different cascade types separately, but keep in mind that in reality they will always be occuring simultaneously. 
 
 h3. Fractional radiative rate
 
 @float RadRate(int Z, int line)@
 
 Given an element Z and a linetype line (xraylib macro), returns the radiative rate.
+
+h3. Fractional non-radiative rate
+
+@float AugerRate(int Z, int auger)@
+
+Given an element Z and an AUGER macro corresponding with the electons involved, returns the non-radiative rate.
+
+h3. Atomic level width
+
+@float AtomicLevelWidth(int Z, int shell)@
+
+Given an element Z and a shell, returns the atomic level width in keV.
 
 h3. Compton energy
 
@@ -361,7 +390,7 @@ h2. References
 
 h2. License information
 
-The __xraylib__ source code is distributed under the BSD license.
+The __xraylib__ source code is distributed under the BSD license. A copy of this license can be found in the source tarball.
 
 
 
