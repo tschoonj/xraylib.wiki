@@ -46,9 +46,13 @@ More information can be found in the README and INSTALL files that are included 
 
 h3. Linux
 
-To facilitate the installation on linux systems, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat, Ubuntu etc). The developers have built 64-bit RPM packages of __xraylib__ for the Fedora 10, Fedora 11, Fedora 12, Fedora 13, Fedora 14 and Fedora 15distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows:
+To facilitate the installation on linux systems, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat, Ubuntu etc). The developers have built 64-bit RPM packages of __xraylib__ for the Fedora 10 through 16 and Redhat EL/CentOS/Scientific Linux 6 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
 
-bq. @su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key.noarch.rpm'@
+bq. @su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-fedora.noarch.rpm'@
+
+and for Red Hat EL based distributions:
+
+bq. @su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-redhat.noarch.rpm'@
 
 The __xraylib__ packages themselves can then be downloaded using yum:
 
