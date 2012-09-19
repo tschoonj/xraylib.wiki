@@ -71,7 +71,7 @@ Launch a Terminal and type in:
 
 bq. @sudo port install xraylib@
 
-which will install xraylib along with its python bindings. It is also possible to install the fortran, perl and java bindings in this manner. Check out the different possibilities by invoking the variants option:
+which will install xraylib along with its python bindings. It is also possible to install the fortran, perl, java and lua bindings in this manner. Check out the different possibilities by invoking the variants option:
 
 bq. @sudo port variants xraylib@
 
@@ -145,6 +145,20 @@ In order to use the Lua bindings, update the LUA_CPATH environment variable to i
 h3. Java (*NIX only)
 
 To load the xraylib bindings at runtime, include the line
+
+h3. Matlab
+
+It was reported that the __xraylib__ can be called (at least on Linux) by defining functions as in the following example:
+
+bc. function A = atomicweight(Z)
+if libisloaded('libxrl') == 0
+loadlibrary('/usr/local/lib/libxrl.so',...
+            '/usr/local/include/xraylib/xraylib.h')
+end
+A = calllib('libxrl','AtomicWeight',Z);
+end
+
+Obviously, the exact path to the __xraylib__ library and the header will depend on the installation.
 
 bq. @System.loadLibrary("xraylib");@
 
@@ -443,7 +457,7 @@ The routine assumes that if crystal.volume is nonzero then it holds a valid valu
 h3. Compound parser
 
 @int CompoundParser(const char compoundString[], struct compoundData *cd)@
-@struct compoundData {
+bc. struct compoundData {
         int nElements;
         int nAtomsAll;
         int *Elements;
