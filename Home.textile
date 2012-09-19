@@ -13,7 +13,7 @@ You are kindly requested to include this paper in the reference list of your pub
 
 h2. Features
 
-__xraylib__ provides access to some of the most respected databases of physical data in the field of x-rays. The core of __xraylib__ is a library, written in ANSI C, containing over 40 functions to be used to retrieve data from these databases. This C library can be directly linked with any program written in C, C++ or Objective-C. Furthermore, the __xraylib__ package contains bindings to several popular programming languages: Fortran 2003, Perl, Python, Java, IDL and .NET, as well as a command-line utility which can be used as a pocket-calculator.
+__xraylib__ provides access to some of the most respected databases of physical data in the field of x-rays. The core of __xraylib__ is a library, written in ANSI C, containing over 40 functions to be used to retrieve data from these databases. This C library can be directly linked with any program written in C, C++ or Objective-C. Furthermore, the __xraylib__ package contains bindings to several popular programming languages: Fortran 2003, Perl, Python, Java, IDL, Lua and .NET, as well as a command-line utility which can be used as a pocket-calculator. Although not officially supported, __xraylib__ has been reported to be useable from within Matlab and LabView.
 
 The source code is known to compile and run on the following platforms: Linux, Mac OS X, Solaris, FreeBSD and Windows. It is very likely that __xraylib__ will also work on other platforms: we would be grateful if you would report your successes in this regard. Please note that not all of the bindings are currently working on all platforms.
 
@@ -58,11 +58,11 @@ bq. @su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-redhat.noarch.rpm
 
 The __xraylib__ packages themselves can then be downloaded using yum:
 
-bq. @su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl'@
+bq. @su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl xraylib-lua'@
 
 Updates can be installed in a similar way:
 
-bq. @su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl'@
+bq. @su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl xraylib-lua'@
 
 h3. Mac OS X
 
@@ -81,8 +81,8 @@ h3. Windows SDK
 
 We have created an xraylib SDK for the Windows operating system. To install, download the xraylib-{version}-win32.exe file from the Downloads section and click on it twice to activate the installation wizard. This will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
 
-The SDK also contains bindings for IDL and Python (versions 2.6, 2.7 and 3.1), as well as bindings for the .NET framework.
-The IDL_PATH and IDL_DLM_PATH environment variables will be set correctly during installation making the bindings immediately available to the user. This is not true however, for the Python bindings: the user is requested to set the PYTHONPATH manually. It should point to the __xraylib__ Python folder as well as the __xraylib__ Pythonx.y folder corresponding with the installed Python interpreter.
+The SDK also contains bindings for IDL and Python (versions 2.6, 2.7, 3.1 and 3.2), as well as bindings for the .NET framework.
+The IDL_PATH and IDL_DLM_PATH environment variables will be set correctly during installation making the bindings immediately available to the user. This is not true however, for the Python bindings: the user is required to set the PYTHONPATH manually. It should point to the __xraylib__ Python folder as well as the __xraylib__ Pythonx.y folder corresponding to the installed Python interpreter.
 
 The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package, as well as some advice on how to use it. The Visual C++ 2008 and 2010 Redistributable libraries will be installed if necessary.
 
@@ -135,6 +135,12 @@ To use the IDL bindings, update the IDL_PATH and IDL_DLM_PATH environment variab
 bq. @@xraylib@
 
 to your IDL scripts or your IDL startup script (recommended).
+
+h3. Lua (*NIX only)
+
+In order to use the Lua bindings, update the LUA_CPATH environment variable to include ${prefix}/lib/lua/5.1, and include the following line in your lua code:
+
+@require("xraylib")@
 
 h3. Java (*NIX only)
 
@@ -387,12 +393,86 @@ h3. Electronic configuration
 
 Given an element Z and a shelltype shell (xraylib macro), returns the number of electrons the shell possesses.
 
+h3. Crystal diffraction
+
+@Crystal_Struct* Crystal_GetCrystal(const char* material, Crystal_Array* c_array)@
+
+Get a pointer to a Crystal_Struct of a given material from c_array
+If c_array is NULL then the official array of crystals is searched.
+If not found, NULL is returned.
+The c_array argument is only used in C, C++ and Fortran. The other bindings support only the official array.
+
+@float Bragg_angle (Crystal_Struct* crystal, float energy, int i_miller, int j_miller, int k_miller)@
+
+Computes the Bragg angle in radians for a given crystal, energy and Miller indices
+
+@float Q_scattering_amplitude(Crystal_Struct* crystal, float energy, int i_miller, int j_miller, int k_miller, float rel_angle)@
+
+Computes the Q scattering amplitude for a given crystal, incident energy, Miller indices and relative angle.
+
+@Atomic_Factors (int Z, float energy, float q, float debye_factor, float* f0, float* f_primep, float* f_prime2)@
+
+Computes the atomic factors f0, f' and f'' for a given element Z, incidence energy and Debye factor.
+f0, f_primep and f_prime2 : pointers to floats in C, C++, Fortran and IDL BUT return values in Perl, Python and Lua!!!
+
+@Complex Crystal_F_H_StructureFactor (Crystal_Struct* crystal, float energy, int i_miller, int j_miller, int k_miller, float debye_factor, float rel_angle)@
+
+Computes the F_H Structure factor for a given crystal and parameters. The return value is a complex number (a struct defined by xraylib for C, C++ and Lua, but native variable types for Fortran, Perl, Python and IDL)
+
+@Complex Crystal_F_H_StructureFactor_Partial (Crystal_Struct* crystal, float energy, int i_miller, int j_miller, int k_miller, float debye_factor, float rel_angle, int f0_flag, int f_prime_flag, int f_prime2_flag)@
+
+See also Crystal_F_H_StructureFactor
+The Atomic structure factor has three terms:
+      F = f0 + f' + f''
+For each of these three terms, there is
+a corresponding *_flag argument which controls
+the numerical value used in computing F_H:
+*_flag = 0 --> Set this term to 0.
+*_flag = 1 --> Set this term to 1. Only used for f0.
+*_flag = 2 --> Set this term to the value given
+
+@float Crystal_UnitCellVolume (Crystal_Struct* crystal)@
+
+Computes the unit cell volume for a given crystal. Structures obtained from the official array will have their volume in .volume
+
+@float Crystal_dSpacing (Crystal_Struct* crystal, int i_miller, int j_miller, int k_miller)@
+
+Computes the d-spacing for a given crystal and Miller indices.
+The routine assumes that if crystal.volume is nonzero then it holds a valid value. If (i,j,k) = (0,0,0) then zero is returned.
+
+h3. Compound parser
+
+@int CompoundParser(const char compoundString[], struct compoundData *cd)@
+@struct compoundData {
+        int nElements;
+        int nAtomsAll;
+        int *Elements;
+        double *massFractions;
+}@
+
+The CompoundParser function will parse a string and will put the results in a compoundData structure pointed to by cd. If successful, the function returns 1, otherwise 0. The cd structure must point to a valid location in memory.
+The CompoundParser function operates differently in Python, Perl and Lua: the function returns the CompoundData structure instead of a status.
+The allocated memory should be freed with FREE_COMPOUND_DATA(struct compoundData cd)
+
+@char * AtomicNumberToSymbol(int Z)@
+
+The AtomicNumberToSymbol function returns a pointer to a string containing the element symbol. If an error occurred, the NULL string is returned. The string should be freed after usage with the xrlFree function.
+
+@int SymbolToAtomicNumber(char *symbol)@
+
+The SymbolToAtomicNumber function returns the atomic number that corresponds with element symbol. If the element does not exist, 0 is returned.
+
+
 
 h2. Examples
 
 Examples demonstrating the usage of the C library and the bindings can be found in the example folder of the __xraylib__ package. These examples will be compiled and executed when @make check@ is invoked after @make@ during the installation.
 
 h2. References
+
+A. Brunetti, M. Sanchez del Rio, B. Golosio, A. Simionovici and A. Somogyi, "A library for X-ray matter interaction cross sections for X-ray fluorescence applications",  "Spectrochimica Acta B 59 (2004) 1725-1731":http://dx.doi.org/10.1016/j.sab.2004.03.014
+
+T. Schoonjans, A. Brunetti, B. Golosio, M. Sanchez del Rio, V. A. Solé, C. Ferrero and L. Vincze, "The xraylib library for X-ray--matter interactions. Recent developments":http://dx.doi.org/10.1016/j.sab.2011.09.011
 
 h2. License information
 
