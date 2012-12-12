@@ -116,7 +116,7 @@ h3. Python
 
 To include the __xraylib__ python module in your own scripts add the following line:
 
-bq. @import _xraylib@
+bq. @import xraylib@
 
 Depending on the install location of __xraylib__, it may be necessary to adjust the PYTHONPATH environment variable.
 
