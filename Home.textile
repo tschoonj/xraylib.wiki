@@ -14,7 +14,7 @@ The source code is known to compile and run on the following platforms: Linux, M
 
 h1. Installation instructions
 
-You can download the latest version of __xraylib__ by going to our "Downloads":http://lvserver.ugent.be/xraylib repository.
+*You can download the latest version of __xraylib__ by going to our "Downloads":http://lvserver.ugent.be/xraylib repository.*
 I would advise NOT to download the tagged version, since this version does not come with the configure file[1].
 
 The main distribution channel of xraylib is through the source code. The user is expected to download the tarball and compile the software. This is accomplished in the following manner:
