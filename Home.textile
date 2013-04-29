@@ -14,7 +14,7 @@ The source code is known to compile and run on the following platforms: Linux, M
 
 h1. Installation instructions
 
-* "Compilation from source":compilation-from-source
+* "Compilation from source":https://github.com/tschoonj/xraylib/wiki/Home#compilation-from-source
 * Linux
 * Mac OS X
 * Windows SDK
