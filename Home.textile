@@ -14,10 +14,19 @@ The source code is known to compile and run on the following platforms: Linux, M
 
 h1. Installation instructions
 
-*You can download the latest version of __xraylib__ by going to our "Downloads":http://lvserver.ugent.be/xraylib repository.*
-I would advise NOT to download the tagged version, since this version does not come with the configure file[1].
+* "Compilation from source":#compilation-from-source
+* Linux
+* Mac OS X
+* Windows SDK
+* Windows command-line utility
 
-The main distribution channel of xraylib is through the source code. The user is expected to download the tarball and compile the software. This is accomplished in the following manner:
+
+h2. Compilation from source
+
+*You can download the latest version of the __xraylib__ source code from our "Downloads":http://lvserver.ugent.be/xraylib repository.*
+I would advise NOT to download the tagged version that is offered by Github, since this version does not come with the configure file[1].
+
+After downloading the tarball, unpack and compile the source code using the following commands:
 
 bq. @gunzip xraylib-version.tar.gz@
 
@@ -110,7 +119,7 @@ bq. @sudo port variants xraylib@
 
 h2. Windows SDK
 
-We have created an xraylib SDK for the Windows operating system. To install, download the xraylib-{version}-win32.exe file from the Downloads repository and double-click to activate the installation wizard. This will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
+We have created an xraylib SDK for the Windows operating system. To install, download the xraylib-{version}-win32.exe file from the *"Downloads":http://lvserver.ugent.be/xraylib repository* and double-click to activate the installation wizard. This will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
 
 The SDK also contains bindings for IDL and Python (versions 2.6, 2.7, 3.1 and 3.2), as well as bindings for the .NET framework.
 The IDL_PATH and IDL_DLM_PATH environment variables will be set correctly during installation making the bindings immediately available to the user. This is not true however, for the Python bindings: the user is required to set the PYTHONPATH manually. It should point to the __xraylib__ Python folder as well as the __xraylib__ Pythonx.y folder corresponding to the installed Python interpreter.
@@ -119,7 +128,7 @@ The README.TXT file in the Lib subdirectory of the xraylib SDK explains the step
 
 h2. Windows command-line utility
 
-With the release of version 2.14.0, a special version of the __xraylib__ command-line utility was created for the Windows platform. The installer xraylib-{version}-win32-cli.exe can be found in the Downloads repository. It will install the executable xraylib.exe, as well as some auxiliary files and the Visual C++ 2008 Redistributable libraries (if necessary). This executable was constructed using  py2exe and contains the __xraylib__ dll, Python bindings and scripts as well as the Python interpreter version 2.7
+With the release of version 2.14.0, a special version of the __xraylib__ command-line utility was created for the Windows platform. The installer xraylib-{version}-win32-cli.exe can be found in the *"Downloads":http://lvserver.ugent.be/xraylib repository*. It will install the executable xraylib.exe, as well as some auxiliary files and the Visual C++ 2008 Redistributable libraries (if necessary). This executable was constructed using  py2exe and contains the __xraylib__ dll, Python bindings and scripts as well as the Python interpreter version 2.7
 
 After the installation, typing in: xraylib.exe at the command prompt will launch the application. The PATH environment variable should pick it up.
 
