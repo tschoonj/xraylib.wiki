@@ -11,6 +11,7 @@ You are kindly requested to include this paper in the reference list of your pub
 
 The xraylib source code is distributed under the BSD license. A copy of this license can be found in the source tarball.
 
-* *"Installation instructions":wiki/Installation-instructions*
+* *"Download and installation instructions":wiki/Installation-instructions*
 * *"Using the _xraylib_ API and command-line interface":wiki/Using-the-xraylib-API-and-command-line-interface*
 * *"The _xraylib_ API: list of all functions":wiki/The-xraylib-API:-list-of-all-functions*
+* *"References and additional resources":wiki/References-and-additional-resources
