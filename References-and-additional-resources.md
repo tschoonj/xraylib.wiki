@@ -1,0 +1,17 @@
+Our work on _xraylib_ has been published in two peer-reviewed journals and has been presented at several conferences. Additional information can be found in the following resources.
+
+## Papers
+
+* A library for X-ray matter interaction cross sections for X-ray fluorescence applications. Antonio Brunetti, Manuel Sanchez del Rio, Bruno Golosio, Alexandre Simionovici and Andrea Somogyi. Spectrochimica Acta B, 59(10-11), 1725-1731, 2004. [DOI](http://dx.doi.org/10.1016/j.sab.2004.03.014)
+
+* The xraylib library for X-ray--matter interactions. Recent developments. T. Schoonjans, A. Brunetti, B. Golosio, M. Sanchez del Rio, V. A. Solé, C. Ferrero and L. Vincze. Spectrochimica Acta Part B, 66(11-12), 776-784, 2011. [DOI](http://dx.doi.org/10.1016/j.sab.2011.09.011)
+
+## Posters
+
+* Tom Schoonjans, Manuel Sanchez del Rio, Laszlo Vincze. The xraylib library for X-ray matter interaction cross-sections: New developments and applications, Denver X-ray Conference, Colorado Springs, CO, USA, July 27-31st 2009 -- Best XRF poster award [PDF](http://lvserver.ugent.be/xraylib/poster_20090428.pdf)
+* Tom Schoonjans, Antonio Brunetti, Bruno Golosio, Manuel Sanchez del Rio, Vicente Armando Solé, Claudio Ferrero and Laszlo Vincze. The xraylib library for X-ray matter interaction cross sections: New developments and applications, SPIE Optics and Photonics, San Diego, CA, USA, August 21-25th 2011
+* Tom Schoonjans, Antonio Brunetti, Bruno Golosio, Manuel Sanchez Del Rio, Vicente Armando Solé, Claudio Ferrero and Laszlo Vincze. The xraylib library for X- ray—matter interactions: recent developments, European Conference on X-Ray Spectrometry, IAEA, Vienna, Austria, June 18-22nd 2012
+
+## Oral presentation
+
+* Tom Schoonjans, Manuel Sanchez del Rio, Antonio Brunetti, Bruno Golosio, Alexandre Simionovici, Claudio Ferrero and Laszlo Vincze. The xraylib library for X-ray matter interaction cross sections: New developments, European Conference on X-Ray Spectrometry, Figueira da Foz, Coimbra, Portugal, June 20-25th 2010 [PDF](http://lvserver.ugent.be/xraylib/presentation_exrs2010.pdf)
