@@ -1,10 +1,10 @@
 h1. Installation instructions
 
-* "Compilation from source":#compilation-from-source
-* "Linux binary packages":#linux-packages: "Fedora, Centos and Scientific Linux":#rpm-packages and "Debian and Ubuntu":#deb-packages
-* "Mac OS X":#macports
-* "Windows SDK":#windows-sdk
-* "Windows command-line utility":#windows-cli
+* *"Compilation from source":#compilation-from-source*
+* *"Linux binary packages":#linux-packages: "Fedora, Centos and Scientific Linux":#rpm-packages and "Debian and Ubuntu":#deb-packages*
+* *"Mac OS X":#macports*
+* *"Windows SDK":#windows-sdk*
+* *"Windows command-line utility":#windows-cli*
 
 
 h2. <a id="compilation-from-source"></a>Compilation from source
@@ -117,3 +117,5 @@ h2. <a id="windows-cli"></a>Windows command-line utility
 With the release of version 2.14.0, a special version of the __xraylib__ command-line utility was created for the Windows platform. The installer xraylib-{version}-win32-cli.exe can be found in the *"Downloads":http://lvserver.ugent.be/xraylib repository*. It will install the executable xraylib.exe, as well as some auxiliary files and the Visual C++ 2008 Redistributable libraries (if necessary). This executable was constructed using  py2exe and contains the __xraylib__ dll, Python bindings and scripts as well as the Python interpreter version 2.7
 
 After the installation, typing in: xraylib.exe at the command prompt will launch the application. The PATH environment variable should pick it up.
+
+fn1. It is still possible though to compile the software based on this package, if you run @autoreconf -i@ after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!!).
