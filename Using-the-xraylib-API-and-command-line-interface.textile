@@ -47,7 +47,7 @@ bq. @gfortran `pkg-config --cflags libxrlf03` program.f90 `pkg-config --libs lib
 
 In order to gain access to the _xraylib_ module, include the following line in your Fortran source code:
 
-USE :: xraylib
+bq. @USE :: xraylib@
 
 h2. <a id="using_python"></a>Python bindings
 
