@@ -20,9 +20,7 @@ The xraylib source code is distributed under the BSD license. A copy of this lic
 
 
 
-h1. Examples
 
-Examples demonstrating the usage of the C library and the bindings can be found in the example folder of the __xraylib__ package. These examples will be compiled and executed when @make check@ is invoked after @make@ during the installation.
 
 h1. References
 
