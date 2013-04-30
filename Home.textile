@@ -9,93 +9,11 @@ A paper was published concerning __xraylib__  by A. Brunetti, M. Sanchez del Rio
 
 You are kindly requested to include this paper in the reference list of your published work when you would decide to use __xraylib__ for scientific purposes.
 
+The xraylib source code is distributed under the BSD license. A copy of this license can be found in the source tarball.
 
 * *"Installation instructions":wiki/Installation-instructions*
+* *"Using the _xraylib_ API and command-line interface":wiki/Using-the-xraylib-API-and-command-line-interface*
 
-
-h1. Using the C library (*NIX only)
-
-The source code contains a pkg-config file that will facilitate the use of __xraylib__ in combination with your own software.
-For example, you can compile program.c as follows:
-
-bq. @gcc `pkg-config --cflags libxrl` program.c `pkg-config --libs libxrl`@
-
-This approach makes sure that the preprocessor finds the right headers and that the linker finds the library. Depending on the installation location of the library, it may be necessary to change the LD_LIBRARY_PATH and/or DYLD_LIBRARY_PATH environment variables. On linux systems it is also possible to add a file containing the __xraylib__ library location to the /etc/ld.so.conf.d directory and running ldconfig (as administrator) if linking errors appear at runtime.
-
-h1. Bindings to other languages
-
-h2. Fortran (*NIX only)
-
-In order to compile the __xraylib__ Fortran bindings, it is necessary that the configure script finds a Fortran compiler on the system that supports the C interoperability features of the Fortran 2003 standard. Compilers known to do the job include: gfortran 4.3 (and newer), Intel Fortran (10.0 and newer) and Sun Studio 12 (and newer).
-
-Similar to the C library, it is possible to link in the Fortran bindings using a pkg-config file. Use the following syntax:
-
-bq. @gfortran `pkg-config --cflags libxrlf03` program.f90 `pkg-config --libs libxrlf03`@
-
-
-h2. Python
-
-To include the __xraylib__ python module in your own scripts add the following line:
-
-bq. @import xraylib@
-
-Depending on the install location of __xraylib__, it may be necessary to adjust the PYTHONPATH environment variable.
-
-h2. Perl (*NIX only)
-
-To include the __xraylib__ perl module in your own scripts add the following line:
-
-bq. @use xraylib;@
-
-Depending on the install location of __xraylib__, it may be necessary to adjust the PERL5LIB environment variable.
-
-h2. IDL
-
-To use the IDL bindings, update the IDL_PATH and IDL_DLM_PATH environment variables to include ${prefix}/pro and ${prefix}/dlm respectively. If you want to take advantage of the xraylib constants, add the line 
-
-bq. @@xraylib@
-
-to your IDL scripts or your IDL startup script (recommended).
-
-h2. Lua (*NIX only)
-
-In order to use the Lua bindings, update the LUA_CPATH environment variable to include ${prefix}/lib/lua/5.1, and include the following line in your lua code:
-
-@require("xraylib")@
-
-h2. Java (*NIX only)
-
-To load the xraylib bindings at runtime, include the line
-
-bq. @System.loadLibrary("xraylib");@
-
-in your java code. You may have to update the CLASSPATH environment variable to make sure that it points to the location of the xraylib class variables at compile- and runtime.
-
-h2. Matlab
-
-It was reported that the __xraylib__ can be called (at least on Linux) by defining functions as in the following example:
-
-bc. function A = atomicweight(Z)
-if libisloaded('libxrl') == 0
-loadlibrary('/usr/local/lib/libxrl.so',...
-            '/usr/local/include/xraylib/xraylib.h')
-end
-A = calllib('libxrl','AtomicWeight',Z);
-end
-
-Obviously, the exact path to the __xraylib__ library and the header will depend on the installation.
-
-h2. Command-line utility
-
-The command-line utility called @xraylib@ will be installed in the bin subfolder of the requested installation path (default: /usr/local/bin). If your shell does not pick this up after the installation, update your PATH environment variable accordingly.
-
-An example of usage (fluorescence line energy of Ca-Kalpha):
-
-bq. @xraylib "LineEnergy(20,KA_LINE)"@
-
-Help can be requested:
-
-bq. @xraylib -h@
 
 h1. Available routines
 
