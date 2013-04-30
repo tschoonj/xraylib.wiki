@@ -8,7 +8,7 @@
 * *"Java bindings (Linux and Mac OS X)":#using_java*
 * *"Matlab bindings":#using_matlab*
 * *"Command-line interface":#using_cli*
-* *"Using _xraylib_: examples":#examples
+* *"Using _xraylib_: examples":#examples*
 
 
 h2. <a id="using_c_unix"></a>Using the C library on Linux and Mac OS X
