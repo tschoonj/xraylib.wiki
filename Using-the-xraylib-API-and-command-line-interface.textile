@@ -1,0 +1,115 @@
+* *"Using the C library on Linux and Mac OS X":#using_C_unix*
+* *"Using the C library in Visual Studio (Windows)":#using_c_visual_studio*
+* *"Fortran bindings (Linux and Mac OS X)":#using_fortran*
+* *"Python bindings":#using_python*
+* *"Perl bindings (Linux and Mac OS X)":#using_perl*
+* *"IDL bindings":#using_idl*
+* *"Lua bindings (Linux and Mac OS X)":#using_lua*
+* *"Java bindings (Linux and Mac OS X)":#using_java*
+* *"Matlab bindings":#using_matlab*
+* *"Command-line interface":#using_cli*
+
+
+h2. <a id="using_c_unix"></a>Using the C library on Linux and Mac OS X
+
+The source code contains a pkg-config file that will facilitate the use of __xraylib__ in combination with your own software, written in C, C++ or Objective-C.
+For example, you can compile program.c as follows:
+
+bq. @gcc `pkg-config --cflags libxrl` program.c `pkg-config --libs libxrl`@
+
+This approach makes sure that the preprocessor finds the right headers and that the linker finds the library. 
+Include the __xraylib__ headers with:
+
+bq. @#include <xraylib.h>@
+
+Depending on the installation location of the library, it may be necessary to change the LD_LIBRARY_PATH and/or DYLD_LIBRARY_PATH environment variables. On linux systems it is also possible to add a file containing the __xraylib__ library location to the /etc/ld.so.conf.d directory and running ldconfig (as administrator) if linking errors appear at runtime.
+
+h2. <a id="using_c_visual_studio"></a>Using the C library from Visual Studio (Windows)
+
+Open the property pages of your project. Go to _Configuration Properties_ -> _C/C++_ -> _General_.
+Add the Include folder of your _xraylib_ installation to the _Additional IncludeDirectories_ key. 
+With this, you should have access to the headers of _xraylib_ when adding the following line to your C/C++ program:
+
+bq. @#include <xraylib.h>@
+
+In order to have successful linking to the _xraylib_ dll, go in the property pages of your project to _Configuration Properties_ -> _Linker_ -> _General_, and add the location of the Lib folder of your _xraylib_ installation to the _Additional Library Directories_ key.
+The library itself can be specified from _Configuration Properties_ -> _Linker_ -> _Input_: add libxrl-3.lib to _Additional Dependencies_.
+
+
+
+h2. <a id="using_fortran"></a>Fortran bindings (Linux and Mac OS X)
+
+In order to compile the __xraylib__ Fortran bindings, it is necessary that the configure script finds a Fortran compiler on the system that supports the C interoperability features of the Fortran 2003 standard. Compilers known to do the job include: gfortran 4.4 (and newer), Intel Fortran (10.0 and newer) and Sun Studio 12 (and newer).
+
+Similar to the C library, it is possible to link in the Fortran bindings using a pkg-config file. Use the following syntax:
+
+bq. @gfortran `pkg-config --cflags libxrlf03` program.f90 `pkg-config --libs libxrlf03`@
+
+In order to gain access to the _xraylib_ module, include the following line in your Fortran source code:
+
+USE :: xraylib
+
+h2. <a id="using_python"></a>Python bindings
+
+To include the __xraylib__ python module in your own scripts add the following line:
+
+bq. @import xraylib@
+
+Depending on the install location of __xraylib__, it may be necessary to adjust the PYTHONPATH environment variable.
+
+h2. <a id="using_perl"></a>Perl bindings (Linux and Mac OS X)
+
+To include the __xraylib__ perl module in your own scripts add the following line:
+
+bq. @use xraylib;@
+
+Depending on the install location of __xraylib__, it may be necessary to adjust the PERL5LIB environment variable.
+
+h2. <a id="using_idl"></a>IDL bindings
+
+To use the IDL bindings, update the IDL_PATH and IDL_DLM_PATH environment variables to include ${prefix}/pro and ${prefix}/dlm respectively. If you want to take advantage of the xraylib constants, add the line 
+
+bq. @@xraylib@
+
+to your IDL scripts or your IDL startup script (recommended).
+
+h2. <a id="using_lua"></a>Lua bindings (Linux and Mac OS X)
+
+In order to use the Lua bindings, update the LUA_CPATH environment variable to include ${prefix}/lib/lua/5.1, and include the following line in your lua code:
+
+@require("xraylib")@
+
+h2. <a id="using_java"></a>Java bindings (Linux and Mac OS X)
+
+To load the xraylib bindings at runtime, include the line
+
+bq. @System.loadLibrary("xraylib");@
+
+in your java code. You may have to update the CLASSPATH environment variable to make sure that it points to the location of the xraylib class variables at compile- and runtime.
+
+h2. <a id="using_matlab"></a>Matlab bindings
+
+It was reported that the __xraylib__ can be called (at least on Linux) by defining functions as in the following example:
+
+bc. function A = atomicweight(Z)
+if libisloaded('libxrl') == 0
+loadlibrary('/usr/local/lib/libxrl.so',...
+            '/usr/local/include/xraylib/xraylib.h')
+end
+A = calllib('libxrl','AtomicWeight',Z);
+end
+
+Obviously, the exact path to the __xraylib__ library and the header will depend on the installation.
+Since the developers do not have access to a Matlab installation, these bindings are currently completely unsupported.
+
+h2. <a id="using_cli"></a>Command-line utility
+
+The command-line utility called @xraylib@ will be installed in the bin subfolder of the requested installation path (default: /usr/local/bin). If your shell does not pick this up after the installation, update your PATH environment variable accordingly.
+
+An example of usage (fluorescence line energy of Ca-Kalpha):
+
+bq. @xraylib "LineEnergy(20,KA_LINE)"@
+
+Help can be requested:
+
+bq. @xraylib -h@
