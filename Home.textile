@@ -14,21 +14,3 @@ The xraylib source code is distributed under the BSD license. A copy of this lic
 * *"Installation instructions":wiki/Installation-instructions*
 * *"Using the _xraylib_ API and command-line interface":wiki/Using-the-xraylib-API-and-command-line-interface*
 * *"The _xraylib_ API: list of all functions":wiki/The-xraylib-API:-list-of-all-functions*
-
-
-
-
-
-
-
-
-h1. References
-
-A. Brunetti, M. Sanchez del Rio, B. Golosio, A. Simionovici and A. Somogyi, "A library for X-ray matter interaction cross sections for X-ray fluorescence applications",  "Spectrochimica Acta B 59 (2004) 1725-1731":http://dx.doi.org/10.1016/j.sab.2004.03.014
-
-T. Schoonjans, A. Brunetti, B. Golosio, M. Sanchez del Rio, V. A. Solé, C. Ferrero and L. Vincze, "The xraylib library for X-ray--matter interactions. Recent developments":http://dx.doi.org/10.1016/j.sab.2011.09.011
-
-
-
-
-
