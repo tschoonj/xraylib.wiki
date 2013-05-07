@@ -7,6 +7,7 @@
 * *"Lua bindings (Linux and Mac OS X)":#using_lua*
 * *"Java bindings (Linux and Mac OS X)":#using_java*
 * *"Matlab bindings":#using_matlab*
+* *"Mathematica bindings":#using_mathematica*
 * *"Command-line interface":#using_cli*
 * *"Using _xraylib_: examples":#examples*
 
@@ -102,6 +103,27 @@ end
 
 Obviously, the exact path to the __xraylib__ library and the header will depend on the installation.
 Since the developers do not have access to a Matlab installation, these bindings are currently completely unsupported.
+
+h2. <a id="using_mathematica"></a>Mathematica bindings
+
+_xraylib_ has been reported to be callable from Mathematica (on Windows) after executing the following series of commands:
+
+bc. Needs["NETLink`"];
+UninstallNET[];
+InstallNET["Force32Bit"->True];
+dllLocation="C:\\SomeFolder\\PathToDLL\\libxrl-3.dll";
+
+To load an _xraylib_ function one needs to define each function separately, according to the prototypes defined in the "_xraylib_ API":../The-xraylib-API:-list-of-all-functions
+
+bc. CSPhoto = DefineDLLFunction["CS_Photo", dllLocation, "float", {"int", "float"}];
+CSFluorLineKissel = DefineDLLFunction["CS_FluorLine_Kissel", dllLocation,"float", {"int", "int", "float"}];
+FluorYield = DefineDLLFunction["FluorYield", dllLocation,"float", {"int", "int"}];
+
+These functions may then be called as:
+
+bc. CSPhoto[33, 15.00];
+CSFluorLineKissel[33, 0, 15.00];
+FluorYield[33, 0];
 
 h2. <a id="using_cli"></a>Command-line utility
 
