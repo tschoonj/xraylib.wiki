@@ -113,7 +113,7 @@ UninstallNET[];
 InstallNET["Force32Bit"->True];
 dllLocation="C:\\SomeFolder\\PathToDLL\\libxrl-3.dll";
 
-To load an _xraylib_ function one needs to define each function separately, according to the prototypes defined in the "_xraylib_ API":../The-xraylib-API:-list-of-all-functions
+To load an _xraylib_ function one needs to define each function separately, according to the prototypes defined in the "_xraylib_ API":../wiki/The-xraylib-API:-list-of-all-functions
 
 bc. CSPhoto = DefineDLLFunction["CS_Photo", dllLocation, "float", {"int", "float"}];
 CSFluorLineKissel = DefineDLLFunction["CS_FluorLine_Kissel", dllLocation,"float", {"int", "int", "float"}];
