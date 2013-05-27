@@ -58,7 +58,7 @@ bq. @su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xray
 
 h3. <a id="deb-packages"></a>Debian and Ubuntu
 
-Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Squeeze, Ubuntu 12.04 Precise (LTS), Ubuntu 12.10 Quantal and Ubuntu 13.04 Raring. For now only the python and fortran bindings are supported. More bindings will be packaged in the future.
+Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Squeeze, Debian Wheezy, Ubuntu 12.04 Precise (LTS), Ubuntu 12.10 Quantal and Ubuntu 13.04 Raring. For now only the python and fortran bindings are supported. More bindings will be packaged in the future.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
 
 bq. @curl http://lvserver.ugent.be/apt/xmi.packages.key | sudo apt-key add -@
