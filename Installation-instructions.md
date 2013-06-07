@@ -7,7 +7,7 @@
 ## <a id="compilation-from-source"></a>Compilation from source
 
 **You can download the latest version of the *xraylib* source code from our [Downloads](http://lvserver.ugent.be/xraylib) repository.**
-I would recommend NOT to download the tagged version that is offered by Github, since this version does not come with the configure file[1].
+I would recommend NOT to download the tagged version that is offered by Github, since this version does not come with the configure file. It is still possible though to compile the software based on this package, if you run `autoreconf -i` after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!<>).
 
 After downloading the tarball, unpack and compile the source code using the following commands:
 
@@ -119,4 +119,3 @@ With the release of version 2.14.0, a special version of the *xraylib* command-l
 
 After the installation, typing in: xraylib.exe at the command prompt will launch the application. The PATH environment variable should pick it up.
 
-[1] It is still possible though to compile the software based on this package, if you run `autoreconf -i` after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!<>).
