@@ -29,7 +29,7 @@ Depending on the requested install location, it may be necessary to perform the 
 
 > `make install`
 
-configure and make will try to build as many bindings as possible. If some of these would be considered as redundant, it is possible to disable their compilation using `-—disable-*binding*` options to configure. See ./configure —help for a list of all options. Keep in mind though that for the command-line utility to work, the python bindings are essential.
+configure and make will try to build as many bindings as possible. If some of these would be considered as redundant, it is possible to disable their compilation using `-—disable-binding` options to configure. See ./configure —help for a list of all options. Keep in mind though that for the command-line utility to work, the python bindings are essential.
 
 More information can be found in the README and INSTALL files that are included in the package.
 
