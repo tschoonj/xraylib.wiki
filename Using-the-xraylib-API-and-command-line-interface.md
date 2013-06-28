@@ -17,7 +17,7 @@
 The source code contains a pkg-config file that will facilitate the use of xraylib in combination with your own software, written in C, C*+ or Objective-C.
 For example, you can compile program.c as follows:
 
-> ``gcc `pkg-config --cflags libxrl` program.c `pkg-config --libs libxrl```
+> ``gcc `pkg-config --cflags libxrl` program.c `pkg-config --libs libxrl` ``
 
 This approach makes sure that the preprocessor finds the right headers and that the linker finds the library.
 Include the xraylib headers with:
@@ -42,7 +42,7 @@ The library itself can be specified from *Configuration Properties* &rarr; *Link
 In order to compile the xraylib Fortran bindings, it is necessary that the configure script finds a Fortran compiler on the system that supports the C interoperability features of the Fortran 2003 standard. Compilers known to do the job include: gfortran (starting with 4.4) , Intel Fortran and Sun Studio 12 .
 Similar to the C library, it is possible to link in the Fortran bindings using a pkg-config file. Use the following syntax:
 
-> ``gfortran `pkg-config --cflags libxrlf03` program.f90 `pkg-config --libs libxrlf03```
+> ``gfortran `pkg-config --cflags libxrlf03` program.f90 `pkg-config --libs libxrlf03` ``
 
 In order to gain access to the xraylib module, include the following line in your Fortran source code:
 > `USE :: xraylib`
