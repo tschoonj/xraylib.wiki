@@ -8,7 +8,9 @@ A paper was published concerning xraylib by A. Brunetti, M. Sanchez del Rio, B. 
 **This paper was recently superseded by a new manuscript, covering all features of xraylib upto version 2.15.0, written by T. Schoonjans, A. Brunetti, B. Golosio, M. Sanchez del Rio, V. A. Solé, C. Ferrero and L. Vincze, named [The xraylib library for X-ray—matter interactions. Recent developments](http://dx.doi.org/10.1016/j.sab.2011.09.011)**
 You are kindly requested to include this paper in the reference list of your published work when you would decide to use xraylib for scientific purposes.
 The xraylib source code is distributed under the BSD license. A copy of this license can be found in the source tarball.
-h2. Table of contents
+
+## Table of contents
+
 * **[Download and installation instructions](wiki/Installation-instructions)**
 * **[Using the xraylib API and command-line interface](wiki/Using-the-xraylib-API-and-command-line-interface)**
 * **[The *xraylib* API: list of all functions](wiki/The-xraylib-API-list-of-all-functions)**

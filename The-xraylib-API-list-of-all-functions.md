@@ -1,30 +1,31 @@
-* **[Atomic weights](#atomic_weight)**
-* **[Cross sections](#cross_sections)**
-* **[Unpolarized differential scattering cross sections](#unpol_diff_cs)**
-* **[Polarized differential scattering cross sections](#pol_diff_cs)**
-* **[Scattering factors](#scattering_factors)**
-* **[X-ray fluorescence line energies](#line_energies)**
-* **[X-ray fluorescence yields](#fluor_yield)**
+* **[Atomic weights](#atomicweight)**
+* **[Cross sections](#crosssections)**
+* **[Unpolarized differential scattering cross sections](#unpoldiffcs)**
+* **[Polarized differential scattering cross sections](#poldiffcs)**
+* **[Scattering factors](#scatteringfactors)**
+* **[X-ray fluorescence line energies](#lineenergies)**
+* **[X-ray fluorescence yields](#fluoryield)**
 * **[Coster-Kronig transition probabilities](#coskrontransprob)**
-* **[Absorption edge energies](#edge_energies)**
-* **[Jump factors](#jump_factors)**
-* **[X-ray fluorescence cross sections](#xrf_cs)**
-* **[Radiative rates](#rad_rate)**
-* **[Non-radiative rates](#nonrad_rate)**
+* **[Absorption edge energies](#edgeenergies)**
+* **[Jump factors](#jumpfactors)**
+* **[X-ray fluorescence cross sections](#xrfcs)**
+* **[Radiative rates](#radrate)**
+* **[Non-radiative rates](#nonradrate)**
 * **[Atomic level widths](#atomiclw)**
-* **[Compton energy](#compton_energy)**
-* **[Refractive indices](#refractive_index)**
-* **[Compton profiles](#compton_profile)**
-* **[Electronic configurations](#electronic_config)**
-* **[Crystal diffraction](#crystal_diffraction)**
-* **[Compound parser](#compound_parser)**
+* **[Compton energy](#comptonenergy)**
+* **[Refractive indices](#refractiveindex)**
+* **[Compton profiles](#comptonprofile)**
+* **[Electronic configurations](#electronicconfig)**
+* **[Crystal diffraction](#crystaldiffraction)**
+* **[Compound parser](#compoundparser)**
 
-## <a id="atomic_weight"></a>Atomic weights
+## <a id="atomicweight"></a>Atomic weights
 
 	float AtomicWeight(int Z)
 Given an element Z, returns its atomic weight
 
-## <a id="cross_sections"></a>Cross sections
+## <a id="crosssections"></a>Cross sections
+
 	float CS_Total(int Z, float E)
 	float CS_Photo(int Z, float E)
 	float CS_Rayl(int Z, float E)
@@ -69,7 +70,7 @@ Identical to CS\_Total and CSb\_Total, but the photoionization contribution is c
 
 Identical to the earlier mentioned functions, but require a chemical formula as first argument.
 
-## <a id="unpol_diff_cs"></a>Unpolarized differential scattering cross sections
+## <a id="unpoldiffcs"></a>Unpolarized differential scattering cross sections
 
 	float DCS_Thoms(float theta)
 
@@ -96,7 +97,7 @@ Identical to the last two functions, but the cross section is returned expressed
 
 Identical to the earlier mentioned functions, but these require a chemical compound as first argument.
 
-## <a id="pol_diff_cs"></a>Polarized differential scattering cross sections
+## <a id="poldiffcs"></a>Polarized differential scattering cross sections
 
 	float DCSP_Thoms(float theta, float phi)
 
@@ -123,7 +124,7 @@ Identical to the last two functions, but the cross section is returned expressed
 
 Identical to the earlier mentioned functions, but these require a chemical compound as first argument.
 
-## <a id="scattering_factors"></a>Scattering factors
+## <a id="scatteringfactors"></a>Scattering factors
 
 	float  FF_Rayl(int Z, float q)
 
@@ -142,13 +143,13 @@ Given an energy E and a scattering polar angle theta , returns the momentum tran
 
 Given an element Z and and energy E, returns respectively the anomalous scattering factors Fi and Fii.
 
-## <a id="line_energies"></a>X-ray fluorescence line energy
+## <a id="lineenergies"></a>X-ray fluorescence line energy
 
 	float LineEnergy(int Z, int line)
 
 Given an element Z and linetype line , returns the line energy of the requested line expressed in keV.
 
-## <a id="fluor_yield"></a>Fluorescence yield
+## <a id="fluoryield"></a>Fluorescence yield
 
 	float  FluorYield(int Z, int shell)
 
@@ -160,19 +161,19 @@ Given an element Z and shelltype shell , returns the corresponding fluorescence 
 
 Given an element Z and transition type trans , returns the corresponding Coster-Kronig transition probability.
 
-## <a id="edge_energies"></a>Absorption edge energy
+## <a id="edgeenergies"></a>Absorption edge energy
 
 	float EdgeEnergy(int Z, int shell)
 
 Given an element Z and shelltype shell , returns the absorption edge energy expressed in keV.
 
-## <a id="jump_factors"></a>Jump factor
+## <a id="jumpfactors"></a>Jump factor
 
 	float  JumpFactor(int Z, int shell)
 
 Given an element Z and shelltype shell , returns the jump factor.
 
-## <a id="xrf_cs"></a>XRF cross sections
+## <a id="xrfcs"></a>XRF cross sections
 
 	float CS_FluorLine(int Z, int line, float E)
 
@@ -199,13 +200,13 @@ Recently we introduced XRF cross sections that take into account cascade effects
 CS\_FluorLine\_Kissel and CbS\_FluorLine\_Kissel are mapped to resp. CS\_FluorLine\_Kissel\_Cascade and CSb\_FluorLine\_Kissel\_Cascade.
 Using these functions, it is possible to examine the influence of the two different cascade types separately, but keep in mind that in reality they will always be occuring simultaneously.
 
-## <a id="rad_rate"></a>Fractional radiative rate
+## <a id="radrate"></a>Fractional radiative rate
 
 	float RadRate(int Z, int line)
 
 Given an element Z and a linetype line , returns the radiative rate.
 
-## <a id="nonrad_rate"></a>Fractional non-radiative rate
+## <a id="nonradrate"></a>Fractional non-radiative rate
 
 	float AugerRate(int Z, int auger)
 
@@ -217,19 +218,20 @@ Given an element Z and an AUGER macro corresponding with the electons involved, 
 
 Given an element Z and a shell, returns the atomic level width in keV.
 
-## <a id="compton_energy"></a>Compton energy
+## <a id="comptonenergy"></a>Compton energy
 
 	float ComptonEnergy(float E0, float theta)
 
 Given an initial photon energy E0 and a scattering polar angle theta , returns the photon energy after Compton scattering.
-## <a id="refractive_index"></a>Refractive index
+
+## <a id="refractiveindex"></a>Refractive index
 
 	float Refractive_Index_Re(const char compound[], float E, float density)
 	float Refractive_Index_Im(const char compound[], float E, float density)
 
 Given a chemical formula, energy E and a density , return respectively the real and imaginary parts of the refractive index.
 
-## <a id="compton_profile"></a>Compton profiles
+## <a id="comptonprofile"></a>Compton profiles
 
 	float ComptonProfile(int Z, float pz)
 
@@ -239,13 +241,13 @@ Given an element Z and a momentum pz, returns the Compton scattering profile.
 
 Given an element Z, a shelltype shell and a momentum pz, returns the subshell Compton scattering profile.
 
-## <a id="electronic_config"></a>Electronic configuration
+## <a id="electronicconfig"></a>Electronic configuration
 
 	float ElectronConfig(int Z, int shell)
 
 Given an element Z and a shelltype shell , returns the number of electrons the shell possesses.
 
-## <a id="crystal_diffraction"></a>Crystal diffraction
+## <a id="crystaldiffraction"></a>Crystal diffraction
 
 	Crystal_Struct* Crystal_GetCrystal(const char* material, Crystal_Array* c_array)
 
@@ -293,7 +295,7 @@ Computes the unit cell volume for a given crystal. Structures obtained from the 
 
 Computes the d-spacing for a given crystal and Miller indices.
 The routine assumes that if crystal.volume is nonzero then it holds a valid value. If (i,j,k) = (0,0,0) then zero is returned.
-## <a id="compound_parser"></a>Compound parser
+## <a id="compoundparser"></a>Compound parser
 
 	int CompoundParser(const char compoundString[], struct compoundData *cd)
 	

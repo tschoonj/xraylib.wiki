@@ -1,10 +1,10 @@
-* **[Compilation from source](#compilation-from-source)**
-* **[Linux binary packages](#linux-packages): [Fedora, Centos and Scientific Linux](#rpm-packages) and [Debian and Ubuntu](#deb-packages)**
+* **[Compilation from source](#compilationfromsource)**
+* **[Linux binary packages](#linuxpackages): [Fedora, Centos and Scientific Linux](#rpmpackages) and [Debian and Ubuntu](#debpackages)**
 * **[Mac OS X](#macports)**
-* **[Windows SDK](#windows-sdk)**
-* **[Windows command-line utility](#windows-cli)**
+* **[Windows SDK](#windowssdk)**
+* **[Windows command-line utility](#windowscli)**
 
-## <a id="compilation-from-source"></a>Compilation from source
+## <a id="compilationfromsource"></a>Compilation from source
 
 **You can download the latest version of the *xraylib* source code from our [Downloads](http://lvserver.ugent.be/xraylib) repository.**
 I would recommend NOT to download the tagged version that is offered by Github, since this version does not come with the configure file. It is still possible though to compile the software based on this package, if you run `autoreconf -i` after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!).
@@ -33,9 +33,9 @@ configure and make will try to build as many bindings as possible. If some of th
 
 More information can be found in the README and INSTALL files that are included in the package.
 
-## <a id="linux-packages"></a>Linux
+## <a id="linuxpackages"></a>Linux
 
-### <a id="rpm-packages"></a>Fedora, Centos, Scientific Linux
+### <a id="rpmpackages"></a>Fedora, Centos, Scientific Linux
 
 To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of *xraylib* for the Fedora 10 through 18 and Redhat EL/CentOS/Scientific Linux 6 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
 
@@ -53,7 +53,7 @@ Updates can be installed in a similar way:
 
 > `su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl xraylib-lua'`
 
-### <a id="deb-packages"></a>Debian and Ubuntu
+### <a id="debpackages"></a>Debian and Ubuntu
 
 Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Squeeze, Debian Wheezy, Ubuntu 12.04 Precise (LTS), Ubuntu 12.10 Quantal and Ubuntu 13.04 Raring. For now only the python and fortran bindings are supported. More bindings will be packaged in the future.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
@@ -106,7 +106,7 @@ which will install xraylib along with its python bindings. It is also possible t
 
 > `sudo port variants xraylib`
 
-## <a id="windows-sdk"></a>Windows SDK
+## <a id="windowssdk"></a>Windows SDK
 
 We have created an xraylib SDK for the Windows operating system. To install, download the xraylib-{version}-win32.exe file from the **[Downloads](http://lvserver.ugent.be/xraylib) repository** and double-click to activate the installation wizard. This will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
 
@@ -114,7 +114,7 @@ The SDK also contains bindings for IDL and Python , as well as bindings for the 
 The IDL_PATH and IDL_DLM_PATH environment variables will be set correctly during installation making the bindings immediately available to the user. This is not true however, for the Python bindings: the user is required to set the PYTHONPATH manually. It should point to the *xraylib* Python folder as well as the *xraylib* Pythonx.y folder corresponding to the installed Python interpreter.
 The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package, as well as some advice on how to use it. The Visual C++ 2008 and 2010 Redistributable libraries will be installed if necessary.
 
-## <a id="windows-cli"></a>Windows command-line utility
+## <a id="windowscli"></a>Windows command-line utility
 
 With the release of version 2.14.0, a special version of the *xraylib* command-line utility was created for the Windows platform. The installer xraylib-{version}-win32-cli.exe can be found in the **[Downloads](http://lvserver.ugent.be/xraylib) repository**. It will install the executable xraylib.exe, as well as some auxiliary files and the Visual C++ 2008 Redistributable libraries (if necessary). This executable was constructed using py2exe and contains the *xraylib* dll, Python bindings and scripts as well as the Python interpreter version 2.7.
 
