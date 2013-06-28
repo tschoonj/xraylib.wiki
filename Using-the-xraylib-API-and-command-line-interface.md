@@ -10,31 +10,31 @@
 * **[Matlab bindings](#using_matlab)**
 * **[Mathematica bindings](#using_mathematica)**
 * **[Command-line interface](#using_cli)**
-* **[Using *xraylib*: examples](#examples)*
+* **[Using xraylib: examples](#examples)**
 
 ## <a id="using_c_unix"></a>Using the C library on Linux and Mac OS X
 
-The source code contains a pkg-config file that will facilitate the use of *xraylib* in combination with your own software, written in C, C*+ or Objective-C.
+The source code contains a pkg-config file that will facilitate the use of xraylib in combination with your own software, written in C, C*+ or Objective-C.
 For example, you can compile program.c as follows:
 
-> `gcc \`pkg-config --cflags libxrl\` program.c \`pkg-config --libs libxrl\``
+> ``gcc `pkg-config --cflags libxrl` program.c `pkg-config --libs libxrl```
 
 This approach makes sure that the preprocessor finds the right headers and that the linker finds the library.
 Include the xraylib headers with:
 > `#include <xraylib.h>`
 
-Depending on the installation location of the library, it may be necessary to change the LD\_LIBRARY\_PATH and/or DYLD\_LIBRARY\_PATH environment variables. On some linux systems it is also possible to add a file containing the *xraylib* library location to the /etc/ld.so.conf.d directory and running ldconfig if linking errors appear at runtime.
+Depending on the installation location of the library, it may be necessary to change the LD\_LIBRARY\_PATH and/or DYLD\_LIBRARY\_PATH environment variables. On some linux systems it is also possible to add a file containing the xraylib library location to the /etc/ld.so.conf.d directory and running ldconfig if linking errors appear at runtime.
 
 ## <a id="using_c_visual_studio"></a>Using the C library from Visual Studio
 
-Open the property pages of your project. Go to *Configuration Properties* -> *C/C++* -> *General*.
+Open the property pages of your project. Go to *Configuration Properties* &rarr; *C/C++* &rarr; *General*.
 Add the Include folder of your xraylib installation to the *Additional IncludeDirectories* key.
 With this, you should have access to the headers of xraylib when adding the following line to your C/C++ program:
 
 > `#include <xraylib.h>`
 
-In order to have successful linking to the xraylib dll, go in the property pages of your project to *Configuration Properties* -> *Linker* -> *General*, and add the location of the Lib folder of your xraylib installation to the *Additional Library Directories* key.
-The library itself can be specified from *Configuration Properties* -> *Linker* -> *Input*: add libxrl-3.lib to *Additional Dependencies*.
+In order to have successful linking to the xraylib dll, go in the property pages of your project to *Configuration Properties* &rarr; *Linker* &rarr; *General*, and add the location of the Lib folder of your xraylib installation to the *Additional Library Directories* key.
+The library itself can be specified from *Configuration Properties* &rarr; *Linker* &rarr; *Input*: add libxrl-3.lib to *Additional Dependencies*.
 
 
 ## <a id="using_fortran"></a>Fortran bindings
@@ -42,7 +42,7 @@ The library itself can be specified from *Configuration Properties* -> *Linker* 
 In order to compile the xraylib Fortran bindings, it is necessary that the configure script finds a Fortran compiler on the system that supports the C interoperability features of the Fortran 2003 standard. Compilers known to do the job include: gfortran (starting with 4.4) , Intel Fortran and Sun Studio 12 .
 Similar to the C library, it is possible to link in the Fortran bindings using a pkg-config file. Use the following syntax:
 
-> `\`gfortran `pkg-config --cflags libxrlf03\` program.f90 \`pkg-config --libs libxrlf03\``
+> ``gfortran `pkg-config --cflags libxrlf03` program.f90 `pkg-config --libs libxrlf03```
 
 In order to gain access to the xraylib module, include the following line in your Fortran source code:
 > `USE :: xraylib`
@@ -58,7 +58,9 @@ Depending on the install location of xraylib, it may be necessary to adjust the 
 ## <a id="using_perl"></a>Perl bindings
 
 To include the xraylib perl module in your own scripts add the following line:
+
 > `use xraylib;`
+
 Depending on the install location of xraylib, it may be necessary to adjust the PERL5LIB environment variable.
 
 ## <a id="using_idl"></a>IDL bindings
@@ -77,7 +79,9 @@ In order to use the Lua bindings, update the LUA\_CPATH environment variable to 
 ## <a id="using_java"></a>Java bindings
 
 To load the xraylib bindings at runtime, include the line
+
 > `System.loadLibrary("xraylib");`
+
 in your java code. You may have to update the CLASSPATH environment variable to make sure that it points to the location of the xraylib class variables at compile and runtime.
 
 ## <a id="using_dotNet"></a>.NET bindings
@@ -152,4 +156,4 @@ Help can be requested:
 
 ## <a id="examples"></a>Examples
 
-Examples demonstrating the usage of the C library and the bindings can be found in the example folder of the *xraylib* package. These examples will be compiled and executed when `make check` is invoked after `make` during the installation.
+Examples demonstrating the usage of the C library and the bindings can be found in the example folder of the xraylib package. These examples will be compiled and executed when `make check` is invoked after `make` during the installation.
