@@ -278,9 +278,9 @@ For each of these three terms, there is
 a corresponding \*\_flag argument which controls
 the numerical value used in computing F\_H:
 
-  \*\_flag = 0 &rarr; Set this term to 0.
-  \*\_flag = 1 &rarr; Set this term to 1. Only used for f0.
-  \*\_flag = 2 &rarr; Set this term to the value given
+* \*\_flag = 0 &rarr; Set this term to 0.
+* \*\_flag = 1 &rarr; Set this term to 1. Only used for f0.
+* \*\_flag = 2 &rarr; Set this term to the value given
 
 
 	float Crystal_UnitCellVolume (Crystal_Struct* crystal)
