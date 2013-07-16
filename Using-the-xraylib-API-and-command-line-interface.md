@@ -65,14 +65,14 @@ Depending on the install location of xraylib, it may be necessary to adjust the 
 
 ## <a id="usingidl"></a>IDL bindings
 
-To use the IDL bindings, update the IDL\_PATH and IDL\_DLM\_PATH environment variables to include \${prefix}/pro and \${prefix}/dlm respectively. If you want to take advantage of the xraylib constants, add the line
+To use the IDL bindings, update the IDL\_PATH and IDL\_DLM\_PATH environment variables to include ${prefix}/pro and ${prefix}/dlm respectively. If you want to take advantage of the xraylib constants, add the line
 > `@xraylib`
 
 to your IDL scripts or your IDL startup script .
 
 ## <a id="usinglua"></a>Lua bindings
 
-In order to use the Lua bindings, update the LUA\_CPATH environment variable to include \${prefix}/lib/lua/x.y (with x.y corresponding to your version of lua), and include the following line in your lua code:
+In order to use the Lua bindings, update the LUA\_CPATH environment variable to include ${prefix}/lib/lua/x.y (with x.y corresponding to your version of lua), and include the following line in your lua code:
 
 > `require("xraylib")`
 
