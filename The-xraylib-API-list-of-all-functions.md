@@ -306,7 +306,10 @@ The routine assumes that if crystal.volume is nonzero then it holds a valid valu
 		double *massFractions;
 	};
 
-The CompoundParser function will parse a string and will put the results in a compoundData structure pointed to by cd. If successful, the function returns 1, otherwise 0. The cd structure must point to a valid location in memory.
+The CompoundParser function will parse a chemical formula string and will put the results in a compoundData structure pointed to by cd. If successful, the function returns 1, otherwise 0. The cd structure must point to a valid location in memory.
+Chemical formulas may contain (nested) brackets, followed by an integer subscript.
+Examples of accepted formulas are: `H2O`, `Ca5(PO4)3`.
+
 The CompoundParser function operates differently in Python, Perl and Lua: the function returns the CompoundData structure instead of a status.
 The allocated memory should be freed with FREE\_COMPOUND\_DATA(struct compoundData cd)
 
