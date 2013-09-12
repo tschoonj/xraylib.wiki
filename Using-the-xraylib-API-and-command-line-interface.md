@@ -1,4 +1,4 @@
-* **[Using the C library on Linux and Mac OS X](#usingCunix)**
+* **[Using the C library on Linux and Mac OS X](#usingcunix)**
 * **[Using the C library in Visual Studio (Windows)](#usingcvisualstudio)**
 * **[Fortran bindings (Linux and Mac OS X)](#usingfortran)**
 * **[Python bindings](#usingpython)**
