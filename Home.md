@@ -11,6 +11,8 @@ The xraylib source code is distributed under the BSD license. A copy of this lic
 
 **A [workshop](http://www.esrf.eu/home/events/conferences/monte-carlo-simulation-tools-for-x-ray-imaging-and-fluorescence.html) on Monte Carlo simulation tools for X-ray imaging and fluorescence is being organized on February 24 and 25 at the ESRF (Grenoble, France) that includes tutorial sessions on [xraylib](http://github.com/tschoonj/xraylib), [XMI-MSIM](http://github.com/tschoonj/xmimsim) and [XRMC](http://github.com/golosio/xrmc).**
 
+**New: we are currently building a website that allows users to perform simple queries from xraylib. This is possible through the PHP bindings that were added to the upcoming version 3.0.0. The code of the website can be found at http://github.com/tschoonj/xraylib-web. If you want to try out the website itself, visit http://lvserver.ugent.be/xraylib-web for a demo.**
+
 ## Table of contents
 
 * **[Download and installation instructions](wiki/Installation-instructions)**
