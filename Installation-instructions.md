@@ -123,6 +123,8 @@ The PYTHONPATH, IDL\_PATH and IDL\_DLM\_PATH environment variables will be set c
 When activating the Python bindings, the xraylib command-line utility will also be installed (called `xraylib-cli.py`), and its location will be added to the PATH environment variable.
 The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package, as well as some advice on how to use it. The Visual C++ 2008 and 2010 Redistributable libraries will be installed if necessary.
 
+It should be noted that both 32-bit and 64-bit SDKs can be installed alongside each other.
+
 ## <a id="windowscli"></a>Windows command-line utility
 
 With the release of version 2.14.0, a special version of the *xraylib* command-line utility was created for the Windows platform. The installer xraylib-{version}-win32-cli.exe can be found in the **[Downloads](http://lvserver.ugent.be/xraylib) repository**. It will install the executable xraylib.exe, as well as some auxiliary files and the Visual C++ 2008 Redistributable libraries (if necessary). This executable was constructed using py2exe and contains the *xraylib* dll, Python bindings and scripts as well as the Python interpreter version 2.7.
