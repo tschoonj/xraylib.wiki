@@ -7,6 +7,8 @@
 * **[Lua bindings (Linux and Mac OS X)](#usinglua)**
 * **[Java bindings (Linux and Mac OS X)](#usingjava)**
 * **[.NET bindings (Windows only)](#usingdotNet)**
+* **[Ruby bindings (Linux and Mac OS X)](#usingruby)**
+* **[PHP bindings (Linux and Mac OS X)](#usingphp)**
 * **[Matlab bindings](#usingmatlab)**
 * **[Mathematica bindings](#usingmathematica)**
 * **[Command-line interface](#usingcli)**
@@ -14,7 +16,7 @@
 
 ## <a id="usingcunix"></a>Using the C library on Linux and Mac OS X
 
-The source code contains a pkg-config file that will facilitate the use of xraylib in combination with your own software, written in C, C*+ or Objective-C.
+The source code contains a pkg-config file that will facilitate the use of xraylib in combination with your own software, written in C, C++ or Objective-C.
 For example, you can compile program.c as follows:
 
 > ``gcc `pkg-config --cflags libxrl` program.c `pkg-config --libs libxrl` ``
@@ -23,7 +25,9 @@ This approach makes sure that the preprocessor finds the right headers and that 
 Include the xraylib headers with:
 > `#include <xraylib.h>`
 
-Depending on the installation location of the library, it may be necessary to change the LD\_LIBRARY\_PATH and/or DYLD\_LIBRARY\_PATH environment variables. On some linux systems it is also possible to add a file containing the xraylib library location to the /etc/ld.so.conf.d directory and running ldconfig if linking errors appear at runtime.
+Depending on the installation location of the library, it may be necessary to change the LD_LIBRARY_PATH and/or DYLD_LIBRARY_PATH environment variables. On some linux systems it is also possible to add a file containing the xraylib library location to the /etc/ld.so.conf.d directory and running ldconfig if linking errors appear at runtime.
+If xraylib was installed using our RPM or DEB packages, the required pkg-config file will only be available if the development package was also installed.
+Use the PKG_CONFIG_PATH variable if the pkg-config file is not picked up: this will probably be the case when compiling from source and using the default installation prefix.
 
 ## <a id="usingcvisualstudio"></a>Using the C library from Visual Studio
 
@@ -34,7 +38,7 @@ With this, you should have access to the headers of xraylib when adding the foll
 > `#include <xraylib.h>`
 
 In order to have successful linking to the xraylib dll, go in the property pages of your project to *Configuration Properties* &rarr; *Linker* &rarr; *General*, and add the location of the Lib folder of your xraylib installation to the *Additional Library Directories* key.
-The library itself can be specified from *Configuration Properties* &rarr; *Linker* &rarr; *Input*: add libxrl-3.lib to *Additional Dependencies*.
+The library itself can be specified from *Configuration Properties* &rarr; *Linker* &rarr; *Input*: add libxrl-7.lib to *Additional Dependencies*.
 
 
 ## <a id="usingfortran"></a>Fortran bindings
@@ -87,7 +91,7 @@ in your java code. You may have to update the CLASSPATH environment variable to 
 ## <a id="usingdotNet"></a>.NET bindings
 
 The .NET Framework can be installed on computers running Microsoft Windows operating systems. It supports multiple programming languages, including C\#, VB.NET, C++/CLI, Pascal, Fortran and includes a large class library for that solves many common programming problems. Microsoft offers free versions of its Express Edition compilers from http://www.microsoft.com/express/
-These were compiled using Visual Studio 2008 Standard and was built against .NET Framework Version 2. The binding consists of a single, mixed-mode assembly XrayLib.NET.dll written in C++/CLI. The assembly provides the interop between a managed XrayLib class and the native functions and types exposed by libxrl-3.dll. This combines the language interoperability of .NET with the performance of the native underlying functions.
+These were compiled using Visual Studio 2008 Standard and was built against .NET Framework Version 2. The binding consists of a single, mixed-mode assembly XrayLib.NET.dll written in C++/CLI. The assembly provides the interop between a managed XrayLib class and the native functions and types exposed by libxrl-7.dll. This combines the language interoperability of .NET with the performance of the native underlying functions.
 
 A pre-built Release version of the assembly and an example program can be found in the bin folder together with a HTML Help v1 file.
 
@@ -105,6 +109,28 @@ To use XrayLib.NET.dll in Visual Studio:
     `XrayLib xl = XrayLib.Instance;`
 
 The class uses the static property Instance to implement a singleton pattern so that only a single instance of the XrayLib class is created and can be used throughout your program.
+
+## <a id="usingruby"></a>Ruby bindings
+
+To include the xraylib ruby module in your own scripts add the following line:
+
+> `require 'xraylib'`
+
+Depending on the install location of xraylib, it may be necessary to adjust the RUBYLIB environment variable.
+
+## <a id="usingphp"></a>PHP bindings
+
+To include the xraylib PHP module in your own scripts add the following line:
+
+> `include("xraylib.php");`
+
+Furthermore, you may have to modify your `php.ini` file by updating it with a new extension:
+
+> `extension=<path_to_xraylib.so>/xraylib.so`
+
+and by modifying the include_path:
+
+> `include_path=<path_to_xraylib.php>`
 
 ## <a id="usingmatlab"></a>Matlab bindings
 
@@ -128,13 +154,13 @@ xraylib has been reported to be callable from Mathematica (on Windows) after exe
     Needs["NETLink`"];
     UninstallNET[];
     InstallNET["Force32Bit"->True];
-    dllLocation="C:\\SomeFolder\\PathToDLL\\libxrl-3.dll";
+    dllLocation="C:\\SomeFolder\\PathToDLL\\libxrl-7.dll";
 
 To load an xraylib function one needs to define each function separately, according to the prototypes defined in the [xraylib API](../wiki/The-xraylib-API-list-of-all-functions)
 
-    CSPhoto = DefineDLLFunction["CS_Photo", dllLocation, "float", {"int", "float"}];
-    CSFluorLineKissel = DefineDLLFunction["CS_FluorLine_Kissel", dllLocation,"float", {"int", "int", "float"}];
-    FluorYield = DefineDLLFunction["FluorYield", dllLocation,"float", {"int", "int"}];
+    CSPhoto = DefineDLLFunction["CS_Photo", dllLocation, "double", {"int", "double"}];
+    CSFluorLineKissel = DefineDLLFunction["CS_FluorLine_Kissel", dllLocation,"double", {"int", "int", "double"}];
+    FluorYield = DefineDLLFunction["FluorYield", dllLocation,"double", {"int", "int"}];
 
 These functions may then be called as:
 
@@ -148,7 +174,7 @@ The command-line utility called `xraylib` will be installed in the bin subfolder
 
 An example of usage (fluorescence line energy of Ca-Kalpha):
 
-> `xraylib "LineEnergy(20,KA_LINE)"`
+> `xraylib "LineEnergy(20,KA1_LINE)"`
 
 Help can be requested:
 

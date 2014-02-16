@@ -20,10 +20,21 @@ all: $(SOURCES) $(OBJECTS)
 	    -e 's/## Table of contents//' \
 	    -e 's/\.\.\/wiki\/figures/figures/' \
 	    -e 's/^\(#\{2,3\}\) <a id="\(.\{1,\}\)"><\/a>\(.\{1,\}\)/\1 \3\nLABEL\2/' \
+	    -e 's/<sub>/BEGINSUB/g' \
+	    -e 's/<\/sub>/ENDSUB/g' \
+            -e 's/<sup>/BEGINSUP/g' \
+            -e 's/<\/sup>/ENDSUP/g' \
+            -e 's/](\.\.\/wiki.\{1,\}#/](#/g' \
 	    $< > $<.bkp
-	pandoc -f markdown_github -t latex -o $@.bkp $<.bkp
+	pandoc --no-wrap -f markdown_github -t latex -o $@.bkp $<.bkp
 	gsed -e 's/\\includegraphics\(.\{1,\}\)/\\begin{center}\\includegraphics[width=1.0\\textwidth]\1\\end{center}/' \
 	    -e 's/LABEL\(.\{1,\}\)/\\label{\1}/' \
+            -e 's/BEGINSUB/$$_{/g' \
+            -e 's/ENDSUB/}$$/g' \
+            -e 's/BEGINSUP/$$^{/g' \
+            -e 's/ENDSUP/}$$/g' \
+	    -e 's/}\\label.\{1,\}$$/}/' \
+	    -e '/^\\label/s/\\_/_/g' \
 	    $@.bkp > $@
 	rm -f $<.bkp $@.bkp
 

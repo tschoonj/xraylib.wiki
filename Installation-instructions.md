@@ -29,7 +29,9 @@ Depending on the requested install location, it may be necessary to perform the 
 
 > `make install`
 
-configure and make will try to build as many bindings as possible. If some of these would be considered as redundant, it is possible to disable their compilation using `-—disable-binding` options to configure. See ./configure —help for a list of all options. Keep in mind though that for the command-line utility to work, the python bindings are essential.
+configure and make will try to build as many bindings as possible (except for the PHP bindings, which will only be built if the `--enable-php` option is passed). If some of these would be considered as redundant, it is possible to disable their compilation using `-—disable-binding` options to configure. See ./configure —help for a list of all options. Keep in mind though that for the command-line utility to work, the python bindings are essential.
+
+The default behavior is for the libraries and the bindings to be installed in subdirectories of `--prefix=<your_installation_root>` (default is `/usr/local`). This could cause the user to be forced to define language specific environment variables before the bindings become usable. This problem can be circumvented by forcing the bindings to be installed in the default locations as set when the specific interpreter (Perl, Python etc) was built. For this purpose, the `--enable-perl-integration`, `--enable-python-integration`, `--enable-ruby-integration` and `--enable-php-integration` options were added to the configure script. This is considered an advanced feature and is not recommended for standard installations.
 
 More information can be found in the README and INSTALL files that are included in the package.
 
@@ -47,11 +49,11 @@ and for Red Hat EL based distributions:
 
 The *xraylib* packages themselves can then be downloaded using yum:
 
-> `su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl xraylib-lua'`
+> `su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl xraylib-lua xraylib-perl xraylib-ruby'`
 
 Updates can be installed in a similar way:
 
-> `su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl xraylib-lua'`
+> `su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl xraylib-lua xraylib-perl xraylib-ruby'`
 
 ### <a id="debpackages"></a>Debian and Ubuntu
 
@@ -98,7 +100,7 @@ When the sources.list file contains the correct download locations, update the a
 
 After this, one can install *xraylib* by executing the following command:
 
-> `sudo apt-get install xraylib libxrl3-dev libxrlf03-3`
+> `sudo apt-get install libxrl7 xraylib libxrl7-dev libxrlf03-7`
 
 ## <a id="macports"></a>Mac OS X
 
@@ -113,10 +115,12 @@ which will install xraylib along with its python bindings. It is also possible t
 
 ## <a id="windowssdk"></a>Windows SDK
 
-We have created an xraylib SDK for the Windows operating system. To install, download the xraylib-{version}-win32.exe file from the **[Downloads](http://lvserver.ugent.be/xraylib) repository** and double-click to activate the installation wizard. This will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
+We have created two xraylib SDKs (32- and 64-bit) for the Windows operating system. To install, download the xraylib-{version}-win32.exe or xraylib-{version}-win64.exe file from the **[Downloads](http://lvserver.ugent.be/xraylib) repository** and double-click to activate the installation wizard.
+Depending on the selected options, this will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
 
-The SDK also contains bindings for IDL and Python , as well as bindings for the .NET framework.
-The IDL_PATH and IDL_DLM_PATH environment variables will be set correctly during installation making the bindings immediately available to the user. This is not true however, for the Python bindings: the user is required to set the PYTHONPATH manually. It should point to the *xraylib* Python folder as well as the *xraylib* Pythonx.y folder corresponding to the installed Python interpreter.
+The SDK also contains bindings for IDL (32-bit version only) and Python , as well as bindings for the .NET framework.
+The PYTHONPATH, IDL\_PATH and IDL\_DLM\_PATH environment variables will be set correctly during installation making the bindings immediately available to the user. 
+When activating the Python bindings, the xraylib command-line utility will also be installed (called `xraylib-cli.py`), and its location will be added to the PATH environment variable.
 The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package, as well as some advice on how to use it. The Visual C++ 2008 and 2010 Redistributable libraries will be installed if necessary.
 
 ## <a id="windowscli"></a>Windows command-line utility
