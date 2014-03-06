@@ -1,8 +1,10 @@
 SOURCES = Home.md Installation-instructions.md References-and-additional-resources.md \
-		The-xraylib-API-list-of-all-functions.md Using-the-xraylib-API-and-command-line-interface.md
+		The-xraylib-API-list-of-all-functions.md Using-the-xraylib-API-and-command-line-interface.md \
+		Code-examples.md
 
 OBJECTS = Home.tex Installation-instructions.tex References-and-additional-resources.tex \
-		The-xraylib-API-list-of-all-functions.tex Using-the-xraylib-API-and-command-line-interface.tex
+		The-xraylib-API-list-of-all-functions.tex Using-the-xraylib-API-and-command-line-interface.tex \
+		Code-examples.tex
 
 
 all: $(SOURCES) $(OBJECTS)
