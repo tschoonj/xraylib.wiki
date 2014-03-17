@@ -1,43 +1,43 @@
-* **[Atomic weights](#atomicweight)**
-* **[Element densities](#elementdensities)**
-* **[Cross sections](#crosssections)**
-* **[Unpolarized differential scattering cross sections](#unpoldiffcs)**
-* **[Polarized differential scattering cross sections](#poldiffcs)**
-* **[Scattering factors](#scatteringfactors)**
-* **[X-ray fluorescence line energies](#lineenergies)**
-* **[X-ray fluorescence yields](#fluoryield)**
-* **[Auger yields](#faugeryield)**
-* **[Coster-Kronig transition probabilities](#coskrontransprob)**
-* **[Absorption edge energies](#edgeenergies)**
-* **[Jump factors](#jumpfactors)**
-* **[X-ray fluorescence cross sections](#xrfcs)**
-* **[Radiative rates](#radrate)**
-* **[Non-radiative rates](#nonradrate)**
-* **[Atomic level widths](#atomiclw)**
-* **[Compton energy](#comptonenergy)**
-* **[Refractive indices](#refractiveindex)**
-* **[Compton profiles](#comptonprofile)**
-* **[Electronic configurations](#electronicconfig)**
-* **[Crystal diffraction](#crystaldiffraction)**
-* **[Compound parser](#compoundparser)**
-* **[NIST compound catalog](#nistcatalog)**
+* **[Atomic weights](#atomic-weights)**
+* **[Element densities](#element-densities)**
+* **[Cross sections](#cross-sections)**
+* **[Unpolarized differential scattering cross sections](#unpolarized-differential-scattering-cross-sections)**
+* **[Polarized differential scattering cross sections](#polarized-differential-scattering-cross-sections)**
+* **[Scattering factors](#scattering-factors)**
+* **[X-ray fluorescence line energies](#x-ray-fluorescence-line-energies)**
+* **[X-ray fluorescence yields](#x-ray-fluorescence-yields)**
+* **[Auger yields](#auger-yields)**
+* **[Coster-Kronig transition probabilities](#coster-kronig-transition-probabilities)**
+* **[Absorption edge energies](#absorption-edge-energies)**
+* **[Jump factors](#jump-factors)**
+* **[X-ray fluorescence cross sections](#x-ray-fluorescence-cross-sections)**
+* **[Radiative rates](#radiative-rates)**
+* **[Non-radiative rates](#non-radiative-rates)**
+* **[Atomic level widths](#atomic-level-widths)**
+* **[Compton energy](#compton-energy)**
+* **[Refractive indices](#refractive-indices)**
+* **[Compton profiles](#compton-profiles)**
+* **[Electronic configurations](#electronic-configurations)**
+* **[Crystal diffraction](#crystal-diffraction)**
+* **[Compound parser](#compound-parser)**
+* **[NIST compound catalog](#nist-compound-catalog)**
 
 **Important: with the release of version 3.0.0, we have changed all float datatypes to double! This may require users to make modifications to their existing C/C++/Obj-C and Fortran codes, as well as recompile their software that depends on xraylib. Apart from this datatype transition, we also changed the CompoundParser prototype.**
 
 
-## <a id="atomicweight"></a>Atomic weights
+## Atomic weights
 
 	double AtomicWeight(int Z)
 
 Given an element Z, returns its atomic weight
 
-## <a id="elementdensities"></a>Element densities.
+## Element densities.
 
 	double ElementDensity(int Z)
 
 Given an element Z, returns its density at room temperature in g/cm<sup>3</sup>.
 
-## <a id="crosssections"></a>Cross sections
+## Cross sections
 
 	double CS_Total(int Z, double E)
 	double CS_Photo(int Z, double E)
@@ -88,7 +88,7 @@ Given an energy E, returns the mass-energy absorption cross section in cm<sup>2<
 
 Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name as first argument.
 
-## <a id="unpoldiffcs"></a>Unpolarized differential scattering cross sections
+## Unpolarized differential scattering cross sections
 
 	double DCS_Thoms(double theta)
 
@@ -115,7 +115,7 @@ Identical to the last two functions, but the cross section is returned expressed
 
 Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name as first argument.
 
-## <a id="poldiffcs"></a>Polarized differential scattering cross sections
+## Polarized differential scattering cross sections
 
 	double DCSP_Thoms(double theta, double phi)
 
@@ -142,7 +142,7 @@ Identical to the last two functions, but the cross section is returned expressed
 
 Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name as first argument.
 
-## <a id="scatteringfactors"></a>Scattering factors
+## Scattering factors
 
 	double  FF_Rayl(int Z, double q)
 
@@ -161,43 +161,43 @@ Given an energy E and a scattering polar angle theta , returns the momentum tran
 
 Given an element Z and and energy E, returns respectively the anomalous scattering factors Fi and Fii.
 
-## <a id="lineenergies"></a>X-ray fluorescence line energy
+## X-ray fluorescence line energy
 
 	double LineEnergy(int Z, int line)
 
 Given an element Z and linetype line , returns the line energy of the requested line expressed in keV.
 
-## <a id="fluoryield"></a>Fluorescence yield
+## Fluorescence yield
 
 	double  FluorYield(int Z, int shell)
 
 Given an element Z and shelltype shell , returns the corresponding fluorescence yield .
 
-## <a id="augeryield"></a>Auger yield
+## Auger yield
 
 	double  AugerYield(int Z, int shell)
 
 Given an element Z and shelltype shell , returns the corresponding Auger yield .
 
-## <a id="coskrontransprob"></a>Coster-Kronig transition probability
+## Coster-Kronig transition probability
 
 	double  CosKronTransProb(int Z, int trans)
 
 Given an element Z and transition type trans , returns the corresponding Coster-Kronig transition probability.
 
-## <a id="edgeenergies"></a>Absorption edge energy
+## Absorption edge energy
 
 	double EdgeEnergy(int Z, int shell)
 
 Given an element Z and shelltype shell , returns the absorption edge energy expressed in keV.
 
-## <a id="jumpfactors"></a>Jump factor
+## Jump factor
 
 	double  JumpFactor(int Z, int shell)
 
 Given an element Z and shelltype shell , returns the jump factor.
 
-## <a id="xrfcs"></a>XRF cross sections
+## XRF cross sections
 
 	double CS_FluorLine(int Z, int line, double E)
 
@@ -224,39 +224,39 @@ Recently we introduced XRF cross sections that take into account cascade effects
 CS\_FluorLine\_Kissel and CbS\_FluorLine\_Kissel are mapped to resp. CS\_FluorLine\_Kissel\_Cascade and CSb\_FluorLine\_Kissel\_Cascade.
 Using these functions, it is possible to examine the influence of the two different cascade types separately, but keep in mind that in reality they will always be occuring simultaneously.
 
-## <a id="radrate"></a>Fractional radiative rate
+## Fractional radiative rate
 
 	double RadRate(int Z, int line)
 
 Given an element Z and a linetype line , returns the radiative rate.
 
-## <a id="nonradrate"></a>Fractional non-radiative rate
+## Fractional non-radiative rate
 
 	double AugerRate(int Z, int auger)
 
 Given an element Z and an AUGER macro corresponding with the electons involved, returns the non-radiative rate.
 
-## <a id="atomiclw"></a>Atomic level width
+## Atomic level width
 
 	double AtomicLevelWidth(int Z, int shell)
 
 Given an element Z and a shell, returns the atomic level width in keV.
 
-## <a id="comptonenergy"></a>Compton energy
+## Compton energy
 
 	double ComptonEnergy(double E0, double theta)
 
 Given an initial photon energy E0 and a scattering polar angle theta , returns the photon energy after Compton scattering.
 
-## <a id="refractiveindex"></a>Refractive index
+## Refractive index
 
 	double Refractive_Index_Re(const char compound[], double E, double density)
 	double Refractive_Index_Im(const char compound[], double E, double density)
 	xrlComplex Refractive_Index(const char compound[], double E, double density)
 
-Given a chemical formula, energy E and a density , return respectively the real, the imaginary or both parts of the refractive index. For a definition of `xrlComplex`, see the [crystal diffraction section](#crystaldiffraction).
+Given a chemical formula, energy E and a density , return respectively the real, the imaginary or both parts of the refractive index. For a definition of `xrlComplex`, see the [crystal diffraction section](#crystal-diffraction).
 
-## <a id="comptonprofile"></a>Compton profiles
+## Compton profiles
 
 	double ComptonProfile(int Z, double pz)
 
@@ -266,13 +266,13 @@ Given an element Z and a momentum pz, returns the Compton scattering profile.
 
 Given an element Z, a shelltype shell and a momentum pz, returns the subshell Compton scattering profile.
 
-## <a id="electronicconfig"></a>Electronic configuration
+## Electronic configuration
 
 	double ElectronConfig(int Z, int shell)
 
 Given an element Z and a shelltype shell , returns the number of electrons the shell possesses.
 
-## <a id="crystaldiffraction"></a>Crystal diffraction
+## Crystal diffraction
 
 	Crystal_Struct* Crystal_GetCrystal(const char* material, Crystal_Array* c_array)
 
@@ -328,7 +328,7 @@ Computes the unit cell volume for a given crystal. Structures obtained from the 
 Computes the d-spacing for a given crystal and Miller indices.
 The routine assumes that if crystal.volume is nonzero then it holds a valid value. If (i,j,k) = (0,0,0) then zero is returned.
 
-## <a id="compoundparser"></a>Compound parser
+## Compound parser
 
 	struct compoundData {
 		int nElements;
@@ -355,7 +355,7 @@ The AtomicNumberToSymbol function returns a pointer to a string containing the e
 
 The SymbolToAtomicNumber function returns the atomic number that corresponds with element symbol. If the element does not exist, 0 is returned.
 
-## <a id="nistcatalog"></a>NIST compound catalog
+## NIST compound catalog
 
 	struct compoundDataNIST {
 		char *name;

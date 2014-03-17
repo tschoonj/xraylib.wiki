@@ -19,6 +19,7 @@ all: $(SOURCES) $(OBJECTS)
 
 .md.tex:
 	gsed -e 's/\* \*\*\(.\{1,\}\)\*\*.\{0,\}//' \
+	    -e 's/^\* \[.\{1,\})$$//' \
 	    -e 's/## Table of contents//' \
 	    -e 's/\.\.\/wiki\/figures/figures/' \
 	    -e 's/^\(#\{2,3\}\) <a id="\(.\{1,\}\)"><\/a>\(.\{1,\}\)/\1 \3\nLABEL\2/' \
@@ -26,7 +27,8 @@ all: $(SOURCES) $(OBJECTS)
 	    -e 's/<\/sub>/ENDSUB/g' \
             -e 's/<sup>/BEGINSUP/g' \
             -e 's/<\/sup>/ENDSUP/g' \
-            -e 's/](\.\.\/wiki.\{1,\}#/](#/g' \
+	    -e 's/](\.\.\/wiki\/\(.\{1,\}\)#/](#/g' \
+	    -e 's/](\.\.\/wiki\/\(.\{1,\}\))/](#\1)/g' \
 	    $< > $<.bkp
 	pandoc --no-wrap -f markdown_github -t latex -o $@.bkp $<.bkp
 	gsed -e 's/\\includegraphics\(.\{1,\}\)/\\begin{center}\\includegraphics[width=1.0\\textwidth]\1\\end{center}/' \
@@ -35,7 +37,6 @@ all: $(SOURCES) $(OBJECTS)
             -e 's/ENDSUB/}$$/g' \
             -e 's/BEGINSUP/$$^{/g' \
             -e 's/ENDSUP/}$$/g' \
-	    -e 's/}\\label.\{1,\}$$/}/' \
 	    -e '/^\\label/s/\\_/_/g' \
 	    $@.bkp > $@
 	rm -f $<.bkp $@.bkp

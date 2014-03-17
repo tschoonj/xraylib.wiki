@@ -8,10 +8,11 @@ Our work on _xraylib_ has been published in two peer-reviewed journals and has b
 
 ## Posters
 
-* Tom Schoonjans, Manuel Sanchez del Rio, Laszlo Vincze. The xraylib library for X-ray matter interaction cross-sections: New developments and applications, Denver X-ray Conference, Colorado Springs, CO, USA, July 27-31st 2009 -- Best XRF poster award [PDF](http://lvserver.ugent.be/xraylib/poster_20090428.pdf)
-* Tom Schoonjans, Antonio Brunetti, Bruno Golosio, Manuel Sanchez del Rio, Vicente Armando Solé, Claudio Ferrero and Laszlo Vincze. The xraylib library for X-ray matter interaction cross sections: New developments and applications, SPIE Optics and Photonics, San Diego, CA, USA, August 21-25th 2011
-* Tom Schoonjans, Antonio Brunetti, Bruno Golosio, Manuel Sanchez Del Rio, Vicente Armando Solé, Claudio Ferrero and Laszlo Vincze. The xraylib library for X- ray—matter interactions: recent developments, European Conference on X-Ray Spectrometry, IAEA, Vienna, Austria, June 18-22nd 2012
+* The xraylib library for X-ray matter interaction cross-sections: New developments and applications. Tom Schoonjans, Manuel Sanchez del Rio, Laszlo Vincze. Denver X-ray Conference, Colorado Springs, CO, USA, July 27-31st 2009 -- Best XRF poster award [PDF](http://lvserver.ugent.be/xraylib/poster_20090428.pdf)
+* The xraylib library for X-ray matter interaction cross sections: New developments and applications. Tom Schoonjans, Antonio Brunetti, Bruno Golosio, Manuel Sanchez del Rio, Vicente Armando Solé, Claudio Ferrero and Laszlo Vincze. SPIE Optics and Photonics, San Diego, CA, USA, August 21-25th 2011
+* The xraylib library for X- ray—matter interactions: recent developments. Tom Schoonjans, Antonio Brunetti, Bruno Golosio, Manuel Sanchez Del Rio, Vicente Armando Solé, Claudio Ferrero and Laszlo Vincze. European Conference on X-Ray Spectrometry, IAEA, Vienna, Austria, June 18-22nd 2012
 
 ## Oral presentation
 
-* Tom Schoonjans, Manuel Sanchez del Rio, Antonio Brunetti, Bruno Golosio, Alexandre Simionovici, Claudio Ferrero and Laszlo Vincze. The xraylib library for X-ray matter interaction cross sections: New developments, European Conference on X-Ray Spectrometry, Figueira da Foz, Coimbra, Portugal, June 20-25th 2010 [PDF](http://lvserver.ugent.be/xraylib/presentation_exrs2010.pdf)
+* The xraylib library for X-ray matter interaction cross sections: New developments. Tom Schoonjans, Manuel Sanchez del Rio, Antonio Brunetti, Bruno Golosio, Alexandre Simionovici, Claudio Ferrero and Laszlo Vincze. European Conference on X-Ray Spectrometry, Figueira da Foz, Coimbra, Portugal, June 20-25th 2010 [PDF](http://lvserver.ugent.be/xraylib/presentation_exrs2010.pdf)
+* The xraylib library for X-ray-matter interaction cross sections. Tom Schoonjans. Monte Carlo simulation tools for X-ray imaging and fluorescence workshop, ESRF, Grenoble, France, 24-25 February 2014.

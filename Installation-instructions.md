@@ -1,10 +1,10 @@
-* **[Compilation from source](#compilationfromsource)**
-* **[Linux binary packages](#linuxpackages): [Fedora, Centos and Scientific Linux](#rpmpackages) and [Debian and Ubuntu](#debpackages)**
-* **[Mac OS X](#macports)**
-* **[Windows SDK](#windowssdk)**
-* **[Windows command-line utility](#windowscli)**
+* **[Compilation from source](#compilation-from-source)**
+* **[Linux binary packages](#linux): [Fedora, Centos and Scientific Linux](#fedora-centos-scientific-linux) and [Debian and Ubuntu](#debian-and-ubuntu)**
+* **[Mac OS X](#mac-os-x)**
+* **[Windows SDK](#windows-sdk)**
+* **[Windows command-line utility](#windows-command-line-utility)**
 
-## <a id="compilationfromsource"></a>Compilation from source
+## Compilation from source
 
 **You can download the latest version of the *xraylib* source code from our [Downloads](http://lvserver.ugent.be/xraylib) repository.**
 I would recommend NOT to download the tagged version that is offered by Github, since this version does not come with the configure file. It is still possible though to compile the software based on this package, if you run `autoreconf -i` after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!).
@@ -35,9 +35,9 @@ The default behavior is for the libraries and the bindings to be installed in su
 
 More information can be found in the README and INSTALL files that are included in the package.
 
-## <a id="linuxpackages"></a>Linux
+## Linux
 
-### <a id="rpmpackages"></a>Fedora, Centos, Scientific Linux
+### Fedora, Centos, Scientific Linux
 
 To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of *xraylib* for the Fedora 16 through 20 and Redhat EL/CentOS/Scientific Linux 6 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
 
@@ -55,7 +55,7 @@ Updates can be installed in a similar way:
 
 > `su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl xraylib-lua xraylib-perl xraylib-ruby'`
 
-### <a id="debpackages"></a>Debian and Ubuntu
+### Debian and Ubuntu
 
 Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Squeeze, Debian Wheezy, as well as a number of Ubuntu releases. For now only the python and fortran bindings are supported. More bindings will be packaged in the future.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
@@ -102,7 +102,7 @@ After this, one can install *xraylib* by executing the following command:
 
 > `sudo apt-get install libxrl7 xraylib libxrl7-dev libxrlf03-7`
 
-## <a id="macports"></a>Mac OS X
+## Mac OS X
 
 The easiest way to install *xraylib* on Mac OS X is through [Macports](http://www.macports.org/).
 Launch a Terminal and type in:
@@ -113,7 +113,7 @@ which will install xraylib along with its python bindings. It is also possible t
 
 > `sudo port variants xraylib`
 
-## <a id="windowssdk"></a>Windows SDK
+## Windows SDK
 
 We have created two xraylib SDKs (32- and 64-bit) for the Windows operating system. To install, download the xraylib-{version}-win32.exe or xraylib-{version}-win64.exe file from the **[Downloads](http://lvserver.ugent.be/xraylib) repository** and double-click to activate the installation wizard.
 Depending on the selected options, this will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
@@ -125,7 +125,7 @@ The README.TXT file in the Lib subdirectory of the xraylib SDK explains the step
 
 It should be noted that both 32-bit and 64-bit SDKs can be installed alongside each other.
 
-## <a id="windowscli"></a>Windows command-line utility
+## Windows command-line utility
 
 With the release of version 2.14.0, a special version of the *xraylib* command-line utility was created for the Windows platform. The installer xraylib-{version}-win32-cli.exe can be found in the **[Downloads](http://lvserver.ugent.be/xraylib) repository**. It will install the executable xraylib.exe, as well as some auxiliary files and the Visual C++ 2008 Redistributable libraries (if necessary). This executable was constructed using py2exe and contains the *xraylib* dll, Python bindings and scripts as well as the Python interpreter version 2.7.
 

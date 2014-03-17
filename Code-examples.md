@@ -1,11 +1,11 @@
-* **[Fundamental parameter method (Fortran 2003)](#fpmfortran)**
-* **[Transmission efficiency using Monte-Carlo method (Ruby)](#mcruby)**
+* **[Fundamental parameter method (Fortran 2003)](#fundamental-parameter-method-fortran-2003)**
+* **[Transmission efficiency using Monte-Carlo method (Ruby)](#transmission-efficiency-using-monte-carlo-method-ruby)**
 
 In this section we will demonstrate how to use xraylib in some real-world situations. You should be able to compile (if necessary) and run these examples after installing xraylib with the required bindings.
 
-## <a id="fpmfortran"></a>Fundamental parameter method (Fortran 2003)
+## Fundamental parameter method (Fortran 2003)
 
-This first example, written in Fortran 2003, demonstrates how one can determine the expected first order net-line intensity of a particular XRF line after irradiating a sample (apatite) with an X-ray beam. Compilation instructions can be found in [the Fortran bindings section](../wiki/Using-the-xraylib-API-and-command-line-interface#usingfortran). 
+This first example, written in Fortran 2003, demonstrates how one can determine the expected first order net-line intensity of a particular XRF line after irradiating a sample (apatite) with an X-ray beam. Compilation instructions can be found in [the Fortran bindings section](../wiki/Using-the-xraylib-API-and-command-line-interface#fortran-bindings). 
 
 The equation that has been used here can be found in every handbook on quantitative X-ray fluorescence and many scientific articles. Try for example [_Spectrochim. Acta Part B, 67:32–42, 2012._](http://dx.doi.org/10.1016/j.sab.2011.12.006)
 
@@ -44,7 +44,7 @@ WRITE (*, '(A, ES12.4)') 'xrf_intensity: ', xrf_intensity
 END PROGRAM fpm
 ```
 
-## <a id="mcruby"></a>Transmission efficiency using Monte-Carlo method (Ruby)
+## Transmission efficiency using Monte-Carlo method (Ruby)
 
 The Monte-Carlo method is often used in the field of X-rays as it can be used to predict the outcome of experiments, provided that all the relevant physical datasets are present. xraylib can be used to this effect as is shown in the following example, written in Ruby, in which one determines the fraction of photons than manages to penetrate through a sample of a particular thickness along the beampath.
 
