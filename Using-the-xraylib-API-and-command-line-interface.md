@@ -170,7 +170,7 @@ These functions may then be called as:
 
 The Mathematica bindings are currently unsupported.
 
-## Command-line utility
+## Command-line interface
 
 The command-line utility called `xraylib` will be installed in the bin subfolder of the requested installation path (default: /usr/local/bin). If your shell does not pick this up after the installation, update your PATH environment variable accordingly.
 
