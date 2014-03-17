@@ -27,285 +27,385 @@
 
 ## Atomic weights
 
-	double AtomicWeight(int Z)
+```c
+double AtomicWeight(int Z)
+```
 
 Given an element Z, returns its atomic weight
 
 ## Element densities.
 
-	double ElementDensity(int Z)
+```c
+double ElementDensity(int Z)
+```
 
 Given an element Z, returns its density at room temperature in g/cm<sup>3</sup>.
 
 ## Cross sections
 
-	double CS_Total(int Z, double E)
-	double CS_Photo(int Z, double E)
-	double CS_Rayl(int Z, double E)
-	double CS_Compt(int Z, double E)
+```c
+double CS_Total(int Z, double E)
+double CS_Photo(int Z, double E)
+double CS_Rayl(int Z, double E)
+double CS_Compt(int Z, double E)
+```
 
 Given an element Z and an energy E , these functions will return respectively the total absorption cross section, the photoionization cross section, the Rayleigh scattering cross section and the Compton scattering cross section, expressed in cm<sup>2</sup>/g.
 
-	double CSb_Total(int Z, double E)
-	double CSb_Photo(int Z, double E)
-	double CSb_Rayl(int Z, double E)
-	double CSb_Compt(int Z, double E)
+```c
+double CSb_Total(int Z, double E)
+double CSb_Photo(int Z, double E)
+double CSb_Rayl(int Z, double E)
+double CSb_Compt(int Z, double E)
+```
 
 Identical to the last four functions, but the cross section is returned expressed in barn/atom.
 
-	double CS_KN(double E)
+```c
+double CS_KN(double E)
+```
 
 Given an energy E , returns the Total Klein-Nishina cross section expressed in barn.
 
-	double CS_Photo_Partial(int Z, int shell, double E)
+```c
+double CS_Photo_Partial(int Z, int shell, double E)
+```
 
 Given an element Z, shelltype shell and energy E , returns the partial photoionization cross section expressed in cm<sup>2</sup>/g.
 
-	double CSb_Photo_Partial(int Z, int shell, double E)
+```c
+double CSb_Photo_Partial(int Z, int shell, double E)
+```
 
 Identical to the last function, but the cross section is returned in barn/electron.
 
-	double CS_Total_Kissel(int Z, double E)
-	double CSb_Total_Kissel(int Z, double E)
+```c
+double CS_Total_Kissel(int Z, double E)
+double CSb_Total_Kissel(int Z, double E)
+```
 
 Identical to CS\_Total and CSb\_Total, but the photoionization contribution is calculated using the Kissel cross sections.
 
-	double CS_Energy(int Z, double E)
+```c
+double CS_Energy(int Z, double E)
+```
 
 Given an energy E, returns the mass-energy absorption cross section in cm<sup>2</sup>g
 
-	double CS_Total_CP(const char compound[], double E)
-	double CS_Photo_CP(const char compound[], double E)
-	double CS_Rayl_CP(const char compound[], double E)
-	double CS_Compt_CP(const char compound[], double E)
-	double CSb_Total_CP(const char compound[], double E)
-	double CSb_Photo_CP(const char compound[], double E)
-	double CSb_Rayl_CP(const char compound[], double E)
-	double CSb_Compt_CP(const char compound[], double E)
-	double CS_Total_Kissel_CP(const char compound[], double E)
-	double CSb_Total_Kissel_CP(const char compound[], double E)
-	double CS_Energy(const char compound[], double E)
+```c
+double CS_Total_CP(const char compound[], double E)
+double CS_Photo_CP(const char compound[], double E)
+double CS_Rayl_CP(const char compound[], double E)
+double CS_Compt_CP(const char compound[], double E)
+double CSb_Total_CP(const char compound[], double E)
+double CSb_Photo_CP(const char compound[], double E)
+double CSb_Rayl_CP(const char compound[], double E)
+double CSb_Compt_CP(const char compound[], double E)
+double CS_Total_Kissel_CP(const char compound[], double E)
+double CSb_Total_Kissel_CP(const char compound[], double E)
+double CS_Energy(const char compound[], double E)
+```
 
 Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name as first argument.
 
 ## Unpolarized differential scattering cross sections
 
-	double DCS_Thoms(double theta)
+```c
+double DCS_Thoms(double theta)
+```
 
 Given a scattering polar angle theta , returns the Thomson differential cross section expressed in barn.
 
-	double DCS_KN(double E, double theta)
+```c
+double DCS_KN(double E, double theta)
+```
 	
 Given an energy E and a scattering polar angle theta , returns the Klein-Nishina differential scattering cross section expressed in barn.
 
-	double DCS_Rayl(int Z, double E, double theta)
-	double DCS_Compt(int Z, double E, double theta)
+```c
+double DCS_Rayl(int Z, double E, double theta)
+double DCS_Compt(int Z, double E, double theta)
+```
 
 Given an element Z, energy E and a scattering polar angle theta , returns respectively the differential Rayleigh and the differential Compton scattering cross section expressed in cm2/g/sterad.
 
-	double DCSb_Rayl(int Z, double E, double theta)
-	double DCSb_Compt(int Z, double E, double theta)
+```c
+double DCSb_Rayl(int Z, double E, double theta)
+double DCSb_Compt(int Z, double E, double theta)
+```
 
 Identical to the last two functions, but the cross section is returned expressed in barn/atom/sterad.
 
-	double DCS_Rayl_CP(const char compound[], double E, double theta)
-	double DCS_Compt_CP(const char compound[], double E, double theta)
-	double DCSb_Rayl_CP(const char compound[], double E, double theta)
-	double DCSb_Compt_CP(const char compound[], double E, double theta)
+```c
+double DCS_Rayl_CP(const char compound[], double E, double theta)
+double DCS_Compt_CP(const char compound[], double E, double theta)
+double DCSb_Rayl_CP(const char compound[], double E, double theta)
+double DCSb_Compt_CP(const char compound[], double E, double theta)
+```
 
 Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name as first argument.
 
 ## Polarized differential scattering cross sections
 
-	double DCSP_Thoms(double theta, double phi)
+```c
+double DCSP_Thoms(double theta, double phi)
+```
 
 Given a scattering polar angle theta and scattering azimuthal angle phi , returns the Thomson differential cross section for a polarized beam expressed in barn.
 
-	double DCSP_KN(double E, double theta, double phi)
+```c
+double DCSP_KN(double E, double theta, double phi)
+```
 
 Given an energy E , a scattering polar angle theta and scattering azimuthal angle phi , returns the Klein-Nishina differential cross section for a polarized beam expressed in barn.
 
-	double DCSP_Rayl(int Z, double E, double theta, double phi)
-	double DCSP_Compt(int Z, double E, double theta, double phi)
+```c
+double DCSP_Rayl(int Z, double E, double theta, double phi)
+double DCSP_Compt(int Z, double E, double theta, double phi)
+```
 
 Given an element E, an energy E , a scattering polar angle theta and scattering azimuthal angle phi , returns respectively the Rayleigh differential and Compton differential cross sections for a polarized beam expressed in cm2/g/sterad.
 
-	double DCSPb_Rayl(int Z, double E, double theta, double phi)
-	double DCSPb_Compt(int Z, double E, double theta, double phi)
+```c
+double DCSPb_Rayl(int Z, double E, double theta, double phi)
+double DCSPb_Compt(int Z, double E, double theta, double phi)
+```
 
 Identical to the last two functions, but the cross section is returned expressed in barn/atom/sterad.
 
-	double DCSP_Rayl_CP(const char compound[], double E, double theta, double phi)
-	double DCSP_Compt_CP(const char compound[], double E, double theta, double phi)
-	double DCSPb_Rayl_CP(const char compound[], double E, double theta, double phi)
-	double DCSPb_Compt_CP(const char compound[], double E, double theta, double phi)
+```c
+double DCSP_Rayl_CP(const char compound[], double E, double theta, double phi)
+double DCSP_Compt_CP(const char compound[], double E, double theta, double phi)
+double DCSPb_Rayl_CP(const char compound[], double E, double theta, double phi)
+double DCSPb_Compt_CP(const char compound[], double E, double theta, double phi)
+```
 
 Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name as first argument.
 
 ## Scattering factors
 
-	double  FF_Rayl(int Z, double q)
+```c
+double  FF_Rayl(int Z, double q)
+```
 
 Given an element Z and a momentum transfer q, returns the atomic form factor for Rayleigh scattering.
 
-	double  SF_Compt(int Z, double q)
+```c
+double  SF_Compt(int Z, double q)
+```
 
 Given an element Z and a momentum transfer q, returns the incoherent scattering function for Compton scattering.
 
-	double  MomentTransf(double E, double theta)
+```c
+double  MomentTransf(double E, double theta)
+```
 
 Given an energy E and a scattering polar angle theta , returns the momentum transfer for X-ray photon scattering expressed in Angstrom-1.
 
-	double Fi(int Z, double E)
-	double Fii(int Z, double E)
+```c
+double Fi(int Z, double E)
+double Fii(int Z, double E)
+```
 
 Given an element Z and and energy E, returns respectively the anomalous scattering factors Fi and Fii.
 
 ## X-ray fluorescence line energy
 
-	double LineEnergy(int Z, int line)
+```c
+double LineEnergy(int Z, int line)
+```
 
 Given an element Z and linetype line , returns the line energy of the requested line expressed in keV.
 
 ## Fluorescence yield
 
-	double  FluorYield(int Z, int shell)
+```c
+double  FluorYield(int Z, int shell)
+```
 
 Given an element Z and shelltype shell , returns the corresponding fluorescence yield .
 
 ## Auger yield
 
-	double  AugerYield(int Z, int shell)
+```c
+double  AugerYield(int Z, int shell)
+```
 
 Given an element Z and shelltype shell , returns the corresponding Auger yield .
 
 ## Coster-Kronig transition probability
 
-	double  CosKronTransProb(int Z, int trans)
+```c
+double  CosKronTransProb(int Z, int trans)
+```
 
 Given an element Z and transition type trans , returns the corresponding Coster-Kronig transition probability.
 
 ## Absorption edge energy
 
-	double EdgeEnergy(int Z, int shell)
+```c
+double EdgeEnergy(int Z, int shell)
+```
 
 Given an element Z and shelltype shell , returns the absorption edge energy expressed in keV.
 
 ## Jump factor
 
-	double  JumpFactor(int Z, int shell)
+```c
+double JumpFactor(int Z, int shell)
+```
 
 Given an element Z and shelltype shell , returns the jump factor.
 
 ## XRF cross sections
 
-	double CS_FluorLine(int Z, int line, double E)
+```c
+double CS_FluorLine(int Z, int line, double E)
+```
 
 Given an element Z, a linetype line and an energy E , returns the XRF cross section expressed in cm2/g
 
-	double CSb_FluorLine(int Z, int line, double E)
+```c
+double CSb_FluorLine(int Z, int line, double E)
+```
 
 Identical to the latter, but returns the cross section expressed in barn/atom. The last two functions calculate the XRF cross sections assuming the jump factor approximation. We offer also XRF cross sections calculated using the partial photoelectric effect cross sections calculated by Kissel et al. The corresponding functions are:
 
-	double CS_FluorLine_Kissel(int Z, int line, double E)
-	double CSb_FluorLine_Kissel(int Z, int line, double E)
+```c
+double CS_FluorLine_Kissel(int Z, int line, double E)
+double CSb_FluorLine_Kissel(int Z, int line, double E)
+```
 
 Recently we introduced XRF cross sections that take into account cascade effects, both those coming from radiative transitions and those from non-radiative transitions :
 
-	double CS_FluorLine_Kissel_Cascade(int Z, int line, double E)
-	double CSb_FluorLine_Kissel_Cascade(int Z, int line, double E)
-	double CS_FluorLine_Kissel_Nonradiative_Cascade(int Z, int line, double E)
-	double CSb_FluorLine_Kissel_Nonradiative_Cascade(int Z, int line, double E)
-	double CS_FluorLine_Kissel_Radiative_Cascade(int Z, int line, double E)
-	double CSb_FluorLine_Kissel_Radiative_Cascade(int Z, int line, double E)
-	double CS_FluorLine_Kissel_no_Cascade(int Z, int line, double E)
-	double CSb_FluorLine_Kissel_no_Cascade(int Z, int line, double E)
+```c
+double CS_FluorLine_Kissel_Cascade(int Z, int line, double E)
+double CSb_FluorLine_Kissel_Cascade(int Z, int line, double E)
+double CS_FluorLine_Kissel_Nonradiative_Cascade(int Z, int line, double E)
+double CSb_FluorLine_Kissel_Nonradiative_Cascade(int Z, int line, double E)
+double CS_FluorLine_Kissel_Radiative_Cascade(int Z, int line, double E)
+double CSb_FluorLine_Kissel_Radiative_Cascade(int Z, int line, double E)
+double CS_FluorLine_Kissel_no_Cascade(int Z, int line, double E)
+double CSb_FluorLine_Kissel_no_Cascade(int Z, int line, double E)
+```
 
 CS\_FluorLine\_Kissel and CbS\_FluorLine\_Kissel are mapped to resp. CS\_FluorLine\_Kissel\_Cascade and CSb\_FluorLine\_Kissel\_Cascade.
 Using these functions, it is possible to examine the influence of the two different cascade types separately, but keep in mind that in reality they will always be occuring simultaneously.
 
 ## Fractional radiative rate
 
-	double RadRate(int Z, int line)
+```c
+double RadRate(int Z, int line)
+```
 
 Given an element Z and a linetype line , returns the radiative rate.
 
 ## Fractional non-radiative rate
 
-	double AugerRate(int Z, int auger)
+```c
+double AugerRate(int Z, int auger)
+```
 
 Given an element Z and an AUGER macro corresponding with the electons involved, returns the non-radiative rate.
 
 ## Atomic level width
 
-	double AtomicLevelWidth(int Z, int shell)
+```c
+double AtomicLevelWidth(int Z, int shell)
+```
 
 Given an element Z and a shell, returns the atomic level width in keV.
 
 ## Compton energy
 
-	double ComptonEnergy(double E0, double theta)
+```c
+double ComptonEnergy(double E0, double theta)
+```
 
 Given an initial photon energy E0 and a scattering polar angle theta , returns the photon energy after Compton scattering.
 
 ## Refractive index
 
-	double Refractive_Index_Re(const char compound[], double E, double density)
-	double Refractive_Index_Im(const char compound[], double E, double density)
-	xrlComplex Refractive_Index(const char compound[], double E, double density)
+```c
+double Refractive_Index_Re(const char compound[], double E, double density)
+double Refractive_Index_Im(const char compound[], double E, double density)
+xrlComplex Refractive_Index(const char compound[], double E, double density)
+```
 
 Given a chemical formula, energy E and a density , return respectively the real, the imaginary or both parts of the refractive index. For a definition of `xrlComplex`, see the [crystal diffraction section](#crystal-diffraction).
 
 ## Compton profiles
 
-	double ComptonProfile(int Z, double pz)
+```c
+double ComptonProfile(int Z, double pz)
+```
 
 Given an element Z and a momentum pz, returns the Compton scattering profile.
 
-	double ComptonProfile_Partial(int Z, int shell, double pz)
+```c
+double ComptonProfile_Partial(int Z, int shell, double pz)
+```
 
 Given an element Z, a shelltype shell and a momentum pz, returns the subshell Compton scattering profile.
 
 ## Electronic configuration
 
-	double ElectronConfig(int Z, int shell)
+```c
+double ElectronConfig(int Z, int shell)
+```
 
 Given an element Z and a shelltype shell , returns the number of electrons the shell possesses.
 
 ## Crystal diffraction
 
-	Crystal_Struct* Crystal_GetCrystal(const char* material, Crystal_Array* c_array)
+```c
+Crystal_Struct* Crystal_GetCrystal(const char* material, Crystal_Array* c_array)
+```
 
 Get a pointer to a Crystal\_Struct of a given material from c\_array
 If c\_array is NULL then the internal array of crystals is searched.
 If not found, NULL is returned.
 The c\_array argument is only used in C, C++ and Fortran. The other bindings support only the internal array.
 
-	double Bragg_angle (Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller)
+```c
+double Bragg_angle (Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller)
+```
 
 Computes the Bragg angle in radians for a given crystal, energy and Miller indices
 
-	double Q_scattering_amplitude(Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller, double rel_angle)
+```c
+double Q_scattering_amplitude(Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller, double rel_angle)
+```
+
 Computes the Q scattering amplitude for a given crystal, incident energy, Miller indices and relative angle.
 
-	void Atomic_Factors (int Z, double energy, double q, double debye_factor, double* f0, double* f_primep, double* f_prime2)
+```c
+void Atomic_Factors (int Z, double energy, double q, double debye_factor, double* f0, double* f_primep, double* f_prime2)
+```
+
 Computes the atomic factors f0, f’ and f’‘ for a given element Z, incidence energy and Debye factor.
 f0, f\_primep and f\_prime2 : pointers to doubles in C, C++, Fortran and IDL BUT return values in Perl, Python and Lua!!
 
-	xrlComplex Crystal_F_H_StructureFactor (Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller, double debye_factor, double rel_angle)
+```c
+xrlComplex Crystal_F_H_StructureFactor (Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller, double debye_factor, double rel_angle)
+```
 
 Computes the F\_H Structure factor for a given crystal and parameters. The return value is a complex number
 
-	xrlComplex Crystal_F_H_StructureFactor_Partial (Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller, double debye_factor, double rel_angle, int f0_flag, int f_prime_flag, int f_prime2_flag)
+```c
+xrlComplex Crystal_F_H_StructureFactor_Partial (Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller, double debye_factor, double rel_angle, int f0_flag, int f_prime_flag, int f_prime2_flag)
+```
 
 with:
 
-	typedef struct {
-		double re;   /* Real part */
-		double im;   /* Imaginary part */
-	} xrlComplex;
+```c
+typedef struct {
+	double re;   /* Real part */
+	double im;   /* Imaginary part */
+} xrlComplex;
+```
 
-See also Crystal\_F\_H\_StructureFactor
+See also Crystal\_F\_H\_StructureFactor.
 The Atomic structure factor has three terms:
  F = f0 + f’ + f’’
 For each of these three terms, there is
@@ -318,26 +418,31 @@ the numerical value used in computing F\_H:
 
 \*\_flag = 2 &rarr; Set this term to the value given.
 
-
-	double Crystal_UnitCellVolume (Crystal_Struct* crystal)
+```c
+double Crystal_UnitCellVolume (Crystal_Struct* crystal)
+```
 
 Computes the unit cell volume for a given crystal. Structures obtained from the official array will have their volume in .volume
 
-	double Crystal_dSpacing (Crystal_Struct* crystal, int i_miller, int j_miller, int k_miller)
+```c
+double Crystal_dSpacing (Crystal_Struct* crystal, int i_miller, int j_miller, int k_miller)
+```
 
 Computes the d-spacing for a given crystal and Miller indices.
 The routine assumes that if crystal.volume is nonzero then it holds a valid value. If (i,j,k) = (0,0,0) then zero is returned.
 
 ## Compound parser
 
-	struct compoundData {
-		int nElements;
-		double nAtomsAll;
-		int *Elements;
-		double *massFractions;
-	}
+```c
+struct compoundData {
+	int nElements;
+	double nAtomsAll;
+	int *Elements;
+	double *massFractions;
+}
 
-	struct compoundData *CompoundParser(const char compoundString[])
+struct compoundData *CompoundParser(const char compoundString[])
+```
 	
 The CompoundParser function will parse a chemical formula string and will allocate a compoundData structure with the results if successful, otherwise NULL is returned. 
 Chemical formulas may contain (nested) brackets, followed by an integer or real number (with a dot) subscript.
@@ -345,37 +450,47 @@ Examples of accepted formulas are: `H2O`, `Ca5(PO4)3F`, `Ca5(PO4)F0.33Cl0.33(OH)
 
 The allocated memory should be freed with
 
-	FreeCompoundData(struct compoundData *cd) (C/C++/Obj-C and Fortran only).
+```c
+FreeCompoundData(struct compoundData *cd) (C/C++/Obj-C and Fortran only).
 
-	char * AtomicNumberToSymbol(int Z)
+char * AtomicNumberToSymbol(int Z)
+```
 
 The AtomicNumberToSymbol function returns a pointer to a string containing the element symbol. If an error occurred, the NULL string is returned. The string should be freed after usage with the xrlFree function (C/C++/Obj-C and Fortran only).
 
-	int SymbolToAtomicNumber(char *symbol)
+```c
+int SymbolToAtomicNumber(char *symbol)
+```
 
 The SymbolToAtomicNumber function returns the atomic number that corresponds with element symbol. If the element does not exist, 0 is returned.
 
 ## NIST compound catalog
 
-	struct compoundDataNIST {
-		char *name;
-		int nElements;
-		int *Elements;
-		double *massFractions;
-		double density;
-	}
+```c
+struct compoundDataNIST {
+	char *name;
+	int nElements;
+	int *Elements;
+	double *massFractions;
+	double density;
+}
 
-	struct compoundDataNIST *GetCompoundDataNISTByName(const char compoundString[])
+struct compoundDataNIST *GetCompoundDataNISTByName(const char compoundString[])
 
-	struct compoundDataNIST *GetCompoundDataNISTByIndex(int compoundIndex)
+struct compoundDataNIST *GetCompoundDataNISTByIndex(int compoundIndex)
+```
 
 Using these two function it is possible to query the contents of [NISTs catalog](http://physics.nist.gov/cgi-bin/Star/compos.pl) of compound compositions and densities. The former takes a compoung name and if a match is found, the corresponding newly allocated compoundDataNIST structure is returned, while the latter takes an index in the form of a `NIST_COMPOUND_*` macro as defined in xraylib-nist-compounds.h. The list of names can be queried using:
 
-	char **GetCompoundDataNISTList(int *nCompounds)
+```c
+char **GetCompoundDataNISTList(int *nCompounds)
+```
 
 which returns a NULL terminated array of strings. Optionally, pass a pointer to an integer to obtain the number of strings in the array (pass NULL if value is not required). This option is only present in the C/C++/Obj-C implementation.
 The list can also be obtained at our [online xraylib calculator](http://lvserver.ugent.be/xraylib-web).
 
 After usage, the returned compoundDataNIST structures should be freed with:
 
-	void FreeCompoundDataNIST(struct compoundDataNIST *compoundData)
+```c
+void FreeCompoundDataNIST(struct compoundDataNIST *compoundData)
+```

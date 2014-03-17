@@ -7,8 +7,8 @@
 * **[Lua bindings (Linux and Mac OS X)](#lua-bindings-linux-and-mac-os-x)**
 * **[Java bindings (Linux and Mac OS X)](#java-bindings-linux-and-mac-os-x)**
 * **[.NET bindings (Windows only)](#net-bindings-windows-only)**
-* **[Ruby bindings (Linux and Mac OS X)](#ruby-bindings-windows-only)**
-* **[PHP bindings (Linux and Mac OS X)](#php-bindings-windows-only)**
+* **[Ruby bindings (Linux and Mac OS X)](#ruby-bindings-linux-and-mac-os-x)**
+* **[PHP bindings (Linux and Mac OS X)](#php-bindings-linux-and-mac-os-x)**
 * **[Matlab bindings](#matlab-bindings)**
 * **[Mathematica bindings](#mathematica-bindings)**
 * **[Command-line interface](#command-line-interface)**
