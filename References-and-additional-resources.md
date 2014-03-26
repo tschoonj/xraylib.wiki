@@ -15,4 +15,4 @@ Our work on _xraylib_ has been published in two peer-reviewed journals and has b
 ## Oral presentation
 
 * The xraylib library for X-ray matter interaction cross sections: New developments. Tom Schoonjans, Manuel Sanchez del Rio, Antonio Brunetti, Bruno Golosio, Alexandre Simionovici, Claudio Ferrero and Laszlo Vincze. European Conference on X-Ray Spectrometry, Figueira da Foz, Coimbra, Portugal, June 20-25th 2010 [PDF](http://lvserver.ugent.be/xraylib/presentation_exrs2010.pdf)
-* The xraylib library for X-ray-matter interaction cross sections. Tom Schoonjans. Monte Carlo simulation tools for X-ray imaging and fluorescence workshop, ESRF, Grenoble, France, 24-25 February 2014.
+* The xraylib library for X-ray-matter interaction cross sections. Tom Schoonjans. Monte Carlo simulation tools for X-ray imaging and fluorescence workshop, ESRF, Grenoble, France, 24-25 February 2014. [PDF](http://lvserver.ugent.be/xraylib/xraylib-tutorial.pdf)
