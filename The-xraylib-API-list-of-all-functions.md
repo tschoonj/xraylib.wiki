@@ -33,7 +33,7 @@ double AtomicWeight(int Z)
 
 Given an element Z, returns its atomic weight
 
-## Element densities.
+## Element densities
 
 ```c
 double ElementDensity(int Z)
