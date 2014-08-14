@@ -209,7 +209,7 @@ double Fii(int Z, double E)
 
 Given an element Z and and energy E, returns respectively the anomalous scattering factors Fi and Fii.
 
-## X-ray fluorescence line energy
+## X-ray fluorescence line energies
 
 ```c
 double LineEnergy(int Z, int line)
@@ -217,7 +217,7 @@ double LineEnergy(int Z, int line)
 
 Given an element Z and linetype line , returns the line energy of the requested line expressed in keV.
 
-## Fluorescence yield
+## X-ray fluorescence yields
 
 ```c
 double  FluorYield(int Z, int shell)
@@ -225,7 +225,7 @@ double  FluorYield(int Z, int shell)
 
 Given an element Z and shelltype shell , returns the corresponding fluorescence yield .
 
-## Auger yield
+## Auger yields
 
 ```c
 double  AugerYield(int Z, int shell)
@@ -233,7 +233,7 @@ double  AugerYield(int Z, int shell)
 
 Given an element Z and shelltype shell , returns the corresponding Auger yield .
 
-## Coster-Kronig transition probability
+## Coster-Kronig transition probabilities
 
 ```c
 double  CosKronTransProb(int Z, int trans)
@@ -241,7 +241,7 @@ double  CosKronTransProb(int Z, int trans)
 
 Given an element Z and transition type trans , returns the corresponding Coster-Kronig transition probability.
 
-## Absorption edge energy
+## Absorption edge energies
 
 ```c
 double EdgeEnergy(int Z, int shell)
@@ -249,7 +249,7 @@ double EdgeEnergy(int Z, int shell)
 
 Given an element Z and shelltype shell , returns the absorption edge energy expressed in keV.
 
-## Jump factor
+## Jump factors
 
 ```c
 double JumpFactor(int Z, int shell)
@@ -257,7 +257,7 @@ double JumpFactor(int Z, int shell)
 
 Given an element Z and shelltype shell , returns the jump factor.
 
-## XRF cross sections
+## X-ray fluorescence cross sections
 
 ```c
 double CS_FluorLine(int Z, int line, double E)
@@ -292,7 +292,7 @@ double CSb_FluorLine_Kissel_no_Cascade(int Z, int line, double E)
 CS\_FluorLine\_Kissel and CbS\_FluorLine\_Kissel are mapped to resp. CS\_FluorLine\_Kissel\_Cascade and CSb\_FluorLine\_Kissel\_Cascade.
 Using these functions, it is possible to examine the influence of the two different cascade types separately, but keep in mind that in reality they will always be occuring simultaneously.
 
-## Fractional radiative rate
+## Radiative rates
 
 ```c
 double RadRate(int Z, int line)
@@ -300,7 +300,7 @@ double RadRate(int Z, int line)
 
 Given an element Z and a linetype line , returns the radiative rate.
 
-## Fractional non-radiative rate
+## Non-radiative rates
 
 ```c
 double AugerRate(int Z, int auger)
@@ -308,7 +308,7 @@ double AugerRate(int Z, int auger)
 
 Given an element Z and an AUGER macro corresponding with the electons involved, returns the non-radiative rate.
 
-## Atomic level width
+## Atomic level widths
 
 ```c
 double AtomicLevelWidth(int Z, int shell)
@@ -324,7 +324,7 @@ double ComptonEnergy(double E0, double theta)
 
 Given an initial photon energy E0 and a scattering polar angle theta , returns the photon energy after Compton scattering.
 
-## Refractive index
+## Refractive indices
 
 ```c
 double Refractive_Index_Re(const char compound[], double E, double density)
@@ -348,7 +348,7 @@ double ComptonProfile_Partial(int Z, int shell, double pz)
 
 Given an element Z, a shelltype shell and a momentum pz, returns the subshell Compton scattering profile.
 
-## Electronic configuration
+## Electronic configurations
 
 ```c
 double ElectronConfig(int Z, int shell)
