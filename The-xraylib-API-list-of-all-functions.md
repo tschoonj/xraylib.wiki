@@ -21,6 +21,7 @@
 * **[Crystal diffraction](#crystal-diffraction)**
 * **[Compound parser](#compound-parser)**
 * **[NIST compound catalog](#nist-compound-catalog)**
+* **[Error handling](#error-handling)**
 
 **Important: with the release of version 3.0.0, we have changed all float datatypes to double! This may require users to make modifications to their existing C/C++/Obj-C and Fortran codes, as well as recompile their software that depends on xraylib. Apart from this datatype transition, we also changed the CompoundParser prototype.**
 
@@ -494,3 +495,35 @@ After usage, the returned compoundDataNIST structures should be freed with:
 ```c
 void FreeCompoundDataNIST(struct compoundDataNIST *compoundData)
 ```
+
+
+## Error handling
+
+xraylib's error handling consists of error messages that are presented to the user whenever necessary, most commonly when invalid arguments were detected. Internally a global variable `ExitStatis` will be set to 1 at the first occurrence of an error. It is possible to force the calling program to exit in this case, by using the `SetHardExit` function, before calling the function that could trigger the error. If you are merely interested in knowing whether an error occurred or not, check the return value of `GetExitStatus`, after calling the function that could trigger the error. Consider setting `SetExitStatus(0)` before to ensure that no previous errors would influence the outcome of `GetExitStatus`. The following functions determine the error handling behavior:
+
+```c
+void SetHardExit(int hard_exit)
+```
+
+Pass 1 to exit the program at the first error.
+
+
+```c
+void SetExitStatus(int exit_status)
+int GetExitStatus(void)
+```
+
+These two functions allow for the setting and getting of the ExitStatus. If it is equal to 1, then an error has occurred, while 0 indicates normal operation.
+
+
+
+**The authors of xraylib strongly discourage the use of these three functions. Due to the internal use of a global variable, they are NOT thread-safe. Furthermore, some functions will set the ExitStatus variable to 1, although no error has occurred! This is considered a bug and will be fixed in a future update. For now, the authors recommend to check the return value of the functions: 0 indicates either an error or an unavailable quantity.**
+
+Since some of the error messages are in fact meaningless (mostly [XRF cross section functions](#x-ray-fluorescence-cross-sections)), it may be useful to turn them off completely. Use the following functions for this purpose:
+
+```c
+void SetErrorMessages(int status)
+int GetErrorMessages(void);
+```
+
+Passing 0 to SetErrorMessages suppresses the output of the error messages, while 1 restores it.
