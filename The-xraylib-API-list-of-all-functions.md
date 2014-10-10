@@ -21,6 +21,7 @@
 * **[Crystal diffraction](#crystal-diffraction)**
 * **[Compound parser](#compound-parser)**
 * **[NIST compound catalog](#nist-compound-catalog)**
+* **[Radionuclides](#radionuclides)**
 * **[Error handling](#error-handling)**
 
 **Important: with the release of version 3.0.0, we have changed all float datatypes to double! This may require users to make modifications to their existing C/C++/Obj-C and Fortran codes, as well as recompile their software that depends on xraylib. Apart from this datatype transition, we also changed the CompoundParser prototype.**
@@ -481,7 +482,7 @@ struct compoundDataNIST *GetCompoundDataNISTByName(const char compoundString[])
 struct compoundDataNIST *GetCompoundDataNISTByIndex(int compoundIndex)
 ```
 
-Using these two function it is possible to query the contents of [NISTs catalog](http://physics.nist.gov/cgi-bin/Star/compos.pl) of compound compositions and densities. The former takes a compoung name and if a match is found, the corresponding newly allocated compoundDataNIST structure is returned, while the latter takes an index in the form of a `NIST_COMPOUND_*` macro as defined in xraylib-nist-compounds.h. The list of names can be queried using:
+Using these two functions it is possible to query the contents of [NISTs catalog](http://physics.nist.gov/cgi-bin/Star/compos.pl) of compound compositions and densities. The former takes a compound name and if a match is found, the corresponding newly allocated compoundDataNIST structure is returned, while the latter takes an index in the form of a `NIST_COMPOUND_*` macro as defined in xraylib-nist-compounds.h. The list of names can be queried using:
 
 ```c
 char **GetCompoundDataNISTList(int *nCompounds)
@@ -490,12 +491,64 @@ char **GetCompoundDataNISTList(int *nCompounds)
 which returns a NULL terminated array of strings. Optionally, pass a pointer to an integer to obtain the number of strings in the array (pass NULL if value is not required). This option is only present in the C/C++/Obj-C implementation.
 The list can also be obtained at our [online xraylib calculator](http://lvserver.ugent.be/xraylib-web).
 
-After usage, the returned compoundDataNIST structures should be freed with:
+After usage, the returned compoundDataNIST structures should be freed with (C/C++/Obj-C and Fortran only):
 
 ```c
 void FreeCompoundDataNIST(struct compoundDataNIST *compoundData)
 ```
 
+## Radionuclides
+
+```c
+struct radioNuclideData {
+	char *name;
+	int Z;
+	int A;
+	int N;
+	int Z_xray;
+	int nXrays;
+	int *XrayLines;
+	double *XrayIntensities;
+	int nGammas;
+	double *GammaEnergies;
+	double *GammaIntensities;
+}
+```
+
+with:
+
+* name: a string containing the mass number (A), followed by the chemical element (e.g. 55Fe)
+* Z: atomic number of the radionuclide
+* A: mass number of the radionuclide
+* N: number of neutrons of the radionuclide
+* Z_xray: atomic number of the nuclide after decay, which should be used in calculating the energy of the emitted X-ray lines using LineEnergy
+* nXrays: number of emitted characteristic X-rays
+* XrayLines: array of *_LINE macros, identifying the emitted X-rays
+* XrayIntensities: array of photons per disintegration, one value per emitted X-ray
+* nGammas: number of emitted gamma-rays
+* GammaEnergies: array of emitted gamma-ray energies
+* GammaIntensities: array of emitted gamma-ray photons per disintegration
+
+```
+struct radioNuclideData *GetRadioNuclideDataByName(const char radioNuclideString[]);
+
+struct radioNuclideData *GetRadioNuclideDataByIndex(int radioNuclideIndex);
+```
+
+Use these two functions to query xraylib's database of X-ray emission profiles for several important radionuclides. The former expects the name of a radionuclide, while the latter takes a `RADIO_NUCLIDE_*` macro, as defined in xraylib-radionuclides.h. When successful, a freshly allocated radioNuclideData structure is returned. Query the list of names using:
+
+```c
+char **GetRadioNuclideDataList(int *nRadioNuclides)
+```
+
+which returns a NULL terminated array of strings. Optionally, pass a pointer to an integer to obtain the number of strings in the array (pass NULL if value is not required). This option is only present in the C/C++/Obj-C implementation.
+The list can also be obtained at our [online xraylib calculator](http://lvserver.ugent.be/xraylib-web).
+
+After usage, the returned radioNuclideData structures should be freed with (C/C++/Obj-C and Fortran only):
+
+```c
+void FreeRadioNuclideData(struct radioNuclideData *radioNuclideData);
+```
 
 ## Error handling
 

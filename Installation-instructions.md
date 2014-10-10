@@ -39,7 +39,7 @@ More information can be found in the README and INSTALL files that are included 
 
 ### Fedora, Centos, Scientific Linux
 
-To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of *xraylib* for the Fedora 16 through 20 and Redhat EL/CentOS/Scientific Linux 6/7 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
+To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of *xraylib* for the Fedora 18 through 20 and Redhat EL/CentOS/Scientific Linux 6/7 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
 
 > `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-fedora.noarch.rpm'`
 
@@ -83,21 +83,6 @@ Ubuntu Precise 12.04:
       deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu precise stable
       deb-src http://lvserver.ugent.be/apt/ubuntu precise stable
 
-Ubuntu Quantal 12.10:
-
-      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu quantal stable
-      deb-src http://lvserver.ugent.be/apt/ubuntu quantal stable
-
-Ubuntu Raring 13.04:
-
-      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu raring stable
-      deb-src http://lvserver.ugent.be/apt/ubuntu raring stable
-
-Ubuntu Saucy 13.10:
-
-      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu saucy stable
-      deb-src http://lvserver.ugent.be/apt/ubuntu saucy stable
-
 Ubuntu Trusty 14.04:
 
       deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu trusty stable
@@ -109,7 +94,7 @@ When the sources.list file contains the correct download locations, update the a
 
 After this, one can install *xraylib* by executing the following command:
 
-> `sudo apt-get install libxrl7 xraylib libxrl7-dev libxrlf03-7`
+> `sudo apt-get install libxrl7 xraylib libxrl7-dev libxrlf03-7 libxrl-perl`
 
 ## Mac OS X
 
@@ -122,12 +107,14 @@ which will install xraylib along with its python bindings. It is also possible t
 
 > `sudo port variants xraylib`
 
+We have also released a universal framework (32/64-bit Intel) for inclusion in Xcode projects. A zipfile containing the framework can be found in the [Downloads](http://lvserver.ugent.be/xraylib) folder. After unpacking, either drag it straight into your Xcode project or copy it into /Library/Frameworks
+
 ## Windows SDK
 
 We have created two xraylib SDKs (32- and 64-bit) for the Windows operating system. To install, download the xraylib-{version}-win32.exe or xraylib-{version}-win64.exe file from the **[Downloads](http://lvserver.ugent.be/xraylib) repository** and double-click to activate the installation wizard.
 Depending on the selected options, this will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
 
-The SDK also contains bindings for IDL (32-bit version only) and Python , as well as bindings for the .NET framework.
+The SDK also contains bindings for IDL and Python , as well as bindings for the .NET framework.
 The PYTHONPATH, IDL\_PATH and IDL\_DLM\_PATH environment variables will be set correctly during installation making the bindings immediately available to the user. 
 When activating the Python bindings, the xraylib command-line utility will also be installed (called `xraylib-cli.py`), and its location will be added to the PATH environment variable.
 The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package, as well as some advice on how to use it. The Visual C++ 2008 and 2010 Redistributable libraries will be installed if necessary.

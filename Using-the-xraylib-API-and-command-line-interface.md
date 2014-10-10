@@ -1,5 +1,6 @@
-* **[Using the C library on Linux and Mac OS X](#using-the-c-library-on-linux-and-mac-os-x)**
+* **[Using the C library with pkg-config](#using-the-c-library-with-pkg-config)**
 * **[Using the C library in Visual Studio (Windows)](#using-the-c-library-in-visual-studio-windows)**
+* **[Using the framework in Mac OS X](#using-the-framework-in-mac-os-x)**
 * **[Fortran bindings (Linux and Mac OS X)](#fortran-bindings-linux-and-mac-os-x)**
 * **[Python bindings](#python-bindings)**
 * **[Perl bindings (Linux and Mac OS X)](#perl-bindings-linux-and-mac-os-x)**
@@ -14,7 +15,7 @@
 * **[Command-line interface](#command-line-interface)**
 * **[Using xraylib: examples](#using-xraylib-examples)**
 
-## Using the C library on Linux and Mac OS X
+## Using the C library with pkg-config 
 
 The source code contains a pkg-config file that will facilitate the use of xraylib in combination with your own software, written in C, C++ or Objective-C.
 For example, you can compile program.c as follows:
@@ -23,13 +24,16 @@ For example, you can compile program.c as follows:
 
 This approach makes sure that the preprocessor finds the right headers and that the linker finds the library.
 Include the xraylib headers with:
+
 > `#include <xraylib.h>`
 
-Depending on the installation location of the library, it may be necessary to change the LD_LIBRARY_PATH and/or DYLD_LIBRARY_PATH environment variables. On some linux systems it is also possible to add a file containing the xraylib library location to the /etc/ld.so.conf.d directory and running ldconfig if linking errors appear at runtime.
+Depending on the installation location of the library, it may be necessary to change the LD_LIBRARY_PATH and/or DYLD_LIBRARY_PATH environment variables. On some Linux systems it is also possible to add a file containing the xraylib library location to the /etc/ld.so.conf.d directory and running ldconfig if linking errors appear at runtime.
 If xraylib was installed using our RPM or DEB packages, the required pkg-config file will only be available if the development package was also installed.
 Use the PKG_CONFIG_PATH variable if the pkg-config file is not picked up: this will probably be the case when compiling from source and using the default installation prefix.
 
-## Using the C library from Visual Studio
+pkg-config may also be used on the Windows platform, provided xraylib is compiled from source (usually with the MinGW compiler or using Cygwin).
+
+## Using the C library in Visual Studio (Windows)
 
 Open the property pages of your project. Go to *Configuration Properties* &rarr; *C/C++* &rarr; *General*.
 Add the Include folder of your xraylib installation to the *Additional IncludeDirectories* key.
@@ -40,6 +44,15 @@ With this, you should have access to the headers of xraylib when adding the foll
 In order to have successful linking to the xraylib dll, go in the property pages of your project to *Configuration Properties* &rarr; *Linker* &rarr; *General*, and add the location of the Lib folder of your xraylib installation to the *Additional Library Directories* key.
 The library itself can be specified from *Configuration Properties* &rarr; *Linker* &rarr; *Input*: add libxrl-7.lib to *Additional Dependencies*.
 
+## Using the framework in Mac OS X
+
+After installing the framework in /Library/Frameworks, you may link to it from within your Xcode application, or from the commandline:
+
+> `clang -framework xraylib -o test test.c`
+
+Include the header as:
+
+> `#import <xraylib/xraylib.h>`
 
 ## Fortran bindings
 
