@@ -19,7 +19,6 @@ all: $(SOURCES) $(OBJECTS)
 
 .md.tex:
 	gsed -e 's/\* \*\*\(.\{1,\}\)\*\*.\{0,\}//' \
-	    -e 's/^\* \[.\{1,\})$$//' \
 	    -e 's/## Table of contents//' \
 	    -e 's/\.\.\/wiki\/figures/figures/' \
 	    -e 's/^\(#\{2,3\}\) <a id="\(.\{1,\}\)"><\/a>\(.\{1,\}\)/\1 \3\nLABEL\2/' \

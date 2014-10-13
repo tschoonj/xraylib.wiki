@@ -70,6 +70,14 @@ To include the xraylib python module in your own scripts add the following line:
 
 > `import xraylib`
 
+xraylib 3.1.0 introduced an alternative implementation of the Python bindings, in which the arguments and return values are in fact [numpy](www.numpy.org) arrays (currently not supported on Windows). This is recommended whenever large amounts of calls to xraylib are required and performance becomes critical. This module, generated with [Cython](www.cython.org) may be loaded from your script with:
+
+> `import xraylib_np`
+
+Our testresults have shown that using this module one can obtain virtually identical performance as when using native C-code, or around 60 % faster compared to the default SWIG-generated bindings. The numpy based module does not export all functions from xraylib: those using strings and structs are not covered.
+
+Both the default (SWIG generated) and the numpy (Cython generated) modules can be used alongside each other.
+
 Depending on the install location of xraylib, it may be necessary to adjust the PYTHONPATH environment variable.
 
 ## Perl bindings (Linux and Mac OS X)
@@ -144,6 +152,8 @@ Furthermore, you may have to modify your `php.ini` file by updating it with a ne
 and by modifying the include_path:
 
 > `include_path=<path_to_xraylib.php>`
+
+The PHP bindings have been used to generate the [online calculator](http://lvserver.ugent.be/xraylib-web).
 
 ## Matlab bindings
 

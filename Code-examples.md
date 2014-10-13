@@ -1,5 +1,6 @@
 * **[Fundamental parameter method (Fortran 2003)](#fundamental-parameter-method-fortran-2003)**
 * **[Transmission efficiency using Monte-Carlo method (Ruby)](#transmission-efficiency-using-monte-carlo-method-ruby)**
+* **[More examples](#more-examples)**
 
 In this section we will demonstrate how to use xraylib in some real-world situations. You should be able to compile (if necessary) and run these examples after installing xraylib with the required bindings.
 
@@ -73,4 +74,19 @@ printf("MC fraction: %f\n", Float(transmitted)/total)
 printf("True fraction: %f\n", Math.exp(-mu_rho*thickness))
 ```
 
+## More examples
 
+The xraylib example folder contains example files for all the languages that are officially supported. Click on the following to links to access them directly.
+
+* [C](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample1.c)
+* [Perl](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample2.pl)
+* [Fortran 2003](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample3.f90)
+* [IDL](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample4.pro)
+* [Python](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample5.py)
+* [C++](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample6.cpp)
+* [Java](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample7.java)
+* [C#](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample8.cs)
+* [Lua](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample9.lua)
+* [Ruby](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample10.rb)
+* [PHP](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample12.php)
+* [Python-Numpy](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample13.py)
