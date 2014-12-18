@@ -294,6 +294,8 @@ double CSb_FluorLine_Kissel_no_Cascade(int Z, int line, double E)
 CS\_FluorLine\_Kissel and CbS\_FluorLine\_Kissel are mapped to resp. CS\_FluorLine\_Kissel\_Cascade and CSb\_FluorLine\_Kissel\_Cascade.
 Using these functions, it is possible to examine the influence of the two different cascade types separately, but keep in mind that in reality they will always be occuring simultaneously.
 
+All CS\_FluorLine* functions offer XRF cross sections for both K- and L-lines (provided the corresponding shells can be excited), but only the CS_\FluorLine\_Kissel* functions offer also the M-line XRF cross sections!
+
 ## Radiative rates
 
 ```c
