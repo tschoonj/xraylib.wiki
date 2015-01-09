@@ -105,7 +105,15 @@ After this, one can install *xraylib* by executing the following command:
 
 ## Mac OS X
 
-The easiest way to install *xraylib* on Mac OS X is through [Macports](http://www.macports.org/).
+The recommended way to install *xraylib* on Mac OS X is through [Homebrew](http://brew.sh). In a terminal type in the following command:
+
+> `brew install homebrew/science/xraylib`
+
+Most bindings are supported, as can be seen when invoking the `info` option:
+
+> `brew info homebrew/science/xraylib`
+
+An alternative way to install *xraylib* is through [Macports](http://www.macports.org/).
 Launch a Terminal and type in:
 
 > `sudo port install xraylib`
@@ -133,4 +141,3 @@ It should be noted that both 32-bit and 64-bit SDKs can be installed alongside e
 With the release of version 2.14.0, a special version of the *xraylib* command-line utility was created for the Windows platform. The installer xraylib-{version}-win32-cli.exe can be found in the **[Downloads](http://lvserver.ugent.be/xraylib) repository**. It will install the executable xraylib.exe, as well as some auxiliary files and the Visual C++ 2008 Redistributable libraries (if necessary). This executable was constructed using py2exe and contains the *xraylib* dll, Python bindings and scripts as well as the Python interpreter version 2.7.
 
 After the installation, typing in: xraylib.exe at the command prompt will launch the application. The PATH environment variable should pick it up.
-
