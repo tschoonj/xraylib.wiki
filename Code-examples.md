@@ -1,5 +1,5 @@
 * **[Fundamental parameter method (Fortran 2003)](#fundamental-parameter-method-fortran-2003)**
-* **[Transmission efficiency using Monte-Carlo method (Ruby)](#transmission-efficiency-using-monte-carlo-method-ruby)**
+* **[Transmission efficiency using Monte Carlo method (Ruby)](#transmission-efficiency-using-monte-carlo-method-ruby)**
 * **[More examples](#more-examples)**
 
 In this section we will demonstrate how to use xraylib in some real-world situations. You should be able to compile (if necessary) and run these examples after installing xraylib with the required bindings.
@@ -45,9 +45,9 @@ WRITE (*, '(A, ES12.4)') 'xrf_intensity: ', xrf_intensity
 END PROGRAM fpm
 ```
 
-## Transmission efficiency using Monte-Carlo method (Ruby)
+## Transmission efficiency using Monte Carlo method (Ruby)
 
-The Monte-Carlo method is often used in the field of X-rays as it can be used to predict the outcome of experiments, provided that all the relevant physical datasets are present. xraylib can be used to this effect as is shown in the following example, written in Ruby, in which one determines the fraction of photons than manages to penetrate through a sample of a particular thickness along the beampath.
+The Monte Carlo method is often used in the field of X-rays as it can be used to predict the outcome of experiments, provided that all the relevant physical datasets are present. xraylib can be used to this effect as is shown in the following example, written in Ruby, in which one determines the fraction of photons than manages to penetrate through a sample of a particular thickness along the beampath.
 
 ```ruby
 require 'xraylib'

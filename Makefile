@@ -9,9 +9,9 @@ OBJECTS = Home.tex Installation-instructions.tex References-and-additional-resou
 
 all: $(SOURCES) $(OBJECTS)
 	@echo "Building documentation"	
-	pdflatex xraylib-manual.tex
-	pdflatex xraylib-manual.tex
-	pdflatex xraylib-manual.tex
+	xelatex xraylib-manual.tex
+	xelatex xraylib-manual.tex
+	xelatex xraylib-manual.tex
 	
 
 

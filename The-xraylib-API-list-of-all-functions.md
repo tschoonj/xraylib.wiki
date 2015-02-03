@@ -26,6 +26,8 @@
 
 **Important: with the release of version 3.0.0, we have changed all float datatypes to double! This may require users to make modifications to their existing C/C++/Obj-C and Fortran codes, as well as recompile their software that depends on xraylib. Apart from this datatype transition, we also changed the CompoundParser prototype.**
 
+Unless explicitly stated otherwise, all energies are assumed to be expressed in keV, whether used as input argument or return value.
+Similarly, all angles are assumed to be expressed in radians.
 
 ## Atomic weights
 
@@ -33,7 +35,7 @@
 double AtomicWeight(int Z);
 ```
 
-Given an element Z, returns its atomic weight
+Given an element `Z`, returns its atomic weight in g/mol.
 
 ## Element densities
 
@@ -41,7 +43,7 @@ Given an element Z, returns its atomic weight
 double ElementDensity(int Z);
 ```
 
-Given an element Z, returns its density at room temperature in g/cm<sup>3</sup>.
+Given an element `Z`, returns its density at room temperature in g/cm<sup>3</sup>.
 
 ## Cross sections
 
@@ -52,7 +54,7 @@ double CS_Rayl(int Z, double E);
 double CS_Compt(int Z, double E);
 ```
 
-Given an element Z and an energy E , these functions will return respectively the total absorption cross section, the photoionization cross section, the Rayleigh scattering cross section and the Compton scattering cross section, expressed in cm<sup>2</sup>/g.
+Given an element `Z` and an energy `E` , these functions will return respectively the total absorption cross section, the photoionization cross section, the Rayleigh scattering cross section and the Compton scattering cross section, expressed in cm<sup>2</sup>/g.
 
 ```c
 double CSb_Total(int Z, double E);
@@ -67,13 +69,13 @@ Identical to the last four functions, but the cross section is returned expresse
 double CS_KN(double E);
 ```
 
-Given an energy E , returns the Total Klein-Nishina cross section expressed in barn.
+Given an energy `E` , returns the total Klein-Nishina cross section expressed in barn.
 
 ```c
 double CS_Photo_Partial(int Z, int shell, double E);
 ```
 
-Given an element Z, shelltype shell and energy E , returns the partial photoionization cross section expressed in cm<sup>2</sup>/g.
+Given an element `Z`, shell-type macro `shell` and energy `E`, returns the partial photoionization cross section expressed in cm<sup>2</sup>/g.
 
 ```c
 double CSb_Photo_Partial(int Z, int shell, double E);
@@ -92,7 +94,7 @@ Identical to CS\_Total and CSb\_Total, but the photoionization contribution is c
 double CS_Energy(int Z, double E);
 ```
 
-Given an energy E, returns the mass-energy absorption cross section in cm<sup>2</sup>g
+Given an element `Z` and an energy `E`, returns the mass-energy absorption cross section in cm<sup>2</sup>g
 
 ```c
 double CS_Total_CP(const char compound[], double E);
@@ -108,7 +110,7 @@ double CSb_Total_Kissel_CP(const char compound[], double E);
 double CS_Energy(const char compound[], double E);
 ```
 
-Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name as first argument.
+Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name `compound` as first argument.
 
 ## Unpolarized differential scattering cross sections
 
@@ -116,20 +118,20 @@ Identical to the earlier mentioned functions, but require a chemical formula or 
 double DCS_Thoms(double theta);
 ```
 
-Given a scattering polar angle theta , returns the Thomson differential cross section expressed in barn.
+Given a scattering polar angle `theta`, returns the Thomson differential cross section expressed in barn.
 
 ```c
 double DCS_KN(double E, double theta);
 ```
 	
-Given an energy E and a scattering polar angle theta , returns the Klein-Nishina differential scattering cross section expressed in barn.
+Given an energy `E` and a scattering polar angle `theta`, returns the Klein-Nishina differential scattering cross section expressed in barn.
 
 ```c
 double DCS_Rayl(int Z, double E, double theta);
 double DCS_Compt(int Z, double E, double theta);
 ```
 
-Given an element Z, energy E and a scattering polar angle theta , returns respectively the differential Rayleigh and the differential Compton scattering cross section expressed in cm2/g/sterad.
+Given an element `Z`, energy `E` and a scattering polar angle `theta` , returns respectively the differential Rayleigh and the differential Compton scattering cross section expressed in cm<sup>2</sup>/g/sterad.
 
 ```c
 double DCSb_Rayl(int Z, double E, double theta);
@@ -145,7 +147,7 @@ double DCSb_Rayl_CP(const char compound[], double E, double theta);
 double DCSb_Compt_CP(const char compound[], double E, double theta);
 ```
 
-Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name as first argument.
+Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name `compound` as first argument.
 
 ## Polarized differential scattering cross sections
 
@@ -153,20 +155,20 @@ Identical to the earlier mentioned functions, but require a chemical formula or 
 double DCSP_Thoms(double theta, double phi);
 ```
 
-Given a scattering polar angle theta and scattering azimuthal angle phi , returns the Thomson differential cross section for a polarized beam expressed in barn.
+Given a scattering polar angle `theta` and scattering azimuthal angle `phi`, returns the Thomson differential cross section for a polarized beam expressed in barn.
 
 ```c
 double DCSP_KN(double E, double theta, double phi);
 ```
 
-Given an energy E , a scattering polar angle theta and scattering azimuthal angle phi , returns the Klein-Nishina differential cross section for a polarized beam expressed in barn.
+Given an energy `E`, a scattering polar angle `theta` and scattering azimuthal angle `phi`, returns the Klein-Nishina differential cross section for a polarized beam expressed in barn.
 
 ```c
 double DCSP_Rayl(int Z, double E, double theta, double phi);
 double DCSP_Compt(int Z, double E, double theta, double phi);
 ```
 
-Given an element E, an energy E , a scattering polar angle theta and scattering azimuthal angle phi , returns respectively the Rayleigh differential and Compton differential cross sections for a polarized beam expressed in cm2/g/sterad.
+Given an element `Z`, an energy `E` , a scattering polar angle `theta` and scattering azimuthal angle `phi`, returns respectively the Rayleigh differential and Compton differential cross sections for a polarized beam expressed in cm<sup>2</sup>/g/sterad.
 
 ```c
 double DCSPb_Rayl(int Z, double E, double theta, double phi);
@@ -182,7 +184,7 @@ double DCSPb_Rayl_CP(const char compound[], double E, double theta, double phi);
 double DCSPb_Compt_CP(const char compound[], double E, double theta, double phi);
 ```
 
-Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name as first argument.
+Identical to the earlier mentioned functions, but require a chemical formula or a NIST compound name `compound` as first argument.
 
 ## Scattering factors
 
@@ -190,26 +192,26 @@ Identical to the earlier mentioned functions, but require a chemical formula or 
 double  FF_Rayl(int Z, double q);
 ```
 
-Given an element Z and a momentum transfer q, returns the atomic form factor for Rayleigh scattering.
+Given an element `Z` and a momentum transfer `q` (expressed in Å<sup>-1</sup>), returns the atomic form factor for Rayleigh scattering.
 
 ```c
 double  SF_Compt(int Z, double q);
 ```
 
-Given an element Z and a momentum transfer q, returns the incoherent scattering function for Compton scattering.
+Given an element `Z` and a momentum transfer `q` (expressed in Å<sup>-1</sup>), returns the incoherent scattering function for Compton scattering.
 
 ```c
 double  MomentTransf(double E, double theta);
 ```
 
-Given an energy E and a scattering polar angle theta , returns the momentum transfer for X-ray photon scattering expressed in Angstrom-1.
+Given an energy `E` and a scattering polar angle `theta`, returns the momentum transfer for X-ray photon scattering expressed in Å<sup>-1</sup>.
 
 ```c
 double Fi(int Z, double E);
 double Fii(int Z, double E);
 ```
 
-Given an element Z and and energy E, returns respectively the anomalous scattering factors Fi and Fii.
+Given an element `Z` and and energy `E`, returns respectively the anomalous scattering factors Δf′ and Δf″.
 
 ## X-ray fluorescence line energies
 
@@ -217,7 +219,7 @@ Given an element Z and and energy E, returns respectively the anomalous scatteri
 double LineEnergy(int Z, int line);
 ```
 
-Given an element Z and linetype line , returns the line energy of the requested line expressed in keV.
+Given an element `Z` and line-type macro `line`, returns the energy of the requested XRF line expressed in keV.
 
 ## X-ray fluorescence yields
 
@@ -225,7 +227,7 @@ Given an element Z and linetype line , returns the line energy of the requested 
 double  FluorYield(int Z, int shell);
 ```
 
-Given an element Z and shelltype shell , returns the corresponding fluorescence yield .
+Given an element `Z` and shell-type macro `shell`, returns the corresponding fluorescence yield .
 
 ## Auger yields
 
@@ -233,7 +235,7 @@ Given an element Z and shelltype shell , returns the corresponding fluorescence 
 double  AugerYield(int Z, int shell);
 ```
 
-Given an element Z and shelltype shell , returns the corresponding Auger yield .
+Given an element `Z` and shell-type macro `shell`, returns the corresponding Auger yield .
 
 ## Coster-Kronig transition probabilities
 
@@ -241,7 +243,7 @@ Given an element Z and shelltype shell , returns the corresponding Auger yield .
 double  CosKronTransProb(int Z, int trans);
 ```
 
-Given an element Z and transition type trans , returns the corresponding Coster-Kronig transition probability.
+Given an element `Z` and transition-type macro `trans`, returns the corresponding Coster-Kronig transition probability.
 
 ## Absorption edge energies
 
@@ -249,7 +251,7 @@ Given an element Z and transition type trans , returns the corresponding Coster-
 double EdgeEnergy(int Z, int shell);
 ```
 
-Given an element Z and shelltype shell , returns the absorption edge energy expressed in keV.
+Given an element `Z` and shell-type macro `shell`, returns the absorption edge energy expressed in keV.
 
 ## Jump factors
 
@@ -257,7 +259,7 @@ Given an element Z and shelltype shell , returns the absorption edge energy expr
 double JumpFactor(int Z, int shell);
 ```
 
-Given an element Z and shelltype shell , returns the jump factor.
+Given an element `Z` and shell-type macro `shell`, returns the jump factor.
 
 ## X-ray fluorescence cross sections
 
@@ -265,13 +267,13 @@ Given an element Z and shelltype shell , returns the jump factor.
 double CS_FluorLine(int Z, int line, double E);
 ```
 
-Given an element Z, a linetype line and an energy E , returns the XRF cross section expressed in cm2/g
+Given an element `Z`, a line-type macro `line` and an energy `E`, returns the XRF cross section expressed in cm<sup>2</sup>/g
 
 ```c
 double CSb_FluorLine(int Z, int line, double E);
 ```
 
-Identical to the latter, but returns the cross section expressed in barn/atom. The last two functions calculate the XRF cross sections assuming the jump factor approximation. We offer also XRF cross sections calculated using the partial photoelectric effect cross sections calculated by Kissel et al. The corresponding functions are:
+Identical to the previous function, but returns the cross section expressed in barn/atom. These last two functions calculate the XRF cross sections assuming the jump factor approximation. We also offer XRF cross sections calculated using the partial photoelectric effect cross sections calculated by Kissel et al. The corresponding functions are:
 
 ```c
 double CS_FluorLine_Kissel(int Z, int line, double E);
@@ -291,10 +293,10 @@ double CS_FluorLine_Kissel_no_Cascade(int Z, int line, double E);
 double CSb_FluorLine_Kissel_no_Cascade(int Z, int line, double E);
 ```
 
-CS\_FluorLine\_Kissel and CbS\_FluorLine\_Kissel are mapped to resp. CS\_FluorLine\_Kissel\_Cascade and CSb\_FluorLine\_Kissel\_Cascade.
+`CS_FluorLine_Kissel` and `CbS_FluorLine_Kissel` are mapped to resp. `CS_FluorLine_Kissel_Cascade` and `CSb_FluorLine_Kissel_Cascade`.
 Using these functions, it is possible to examine the influence of the two different cascade types separately, but keep in mind that in reality they will always be occuring simultaneously.
 
-All CS\_FluorLine* functions offer XRF cross sections for both K- and L-lines (provided the corresponding shells can be excited), but only the CS_\FluorLine\_Kissel* functions offer also the M-line XRF cross sections!
+All `CS_FluorLine*` functions offer XRF cross sections for both K- and L-lines (provided the corresponding shells can be excited), but only the `CS_FluorLine_Kissel*` functions offer also the M-line XRF cross sections!
 
 ## Radiative rates
 
@@ -302,7 +304,7 @@ All CS\_FluorLine* functions offer XRF cross sections for both K- and L-lines (p
 double RadRate(int Z, int line);
 ```
 
-Given an element Z and a linetype line , returns the radiative rate.
+Given an element `Z` and a line-type macro `line`, returns the radiative rate.
 
 ## Non-radiative rates
 
@@ -310,7 +312,7 @@ Given an element Z and a linetype line , returns the radiative rate.
 double AugerRate(int Z, int auger);
 ```
 
-Given an element Z and an AUGER macro corresponding with the electons involved, returns the non-radiative rate.
+Given an element `Z` and an auger-type macro `auger` corresponding with the electrons involved, returns the non-radiative rate.
 
 ## Atomic level widths
 
@@ -318,7 +320,7 @@ Given an element Z and an AUGER macro corresponding with the electons involved, 
 double AtomicLevelWidth(int Z, int shell);
 ```
 
-Given an element Z and a shell, returns the atomic level width in keV.
+Given an element `Z` and a shell-type macro `shell`, returns the atomic level width in keV.
 
 ## Compton energy
 
@@ -326,17 +328,17 @@ Given an element Z and a shell, returns the atomic level width in keV.
 double ComptonEnergy(double E0, double theta);
 ```
 
-Given an initial photon energy E0 and a scattering polar angle theta , returns the photon energy after Compton scattering.
+Given an initial photon energy `E0` and a scattering polar angle `theta`, returns the photon energy after Compton scattering.
 
 ## Refractive indices
 
 ```c
-double Refractive_Index_Re(const char compound[], double E, double density);
-double Refractive_Index_Im(const char compound[], double E, double density);
-xrlComplex Refractive_Index(const char compound[], double E, double density);
+double Refractive_Index_Re(const char compound[], double E, double rho);
+double Refractive_Index_Im(const char compound[], double E, double rho);
+xrlComplex Refractive_Index(const char compound[], double E, double rho);
 ```
 
-Given a chemical formula, energy E and a density , return respectively the real, the imaginary or both parts of the refractive index. For a definition of `xrlComplex`, see the [crystal diffraction section](#crystal-diffraction).
+Given a chemical formula `compound`, energy `E` and a density `rho`, return respectively the real, the imaginary or both parts of the refractive index. For a definition of `xrlComplex`, see the [crystal diffraction section](#crystal-diffraction).
 
 ## Compton profiles
 
@@ -344,13 +346,13 @@ Given a chemical formula, energy E and a density , return respectively the real,
 double ComptonProfile(int Z, double pz);
 ```
 
-Given an element Z and a momentum pz, returns the Compton scattering profile.
+Given an element `Z` and a momentum `pz` (expressed in atomic units), returns the Compton scattering profile summed over all shells.
 
 ```c
 double ComptonProfile_Partial(int Z, int shell, double pz);
 ```
 
-Given an element Z, a shelltype shell and a momentum pz, returns the subshell Compton scattering profile.
+Given an element `Z`, a shell-type macro `shell` and a momentum `pz`, returns the Compton scattering profile for a particular subshell.
 
 ## Electronic configurations
 
@@ -358,7 +360,7 @@ Given an element Z, a shelltype shell and a momentum pz, returns the subshell Co
 double ElectronConfig(int Z, int shell);
 ```
 
-Given an element Z and a shelltype shell , returns the number of electrons the shell possesses.
+Given an element `Z` and a shell-type macro `shell` , returns the number of electrons the shell possesses.
 
 ## Crystal diffraction
 
@@ -366,35 +368,35 @@ Given an element Z and a shelltype shell , returns the number of electrons the s
 Crystal_Struct* Crystal_GetCrystal(const char* material, Crystal_Array* c_array);
 ```
 
-Get a pointer to a Crystal\_Struct of a given material from c\_array
-If c\_array is NULL then the internal array of crystals is searched.
-If not found, NULL is returned.
-The c\_array argument is only used in C, C++ and Fortran. The other bindings support only the internal array.
+Get a pointer to a Crystal\_Struct of a given crystal `material` from `c_array`.
+If `c_array` is `NULL` then the internal array of crystals is searched.
+If not found, `NULL` is returned.
+The `c_array` argument is only used in C, C++ and Fortran. The other bindings support only the internal array.
 
 ```c
-double Bragg_angle (Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller);
+double Bragg_angle (Crystal_Struct* cryst, double E, int i_miller, int j_miller, int k_miller);
 ```
 
-Computes the Bragg angle in radians for a given crystal, energy and Miller indices
+Computes the Bragg angle in radians for a given crystal `cryst`, energy `E` and Miller indices `i_miller`, `j_miller` and `k_miller`.
 
 ```c
-double Q_scattering_amplitude(Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller, double rel_angle);
+double Q_scattering_amplitude(Crystal_Struct* cryst, double E, int i_miller, int j_miller, int k_miller, double rel_angle);
 ```
 
-Computes the Q scattering amplitude for a given crystal, incident energy, Miller indices and relative angle.
+Computes the Q scattering amplitude for a given crystal `cryst`, incident energy `E`, Miller indices (`i_miller`, `j_miller` and `k_miller`) and relative angle `rel_angle`.
 
 ```c
-void Atomic_Factors (int Z, double energy, double q, double debye_factor, double* f0, double* f_primep, double* f_prime2);
+void Atomic_Factors (int Z, double E, double q, double debye_factor, double* f0, double* f_prime, double* f_prime2);
 ```
 
-Computes the atomic factors f0, f’ and f’‘ for a given element Z, incidence energy and Debye factor.
-f0, f\_primep and f\_prime2 : pointers to doubles in C, C++, Fortran and IDL BUT return values in Perl, Python and Lua!!
+Computes the atomic factors f<sub>0</sup> `f0`, Δf′ `f_prime` and Δf″ `f_prime2` for a given element `Z`, incident energy `E`, momentum transfer `q` and Debye factor `debye_factor`.
+`f0`, `f_prime` and `f_prime2` are pointers to doubles in C, C++, Fortran and IDL BUT return values in Perl, Python and Lua!!
 
 ```c
-xrlComplex Crystal_F_H_StructureFactor (Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller, double debye_factor, double rel_angle);
+xrlComplex Crystal_F_H_StructureFactor (Crystal_Struct* cryst, double E, int i_miller, int j_miller, int k_miller, double debye_factor, double rel_angle);
 ```
 
-Computes the F\_H Structure factor for a given crystal and parameters. The return value is a complex number
+Computes the F\_H Structure factor for a given crystal `cryst`, incident energy `E`, Miller indices (`i_miller`, `j_miller` and `k_miller`), Debye factor `debye_factor` and relative angle `rel_angle`. The return value is a complex number.
 
 ```c
 xrlComplex Crystal_F_H_StructureFactor_Partial (Crystal_Struct* crystal, double energy, int i_miller, int j_miller, int k_miller, double debye_factor, double rel_angle, int f0_flag, int f_prime_flag, int f_prime2_flag);
@@ -404,36 +406,46 @@ with:
 
 ```c
 typedef struct {
-	double re;   /* Real part */
-	double im;   /* Imaginary part */
+	double re;
+	double im;
 } xrlComplex;
 ```
 
-See also Crystal\_F\_H\_StructureFactor.
+with:
+
+* `re`: real part
+* `im`: imaginary part
+
+Wherever possible for the bindings (Python, IDL, Perl, Ruby, Fortran, C#), we have tried using the native complex number datatype in favor of a direct analogue of the xrlComplex struct.
+
+See also `Crystal_F_H_StructureFactor`.
+
 The Atomic structure factor has three terms:
- F = f0 + f’ + f’’
+
+>  F<sub>H</sub> = f<sub>0</sub> + Δf′ + Δf″.
+
 For each of these three terms, there is
-a corresponding \*\_flag argument which controls
-the numerical value used in computing F\_H:
+a corresponding `*_flag` argument which controls
+the numerical value used in computing F<sub>H</sub>:
 
-\*\_flag = 0 &rarr; Set this term to 0.
+`*_flag` = 0 &rarr; Set this term to 0.
 
-\*\_flag = 1 &rarr; Set this term to 1. Only used for f0.
+`*_flag` = 1 &rarr; Set this term to 1. Only used for f<sub>0</sub>.
 
-\*\_flag = 2 &rarr; Set this term to the value given.
-
-```c
-double Crystal_UnitCellVolume (Crystal_Struct* crystal);
-```
-
-Computes the unit cell volume for a given crystal. Structures obtained from the official array will have their volume in .volume
+`*_flag` = 2 &rarr; Set this term to the value given.
 
 ```c
-double Crystal_dSpacing (Crystal_Struct* crystal, int i_miller, int j_miller, int k_miller);
+double Crystal_UnitCellVolume (Crystal_Struct* cryst);
 ```
 
-Computes the d-spacing for a given crystal and Miller indices.
-The routine assumes that if crystal.volume is nonzero then it holds a valid value. If (i,j,k) = (0,0,0) then zero is returned.
+Computes the unit cell volume for a crystal `cryst`. Structures obtained from the official array will have their volume in .volume
+
+```c
+double Crystal_dSpacing (Crystal_Struct* cryst, int i_miller, int j_miller, int k_miller);
+```
+
+Computes the d-spacing for a given crystal `cryst` and Miller indices (`i_miller`, `j_miller` and `k_miller`).
+The routine assumes that if `cryst->volume` is nonzero then it holds a valid value. If (i,j,k) = (0,0,0) then zero is returned.
 
 ## Compound parser
 
@@ -444,11 +456,21 @@ struct compoundData {
 	int *Elements;
 	double *massFractions;
 };
+```
 
+with:
+
+* `nElements`: number of different elements in the compound
+* `nAtomsAll`: number of atoms in the formula. Since indices may be real numbers, this member variable is of type double
+* `Elements`: a dynamically allocated array (length = `nElements`) containing the elements, in ascending order
+* `massFractions`: a dynamically allocated array (length = `nElements`) containing the mass fractions of the elements in Elements
+
+
+```c
 struct compoundData *CompoundParser(const char compoundString[])
 ```
 	
-The CompoundParser function will parse a chemical formula string and will allocate a compoundData structure with the results if successful, otherwise NULL is returned. 
+The CompoundParser function will parse a chemical formula `compoundString` and will allocate a compoundData structure with the results if successful, otherwise `NULL` is returned. 
 Chemical formulas may contain (nested) brackets, followed by an integer or real number (with a dot) subscript.
 Examples of accepted formulas are: `H2O`, `Ca5(PO4)3F`, `Ca5(PO4)F0.33Cl0.33(OH)0.33`.
 
@@ -456,17 +478,19 @@ The allocated memory should be freed with
 
 ```c
 FreeCompoundData(struct compoundData *cd); (C/C++/Obj-C and Fortran only)
+```
 
+```c
 char * AtomicNumberToSymbol(int Z);
 ```
 
-The AtomicNumberToSymbol function returns a pointer to a string containing the element symbol. If an error occurred, the NULL string is returned. The string should be freed after usage with the xrlFree function (C/C++/Obj-C and Fortran only).
+The AtomicNumberToSymbol function returns a pointer to a string containing the element for atomic number `Z`. If an error occurred, the `NULL` string is returned. The string should be freed after usage with the xrlFree function (C/C++/Obj-C and Fortran only).
 
 ```c
 int SymbolToAtomicNumber(char *symbol);
 ```
 
-The SymbolToAtomicNumber function returns the atomic number that corresponds with element symbol. If the element does not exist, 0 is returned.
+The SymbolToAtomicNumber function returns the atomic number that corresponds with element `symbol`. If the element does not exist, 0 is returned.
 
 ## NIST compound catalog
 
@@ -478,19 +502,29 @@ struct compoundDataNIST {
 	double *massFractions;
 	double density;
 };
+```
 
+with:
+
+* `name`: a string containing the full name of the compound, as retrieved from the NIST database
+* `nElements`: number of different elements in the compound
+* `Elements`: a dynamically allocated array (length = `nElements`) containing the elements, in ascending order
+* `massFractions`: a dynamically allocated array (length = `nElements`) containing the mass fractions of the elements in Elements
+* `density`: the density of the compound, expressed in g/cm<sup>3</sup>
+
+```c
 struct compoundDataNIST *GetCompoundDataNISTByName(const char compoundString[]);
 
 struct compoundDataNIST *GetCompoundDataNISTByIndex(int compoundIndex);
 ```
 
-Using these two functions it is possible to query the contents of [NISTs catalog](http://physics.nist.gov/cgi-bin/Star/compos.pl) of compound compositions and densities. The former takes a compound name and if a match is found, the corresponding newly allocated compoundDataNIST structure is returned, while the latter takes an index in the form of a `NIST_COMPOUND_*` macro as defined in xraylib-nist-compounds.h. The list of names can be queried using:
+Using these two functions it is possible to query the contents of [NISTs catalog](http://physics.nist.gov/cgi-bin/Star/compos.pl) of compound compositions and densities. The former takes a compound name `compoundString` and if a match is found, the corresponding newly allocated compoundDataNIST structure is returned, while the latter takes an index `compoundIndex` in the form of a NIST compound-type macro as defined in xraylib-nist-compounds.h. The list of compound names can be queried using:
 
 ```c
 char **GetCompoundDataNISTList(int *nCompounds);
 ```
 
-which returns a NULL terminated array of strings. Optionally, pass a pointer to an integer to obtain the number of strings in the array (pass NULL if value is not required). This option is only present in the C/C++/Obj-C implementation.
+which returns a `NULL` terminated array of strings. Optionally, pass a pointer to an integer `nCompounds` to obtain the number of strings in the array (pass `NULL` if value is not required). This option is only present in the C/C++/Obj-C implementation.
 The list can also be obtained at our [online xraylib calculator](http://lvserver.ugent.be/xraylib-web).
 
 After usage, the returned compoundDataNIST structures should be freed with (C/C++/Obj-C and Fortran only):
@@ -519,17 +553,17 @@ struct radioNuclideData {
 
 with:
 
-* name: a string containing the mass number (A), followed by the chemical element (e.g. 55Fe)
-* Z: atomic number of the radionuclide
-* A: mass number of the radionuclide
-* N: number of neutrons of the radionuclide
-* Z_xray: atomic number of the nuclide after decay, which should be used in calculating the energy of the emitted X-ray lines using LineEnergy
-* nXrays: number of emitted characteristic X-rays
-* XrayLines: array of *_LINE macros, identifying the emitted X-rays
-* XrayIntensities: array of photons per disintegration, one value per emitted X-ray
-* nGammas: number of emitted gamma-rays
-* GammaEnergies: array of emitted gamma-ray energies
-* GammaIntensities: array of emitted gamma-ray photons per disintegration
+* `name`: a string containing the mass number (A), followed by the chemical element (e.g. 55Fe)
+* `Z`: atomic number of the radionuclide
+* `A`: mass number of the radionuclide
+* `N`: number of neutrons of the radionuclide
+* `Z_xray`: atomic number of the nuclide after decay, which should be used in calculating the energy of the emitted X-ray lines using [`LineEnergy`](#x-ray-fluorescence-line-energies)
+* `nXrays`: number of emitted characteristic X-rays
+* `XrayLines`: a dynamically allocated array (length = `nXrays`) of line-type macros, identifying the emitted X-rays
+* `XrayIntensities`: a dynamically allocated array (length = `nXrays`) of photons per disintegration, one value per emitted X-ray
+* `nGammas`: number of emitted gamma-rays
+* `GammaEnergies`: a dynamically allocated array (length = `nGammas`) of emitted gamma-ray energies
+* `GammaIntensities`: a dynamically allocated array (length = `nGammas`) of emitted gamma-ray photons per disintegration
 
 ```
 struct radioNuclideData *GetRadioNuclideDataByName(const char radioNuclideString[]);
@@ -537,13 +571,13 @@ struct radioNuclideData *GetRadioNuclideDataByName(const char radioNuclideString
 struct radioNuclideData *GetRadioNuclideDataByIndex(int radioNuclideIndex);
 ```
 
-Use these two functions to query xraylib's database of X-ray emission profiles for several important radionuclides. The former expects the name of a radionuclide, while the latter takes a `RADIO_NUCLIDE_*` macro, as defined in xraylib-radionuclides.h. When successful, a freshly allocated radioNuclideData structure is returned. Query the list of names using:
+Use these two functions to query xraylib's database of X-ray emission profiles for several important radionuclides. The former expects the name `radioNuclideString` of a radionuclide, while the latter takes a radionuclide-type macro `radioNuclideIndex`, as defined in xraylib-radionuclides.h. When successful, a freshly allocated radioNuclideData structure is returned. Query the list of names using:
 
 ```c
 char **GetRadioNuclideDataList(int *nRadioNuclides);
 ```
 
-which returns a NULL terminated array of strings. Optionally, pass a pointer to an integer to obtain the number of strings in the array (pass NULL if value is not required). This option is only present in the C/C++/Obj-C implementation.
+which returns a `NULL` terminated array of strings. Optionally, pass a pointer to an integer `nRadioNuclides` to obtain the number of strings in the array (pass `NULL` if value is not required). This option is only present in the C/C++/Obj-C implementation.
 The list can also be obtained at our [online xraylib calculator](http://lvserver.ugent.be/xraylib-web).
 
 After usage, the returned radioNuclideData structures should be freed with (C/C++/Obj-C and Fortran only):
@@ -554,7 +588,7 @@ void FreeRadioNuclideData(struct radioNuclideData *radioNuclideData);
 
 ## Error handling
 
-xraylib's error handling consists of error messages that are presented to the user whenever necessary, most commonly when invalid arguments were detected. Internally a global variable `ExitStatis` will be set to 1 at the first occurrence of an error. It is possible to force the calling program to exit in this case, by using the `SetHardExit` function, before calling the function that could trigger the error. If you are merely interested in knowing whether an error occurred or not, check the return value of `GetExitStatus`, after calling the function that could trigger the error. Consider setting `SetExitStatus(0)` before to ensure that no previous errors would influence the outcome of `GetExitStatus`. The following functions determine the error handling behavior:
+xraylib's error handling consists of error messages that are presented to the user whenever necessary, most commonly when invalid arguments were detected. Internally a global variable `ExitStatus` will be set to 1 at the first occurrence of an error. It is possible to force the calling program to exit in this case, by using the `SetHardExit` function, before calling the function that could trigger the error. If you are merely interested in knowing whether an error occurred or not, check the return value of `GetExitStatus`, after calling the function that could trigger the error. Consider setting `SetExitStatus(0)` before to ensure that no previous errors would influence the outcome of `GetExitStatus`. The following functions determine the error handling behavior:
 
 ```c
 void SetHardExit(int hard_exit);
@@ -562,23 +596,23 @@ void SetHardExit(int hard_exit);
 
 Pass 1 to exit the program at the first error.
 
-
 ```c
 void SetExitStatus(int exit_status);
+
 int GetExitStatus(void);
 ```
 
-These two functions allow for the setting and getting of the ExitStatus. If it is equal to 1, then an error has occurred, while 0 indicates normal operation.
+These two functions allow for the setting and getting of the `ExitStatus`. If it is equal to 1, then an error has occurred, while 0 indicates normal operation.
 
+**The authors of xraylib strongly discourage the use of these three functions. Due to the internal use of a global variable, they are NOT thread-safe. Furthermore, some functions will set the `ExitStatus` variable to 1, although no error has occurred! This is considered a bug and will be fixed in a future update. For now, the authors recommend to check the return value of the functions: 0 indicates either an error or an unavailable quantity.**
 
-
-**The authors of xraylib strongly discourage the use of these three functions. Due to the internal use of a global variable, they are NOT thread-safe. Furthermore, some functions will set the ExitStatus variable to 1, although no error has occurred! This is considered a bug and will be fixed in a future update. For now, the authors recommend to check the return value of the functions: 0 indicates either an error or an unavailable quantity.**
-
-Since some of the error messages are in fact meaningless (mostly [XRF cross section functions](#x-ray-fluorescence-cross-sections)), it may be useful to turn them off completely. Use the following functions for this purpose:
+Since some of the error messages are in fact meaningless (in particular those produced by the [XRF cross section functions](#x-ray-fluorescence-cross-sections)), it may be useful to turn them off completely. Use the following functions for this purpose:
 
 ```c
 void SetErrorMessages(int status);
+
 int GetErrorMessages(void);
 ```
 
-Passing 0 to SetErrorMessages suppresses the output of the error messages, while 1 restores it.
+Passing 0 to `SetErrorMessages` suppresses the output of the error messages, while 1 restores it.
+
