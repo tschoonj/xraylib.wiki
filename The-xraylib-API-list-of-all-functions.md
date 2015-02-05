@@ -75,7 +75,7 @@ Given an energy `E` , returns the total Klein-Nishina cross section expressed in
 double CS_Photo_Partial(int Z, int shell, double E);
 ```
 
-Given an element `Z`, shell-type macro `shell` and energy `E`, returns the partial photoionization cross section expressed in cm<sup>2</sup>/g.
+Given an element `Z`, [shell-type macro](../wiki/Appendix-xraylib-macros#shell-macros) `shell` and energy `E`, returns the partial photoionization cross section expressed in cm<sup>2</sup>/g.
 
 ```c
 double CSb_Photo_Partial(int Z, int shell, double E);
@@ -219,7 +219,7 @@ Given an element `Z` and and energy `E`, returns respectively the anomalous scat
 double LineEnergy(int Z, int line);
 ```
 
-Given an element `Z` and line-type macro `line`, returns the energy of the requested XRF line expressed in keV.
+Given an element `Z` and [line-type macro](../wiki/Appendix-xraylib-macros#x-ray-fluorescence-line-macros) `line`, returns the energy of the requested XRF line expressed in keV.
 
 ## X-ray fluorescence yields
 
@@ -227,7 +227,7 @@ Given an element `Z` and line-type macro `line`, returns the energy of the reque
 double  FluorYield(int Z, int shell);
 ```
 
-Given an element `Z` and shell-type macro `shell`, returns the corresponding fluorescence yield .
+Given an element `Z` and [shell-type macro](../wiki/Appendix-xraylib-macros#shell-macros) `shell`, returns the corresponding fluorescence yield .
 
 ## Auger yields
 
@@ -235,7 +235,7 @@ Given an element `Z` and shell-type macro `shell`, returns the corresponding flu
 double  AugerYield(int Z, int shell);
 ```
 
-Given an element `Z` and shell-type macro `shell`, returns the corresponding Auger yield .
+Given an element `Z` and [shell-type macro](../wiki/Appendix-xraylib-macros#shell-macros) `shell`, returns the corresponding Auger yield .
 
 ## Coster-Kronig transition probabilities
 
@@ -243,7 +243,7 @@ Given an element `Z` and shell-type macro `shell`, returns the corresponding Aug
 double  CosKronTransProb(int Z, int trans);
 ```
 
-Given an element `Z` and transition-type macro `trans`, returns the corresponding Coster-Kronig transition probability.
+Given an element `Z` and [transition-type macro](../wiki/Appendix-xraylib-macros#coster-kronig-transition-macros) `trans`, returns the corresponding Coster-Kronig transition probability.
 
 ## Absorption edge energies
 
@@ -251,7 +251,7 @@ Given an element `Z` and transition-type macro `trans`, returns the correspondin
 double EdgeEnergy(int Z, int shell);
 ```
 
-Given an element `Z` and shell-type macro `shell`, returns the absorption edge energy expressed in keV.
+Given an element `Z` and [shell-type macro](../wiki/Appendix-xraylib-macros#shell-macros) `shell`, returns the absorption edge energy expressed in keV.
 
 ## Jump factors
 
@@ -259,7 +259,7 @@ Given an element `Z` and shell-type macro `shell`, returns the absorption edge e
 double JumpFactor(int Z, int shell);
 ```
 
-Given an element `Z` and shell-type macro `shell`, returns the jump factor.
+Given an element `Z` and [shell-type macro](../wiki/Appendix-xraylib-macros#shell-macros) `shell`, returns the jump factor.
 
 ## X-ray fluorescence cross sections
 
@@ -267,7 +267,7 @@ Given an element `Z` and shell-type macro `shell`, returns the jump factor.
 double CS_FluorLine(int Z, int line, double E);
 ```
 
-Given an element `Z`, a line-type macro `line` and an energy `E`, returns the XRF cross section expressed in cm<sup>2</sup>/g
+Given an element `Z`, a [line-type macro](../wiki/Appendix-xraylib-macros#x-ray-fluorescence-line-macros) `line` and an energy `E`, returns the XRF cross section expressed in cm<sup>2</sup>/g
 
 ```c
 double CSb_FluorLine(int Z, int line, double E);
@@ -304,7 +304,7 @@ All `CS_FluorLine*` functions offer XRF cross sections for both K- and L-lines (
 double RadRate(int Z, int line);
 ```
 
-Given an element `Z` and a line-type macro `line`, returns the radiative rate.
+Given an element `Z` and a [line-type macro](../wiki/Appendix-xraylib-macros#x-ray-fluorescence-line-macros) `line`, returns the radiative rate.
 
 ## Non-radiative rates
 
@@ -312,7 +312,7 @@ Given an element `Z` and a line-type macro `line`, returns the radiative rate.
 double AugerRate(int Z, int auger);
 ```
 
-Given an element `Z` and an auger-type macro `auger` corresponding with the electrons involved, returns the non-radiative rate.
+Given an element `Z` and an [Auger-type macro](../wiki/Appendix-xraylib-macros#auger-transition-macros) `auger` corresponding with the electrons involved, returns the non-radiative rate.
 
 ## Atomic level widths
 
@@ -320,7 +320,7 @@ Given an element `Z` and an auger-type macro `auger` corresponding with the elec
 double AtomicLevelWidth(int Z, int shell);
 ```
 
-Given an element `Z` and a shell-type macro `shell`, returns the atomic level width in keV.
+Given an element `Z` and a [shell-type macro](../wiki/Appendix-xraylib-macros#shell-macros) `shell`, returns the atomic level width in keV.
 
 ## Compton energy
 
@@ -352,7 +352,7 @@ Given an element `Z` and a momentum `pz` (expressed in atomic units), returns th
 double ComptonProfile_Partial(int Z, int shell, double pz);
 ```
 
-Given an element `Z`, a shell-type macro `shell` and a momentum `pz`, returns the Compton scattering profile for a particular subshell.
+Given an element `Z`, a [shell-type macro](../wiki/Appendix-xraylib-macros#shell-macros) `shell` and a momentum `pz`, returns the Compton scattering profile for a particular subshell.
 
 ## Electronic configurations
 
@@ -360,7 +360,7 @@ Given an element `Z`, a shell-type macro `shell` and a momentum `pz`, returns th
 double ElectronConfig(int Z, int shell);
 ```
 
-Given an element `Z` and a shell-type macro `shell` , returns the number of electrons the shell possesses.
+Given an element `Z` and a [shell-type macro](../wiki/Appendix-xraylib-macros#shell-macros) `shell` , returns the number of electrons the shell possesses.
 
 ## Crystal diffraction
 
@@ -518,7 +518,7 @@ struct compoundDataNIST *GetCompoundDataNISTByName(const char compoundString[]);
 struct compoundDataNIST *GetCompoundDataNISTByIndex(int compoundIndex);
 ```
 
-Using these two functions it is possible to query the contents of [NISTs catalog](http://physics.nist.gov/cgi-bin/Star/compos.pl) of compound compositions and densities. The former takes a compound name `compoundString` and if a match is found, the corresponding newly allocated compoundDataNIST structure is returned, while the latter takes an index `compoundIndex` in the form of a NIST compound-type macro as defined in xraylib-nist-compounds.h. The list of compound names can be queried using:
+Using these two functions it is possible to query the contents of [NISTs catalog](http://physics.nist.gov/cgi-bin/Star/compos.pl) of compound compositions and densities. The former takes a compound name `compoundString` and if a match is found, the corresponding newly allocated compoundDataNIST structure is returned, while the latter takes an index `compoundIndex` in the form of a [NIST compound-type macro](../wiki/Appendix-xraylib-macros#nist-compound-catalog-macros). The list of compound names can be queried using:
 
 ```c
 char **GetCompoundDataNISTList(int *nCompounds);
@@ -559,7 +559,7 @@ with:
 * `N`: number of neutrons of the radionuclide
 * `Z_xray`: atomic number of the nuclide after decay, which should be used in calculating the energy of the emitted X-ray lines using [`LineEnergy`](#x-ray-fluorescence-line-energies)
 * `nXrays`: number of emitted characteristic X-rays
-* `XrayLines`: a dynamically allocated array (length = `nXrays`) of line-type macros, identifying the emitted X-rays
+* `XrayLines`: a dynamically allocated array (length = `nXrays`) of [line-type macros](../wiki/Appendix-xraylib-macros#x-ray-fluorescence-line-macros), identifying the emitted X-rays
 * `XrayIntensities`: a dynamically allocated array (length = `nXrays`) of photons per disintegration, one value per emitted X-ray
 * `nGammas`: number of emitted gamma-rays
 * `GammaEnergies`: a dynamically allocated array (length = `nGammas`) of emitted gamma-ray energies
@@ -571,7 +571,7 @@ struct radioNuclideData *GetRadioNuclideDataByName(const char radioNuclideString
 struct radioNuclideData *GetRadioNuclideDataByIndex(int radioNuclideIndex);
 ```
 
-Use these two functions to query xraylib's database of X-ray emission profiles for several important radionuclides. The former expects the name `radioNuclideString` of a radionuclide, while the latter takes a radionuclide-type macro `radioNuclideIndex`, as defined in xraylib-radionuclides.h. When successful, a freshly allocated radioNuclideData structure is returned. Query the list of names using:
+Use these two functions to query xraylib's database of X-ray emission profiles for several important radionuclides. The former expects the name `radioNuclideString` of a radionuclide, while the latter takes a [radionuclide-type macro](../wiki/Appendix-xraylib-macros#radionuclide-macros) `radioNuclideIndex`. When successful, a freshly allocated radioNuclideData structure is returned. Query the list of names using:
 
 ```c
 char **GetRadioNuclideDataList(int *nRadioNuclides);
