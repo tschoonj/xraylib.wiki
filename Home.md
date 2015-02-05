@@ -19,3 +19,4 @@ The xraylib source code is distributed under the BSD license. A copy of this lic
 * **[The *xraylib* API: list of all functions](wiki/The-xraylib-API-list-of-all-functions)**
 * **[Code examples](wiki/Code-examples)**
 * **[References and additional resources](wiki/References-and-additional-resources)**
+* **[Appendix: *xraylib* macros](wiki/Appendix-xraylib-macros)**
