@@ -188,6 +188,17 @@ Identical to the earlier mentioned functions, but require a chemical formula or 
 
 ## Scattering factors
 
+In this section, we introduce the momentum transfer parameter `q`, which is used in several of the following functions. It should be noted that several definitions can be found of this parameter throughout the scientific literature, which vary mostly depending on the community where it is used. The crystallography and diffraction community for example, use the following definition:
+
+> q = 4π &times; sin(θ)/λ
+
+with θ the angle between the incident X-ray and the crystal scattering planes according to Bragg's law, and λ the wavelength.
+xraylib uses however, a different definition, in which θ corresponds to the scattering angle, which in case of Bragg scattering is equal to twice the angle from the previous definition. This new definition has the advantage of being useful when working with amorphous materials, as well as with incoherent scattering. Furthermore, our definition drops the 4π scale factor, in line with the definition by Hubbell et al in [*Atomic form factors, incoherent scattering functions, and photon scattering cross sections*, J. Phys. Chem. Ref. Data, Vol.4, No. 3, 1975](http://www.nist.gov/data/PDFfiles/jpcrd67.pdf):
+
+> q = E &times; sin(θ/2) &times; h &times; c &times; 10<sup>8</sup>
+
+with E the energy of the photon, h Planck's constant and c the speed of light. The unit of the returned momentum transfer is then Å<sup>-1</sup>.
+
 ```c
 double  FF_Rayl(int Z, double q);
 ```
