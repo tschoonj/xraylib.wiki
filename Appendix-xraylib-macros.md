@@ -6,7 +6,7 @@
 * **[NIST compound catalog macros](#nist-compound-catalog-macros)**
 * **[Radionuclide macros](#radionuclide-macros)**
 
-This appendix contains tables of all macros that are used by the xraylib API. These will be substituted at compile-time (C, C++, Objective-C) or run-time with a corresponding integer. These integers have intentionally not been included in these tables astheir direct usage is strongly discouraged: it is possible that these integers will change in future versions!
+This appendix contains tables of all macros that are used by the xraylib API. These will be substituted at compile-time (C, C++, Objective-C) or run-time with a corresponding integer. These integers have intentionally not been included in these tables as their direct usage is strongly discouraged: it is possible that these integers will change in future versions!
 
 ## Physical constants
 
@@ -18,7 +18,7 @@ xraylib provides several physical constants, which are commonly used in the fiel
 | Electron rest mass energy | 510.998928 | keV | `MEC2` |
 | Square of classical electron radius | 0.079407877 | barn | `RE2` |
 | Classical electron radius | 2.8179403267e-15 | m | `R_E` |
-| keV to Å<sup>-1</sup> conversion | 12.39841930 | - | `KEV2ANGST` |
+| keV to Å<sup>-1</sup> conversion | 12.39841930 | - | `KEV2ANGST` |
 
 ## X-ray fluorescence line macros
 
