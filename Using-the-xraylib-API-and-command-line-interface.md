@@ -220,7 +220,7 @@ function A = atomicweight(Z)
     if libisloaded('libxrl') == 0
     loadlibrary('C:\Windows\System32\libxrl-7.dll',...
                 'C:\Program Files\xraylib 64-bit\Include/xraylib.h',...
-                'alias','xrl')
+                'alias','libxrl')
     end
     A = calllib('libxrl','AtomicWeight',Z);
 end
