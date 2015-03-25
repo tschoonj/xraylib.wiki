@@ -66,6 +66,8 @@ require 'xraylib'
 
 compound = "Uranium Monocarbide"
 
+Xraylib.SetErrorMessages(0)
+
 cdn = Xraylib.GetCompoundDataNISTByName(compound)
 density = cdn['density'] #g/cm3
 thickness = 0.01 #cm
@@ -84,6 +86,20 @@ transmitted += 1 if x > thickness
 printf("transmitted: %i\n", transmitted)
 printf("MC fraction: %f\n", Float(transmitted)/total)
 printf("True fraction: %f\n", Math.exp(-mu_rho*thickness))
+```
+
+Save as `mc.rb` and execute with:
+
+```bash
+ruby mc.rb
+```
+
+This should produce the following output:
+
+```bash
+transmitted: 23438
+MC fraction: 0.234380
+True fraction: 0.233201
 ```
 
 ## More examples
