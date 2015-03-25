@@ -29,7 +29,7 @@ CHARACTER (len=50) :: apatite = 'Ca5(PO4)3(OH)0.33F0.33Cl0.33'
 REAL (C_DOUBLE), PARAMETER :: deg2rad = 3.14159265359/180.0
 
 cd => compoundParser(apatite)
-w_Ca = cd%massFractions(6)
+w_Ca = cd%massFractions(6) ! fortran array indexing starts at 1!!!!
 
 mu_0 = CS_Total_CP(apatite, beam_energy)
 mu_1 = CS_Total_CP(apatite, LineEnergy(20, KL3_LINE))
@@ -43,6 +43,18 @@ CALL FreeCompoundData(cd)
 
 WRITE (*, '(A, ES12.4)') 'xrf_intensity: ', xrf_intensity
 END PROGRAM fpm
+```
+
+Save as `fpm.f90` and compile with:
+
+```bash
+gfortran -o fpm `pkg-config --cflags libxrlf03` fpm.f90 `pkg-config --libs libxrlf03`
+```
+
+Executing `fpm` should produce the following output:
+
+```bash
+xrf_intensity:   3.5380E+01
 ```
 
 ## Transmission efficiency using Monte Carlo method (Ruby)
