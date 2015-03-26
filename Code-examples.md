@@ -16,6 +16,8 @@ PROGRAM fpm
 USE :: xraylib
 USE, INTRINSIC :: ISO_C_BINDING
 
+IMPLICIT NONE
+
 REAL (C_DOUBLE) :: flux = 1E9 !photons/s
 REAL (C_DOUBLE) :: G = 1E-5
 REAL (C_DOUBLE) :: density = 3.19 !g/cm3
@@ -33,8 +35,8 @@ w_Ca = cd%massFractions(6) ! fortran array indexing starts at 1!!!!
 
 mu_0 = CS_Total_CP(apatite, beam_energy)
 mu_1 = CS_Total_CP(apatite, LineEnergy(20, KL3_LINE))
-chi = mu_0/SIN(deg2rad*alpha) + mu1/SIN(deg2rad*beta)
-A_corr = (1.0-EXP(-chi*density*thickness))/chi*density*thickness
+chi = mu_0/SIN(deg2rad*alpha) + mu_1/SIN(deg2rad*beta)
+A_corr = (1.0-EXP(-chi*density*thickness))/(chi*density*thickness)
 Q = CS_FluorLine_Kissel(20, KL3_LINE, beam_energy)
 
 xrf_intensity = flux*G*Q*w_Ca*density*thickness*A_corr
@@ -54,7 +56,7 @@ gfortran -o fpm `pkg-config --cflags libxrlf03` fpm.f90 `pkg-config --libs libxr
 Executing `fpm` should produce the following output:
 
 ```bash
-xrf_intensity:   3.5380E+01
+xrf_intensity:   1.0849E+01
 ```
 
 ## Transmission efficiency using Monte Carlo method (Ruby)
