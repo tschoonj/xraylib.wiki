@@ -96,7 +96,7 @@ Save as `mc.rb` and execute with:
 ruby mc.rb
 ```
 
-This should produce the following output:
+This should produce something similar (remember: it's a Monte Carlo simulation!) to the following output:
 
 ```bash
 transmitted: 23438
