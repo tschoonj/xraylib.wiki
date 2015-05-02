@@ -63,7 +63,7 @@ The python packages for Fedora contain bindings to both python2 and python3 inte
 
 ### Debian and Ubuntu
 
-Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Squeeze, Debian Wheezy, as well as a number of Ubuntu releases. For now only the python and fortran bindings are supported. More bindings will be packaged in the future.
+Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Squeeze, Wheezy and Jessie, as well as a number of Ubuntu releases. For now only the python and fortran bindings are supported. More bindings will be packaged in the future.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
 
 > `curl http://lvserver.ugent.be/apt/xmi.packages.key | sudo apt-key add -`
@@ -79,6 +79,11 @@ Debian Wheezy:
 
       deb http://lvserver.ugent.be/apt/debian wheezy stable
       deb-src http://lvserver.ugent.be/apt/debian wheezy stable
+
+Debian Jessie:
+
+      deb http://lvserver.ugent.be/apt/debian jessie stable
+      deb-src http://lvserver.ugent.be/apt/debian jessie stable
 
 Ubuntu Precise 12.04:
 

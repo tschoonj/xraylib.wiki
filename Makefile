@@ -7,12 +7,13 @@ OBJECTS = Home.tex Installation-instructions.tex References-and-additional-resou
 		Code-examples.tex Appendix-xraylib-macros.tex
 
 
-all: $(SOURCES) $(OBJECTS)
+xraylib-manual.pdf: $(SOURCES) $(OBJECTS)
 	@echo "Building documentation"	
 	xelatex xraylib-manual.tex
 	xelatex xraylib-manual.tex
 	xelatex xraylib-manual.tex
 	
+#xraylib-manual.pdf: all
 
 
 
@@ -40,7 +41,8 @@ all: $(SOURCES) $(OBJECTS)
 	    $@.bkp > $@
 	rm -f $<.bkp $@.bkp
 
-	
+scp: xraylib-manual.pdf
+	scp -P 6522 xraylib-manual.pdf schoon@lvserver.ugent.be:/var/www/html/xraylib/
 
 .SUFFIXES: .md .tex
 
