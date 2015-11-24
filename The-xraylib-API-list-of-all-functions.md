@@ -400,7 +400,7 @@ Computes the Q scattering amplitude for a given crystal `cryst`, incident energy
 void Atomic_Factors (int Z, double E, double q, double debye_factor, double* f0, double* f_prime, double* f_prime2);
 ```
 
-Computes the atomic factors f<sub>0</sup> `f0`, Δf′ `f_prime` and Δf″ `f_prime2` for a given element `Z`, incident energy `E`, momentum transfer `q` and Debye factor `debye_factor`.
+Computes the atomic factors f<sub>0</sub> `f0`, Δf′ `f_prime` and Δf″ `f_prime2` for a given element `Z`, incident energy `E`, momentum transfer `q` and Debye factor `debye_factor`.
 `f0`, `f_prime` and `f_prime2` are pointers to doubles in C, C++, Fortran and IDL BUT return values in Perl, Python and Lua!!
 
 ```c
