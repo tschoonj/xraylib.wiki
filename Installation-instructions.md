@@ -3,6 +3,7 @@
 * **[Mac OS X](#mac-os-x)**
 * **[Windows SDK](#windows-sdk)**
 * **[Windows command-line utility](#windows-command-line-utility)**
+* **[Java JAR with OSGi support](#java-jar-with-osgi-support)**
 
 ## Compilation from source
 
@@ -63,17 +64,12 @@ The python packages for Fedora contain bindings to both python2 and python3 inte
 
 ### Debian and Ubuntu
 
-Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Squeeze, Wheezy and Jessie, as well as a number of Ubuntu releases. For now only the python and fortran bindings are supported. More bindings will be packaged in the future.
+Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Wheezy and Jessie, as well as a number of Ubuntu releases. For now only the python, fortran and perl bindings are supported. More bindings will be packaged in the future.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
 
 > `curl http://lvserver.ugent.be/apt/xmi.packages.key | sudo apt-key add -`
 
 Next, add the package download location corresponding to your distribution to the /etc/apt/sources.list file (as root):
-
-Debian Squeeze:
-
-      deb http://lvserver.ugent.be/apt/debian squeeze stable
-      deb-src http://lvserver.ugent.be/apt/debian squeeze stable
 
 Debian Wheezy:
 
@@ -94,16 +90,6 @@ Ubuntu Trusty 14.04:
 
       deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu trusty stable
       deb-src http://lvserver.ugent.be/apt/ubuntu trusty stable
-
-Ubuntu Utopic 14.10:
-
-      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu utopic stable
-      deb-src http://lvserver.ugent.be/apt/ubuntu utopic stable
-
-Ubuntu Vivid 15.04:
-
-      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu vivid stable
-      deb-src http://lvserver.ugent.be/apt/ubuntu vivid stable
 
 Ubuntu Wily 15.10:
 
@@ -142,7 +128,7 @@ We have also released a universal framework (32/64-bit Intel) for inclusion in X
 ## Windows SDK
 
 We have created two xraylib SDKs (32- and 64-bit) for the Windows operating system. To install, download the xraylib-{version}-win32.exe or xraylib-{version}-win64.exe file from the **[Downloads](http://lvserver.ugent.be/xraylib) repository** and double-click to activate the installation wizard.
-Depending on the selected options, this will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++. For this last compiler use the libxrl-{version}-bcc.lib file to link.
+Depending on the selected options, this will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++ (32-bit only). For this last compiler use the libxrl-{version}-bcc.lib file to link.
 
 The SDK also contains bindings for IDL and Python , as well as bindings for the .NET framework.
 The PYTHONPATH, IDL\_PATH and IDL\_DLM\_PATH environment variables will be set correctly during installation making the bindings immediately available to the user. 
@@ -156,3 +142,11 @@ It should be noted that both 32-bit and 64-bit SDKs can be installed alongside e
 With the release of version 2.14.0, a special version of the *xraylib* command-line utility was created for the Windows platform. The installer xraylib-{version}-win32-cli.exe can be found in the **[Downloads](http://lvserver.ugent.be/xraylib) repository**. It will install the executable xraylib.exe, as well as some auxiliary files and the Visual C++ 2008 Redistributable libraries (if necessary). This executable was constructed using py2exe and contains the *xraylib* dll, Python bindings and scripts as well as the Python interpreter version 2.7.
 
 After the installation, typing in: xraylib.exe at the command prompt will launch the application. The PATH environment variable should pick it up.
+
+## Java JAR with OSGi support
+
+xraylib release 3.2.0 introduces a completely rewritten implementation of the Java bindings. Unlike the previously provided SWIG generated JNI bindings, this new version is rewritten in pure Java and is not linked to the xraylib shared library. The jar comes with an OSGi manifest and can therefore easily be integrated into software projects that support the OSGi standard (e.g. Eclipse).
+
+The jar is distributed separately and requires Java Runtime Enviroment 7 or later. It depends on [Apache Commons Math 3](https://commons.apache.org/proper/commons-math/). This dependency will be downloaded automatically when building the jar with the configure script: add `--enable-java` to the argument list to do this.
+
+Instead

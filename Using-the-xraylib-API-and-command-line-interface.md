@@ -6,7 +6,7 @@
 * **[Perl bindings (Linux and Mac OS X)](#perl-bindings-linux-and-mac-os-x)**
 * **[IDL bindings](#idl-bindings)**
 * **[Lua bindings (Linux and Mac OS X)](#lua-bindings-linux-and-mac-os-x)**
-* **[Java bindings (Linux and Mac OS X)](#java-bindings-linux-and-mac-os-x)**
+* **[Java bindings](#java-bindings)**
 * **[.NET bindings (Windows only)](#net-bindings-windows-only)**
 * **[Ruby bindings (Linux and Mac OS X)](#ruby-bindings-linux-and-mac-os-x)**
 * **[PHP bindings (Linux and Mac OS X)](#php-bindings-linux-and-mac-os-x)**
@@ -126,15 +126,18 @@ In order to use the Lua bindings, update the `LUA_CPATH` environment variable to
 require("xraylib")
 ```
 
-## Java bindings (Linux and Mac OS X)
+## Java bindings
 
-To load the xraylib bindings at runtime, include the line
+To import the xraylib jar, include the lines
 
 ```java
-System.loadLibrary("xraylib");
+import com.github.tschoonj.xraylib.*;
+import org.apache.commons.math3.complex.Complex;
 ```
 
 in your java code. You may have to update the `CLASSPATH` environment variable to make sure that it points to the location of the xraylib class variables at compile and runtime.
+
+In case of an error when calling an xraylib function (e.g. with invalid arguments) an`XraylibException` will be thrown instead of returning 0.0. The diffraction API can be used in two ways: using static methods (identical to the other bindings) or using an object oriented API.
 
 ## .NET bindings (Windows only)
 
