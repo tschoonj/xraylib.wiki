@@ -30,7 +30,7 @@ Depending on the requested install location, it may be necessary to perform the 
 
 > `make install`
 
-configure and make will try to build as many bindings as possible (except for the PHP bindings, which will only be built if the `--enable-php` option is passed). If some of these would be considered as redundant, it is possible to disable their compilation using `-—disable-binding` options to configure. See ./configure —help for a list of all options. Keep in mind though that for the command-line utility to work, the python bindings are essential.
+configure and make will try to build as many bindings as possible (except for the PHP and Pascal bindings, which will only be built if the `--enable-php` and/or `--enable-pascal` options are passed). If some of these would be considered as redundant, it is possible to disable their compilation using `-—disable-binding` options to configure. See `./configure -—help` for a list of all options. Keep in mind though that for the command-line utility to work, the python bindings are essential.
 
 The default behavior is for the libraries and the bindings to be installed in subdirectories of `--prefix=<your_installation_root>` (default is `/usr/local`). This could cause the user to be forced to define language specific environment variables before the bindings become usable. This problem can be circumvented by forcing the bindings to be installed in the default locations as set when the specific interpreter (Perl, Python etc) was built. For this purpose, the `--enable-perl-integration`, `--enable-python-integration`, `--enable-ruby-integration` and `--enable-php-integration` options were added to the configure script. This is considered an advanced feature and is not recommended for standard installations.
 
@@ -114,16 +114,7 @@ Most bindings are supported, as can be seen when invoking the `info` option:
 
 > `brew info homebrew/science/xraylib`
 
-An alternative way to install *xraylib* is through [Macports](http://www.macports.org/).
-Launch a Terminal and type in:
-
-> `sudo port install xraylib`
-
-which will install xraylib along with its python bindings. It is also possible to install the fortran, perl, java and lua bindings in this manner. Check out the different possibilities by invoking the variants option:
-
-> `sudo port variants xraylib`
-
-We have also released a universal framework (32/64-bit Intel) for inclusion in Xcode projects. A zipfile containing the framework can be found in the [Downloads](http://lvserver.ugent.be/xraylib) folder. After unpacking, either drag it straight into your Xcode project or copy it into /Library/Frameworks
+We have also released a universal framework (32/64-bit Intel) for inclusion in Xcode projects. A zipfile containing the framework can be found in the [Downloads](http://lvserver.ugent.be/xraylib) folder. After unpacking, either drag it straight into your Xcode project or copy it into /Library/Frameworks.
 
 ## Windows SDK
 
@@ -147,6 +138,7 @@ After the installation, typing in: xraylib.exe at the command prompt will launch
 
 xraylib release 3.2.0 introduces a completely rewritten implementation of the Java bindings. Unlike the previously provided SWIG generated JNI bindings, this new version is rewritten in pure Java and is not linked to the xraylib shared library. The jar comes with an OSGi manifest and can therefore easily be integrated into software projects that support the OSGi standard (e.g. Eclipse).
 
-The jar is distributed separately and requires Java Runtime Enviroment 7 or later. It depends on [Apache Commons Math 3](https://commons.apache.org/proper/commons-math/). This dependency will be downloaded automatically when building the jar with the configure script: add `--enable-java` to the argument list to do this.
+The jar is distributed separately and requires Java Runtime Enviroment 7 or later. It depends on [Apache Commons Math 3](https://commons.apache.org/proper/commons-math/) for the use of its Complex class, which is used by the diffraction API. 
 
-Instead
+This dependency will be downloaded automatically when building the jar with the configure script: add `--enable-java` to the argument list to do this. It is not shipped with the jar though!
+
