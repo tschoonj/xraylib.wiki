@@ -96,6 +96,11 @@ Ubuntu Wily 15.10:
       deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu wily stable
       deb-src http://lvserver.ugent.be/apt/ubuntu wily stable
 
+Ubuntu Xenial 16.04:
+
+      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu xenial stable
+      deb-src http://lvserver.ugent.be/apt/ubuntu xenial stable
+
 When the sources.list file contains the correct download locations, update the apt cache by running:
 
 > `sudo apt-get update`
