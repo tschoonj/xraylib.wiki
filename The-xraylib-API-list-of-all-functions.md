@@ -193,29 +193,29 @@ In this section, we introduce the momentum transfer parameter `q`, which is used
 > q = 4π &times; sin(θ)/λ
 
 with θ the angle between the incident X-ray and the crystal scattering planes according to Bragg's law, and λ the wavelength.
-xraylib uses however, a different definition, in which θ corresponds to the scattering angle, which in case of Bragg scattering is equal to twice the angle from the previous definition. This new definition has the advantage of being useful when working with amorphous materials, as well as with incoherent scattering. Furthermore, our definition drops the 4π scale factor, in line with the definition by Hubbell et al in [*Atomic form factors, incoherent scattering functions, and photon scattering cross sections*, J. Phys. Chem. Ref. Data, Vol.4, No. 3, 1975](http://www.nist.gov/data/PDFfiles/jpcrd67.pdf):
+xraylib uses however, a different definition, in which θ corresponds to the scattering angle, which in case of Bragg scattering is equal to twice the angle from the previous definition. This new definition has the advantage of being useful when working with amorphous materials, as well as with incoherent scattering. Furthermore, our definition drops the 4π scale factor, in line with the definition by Hubbell et al in [*Atomic form factors, incoherent scattering functions, and photon scattering cross sections*, J. Phys. Chem. Ref. Data, Vol.4, No. 3, 1975](https://srd.nist.gov/JPCRD/jpcrd67.pdf):
 
 > q = E &times; sin(θ/2) &times; h &times; c &times; 10<sup>8</sup>
 
-with E the energy of the photon, h Planck's constant and c the speed of light. The unit of the returned momentum transfer is then Å<sup>-1</sup>.
+with E the energy of the photon, h Planck's constant and c the speed of light. The unit of the returned momentum transfer is then Å<sup>-1</sup>.
 
 ```c
 double  FF_Rayl(int Z, double q);
 ```
 
-Given an element `Z` and a momentum transfer `q` (expressed in Å<sup>-1</sup>), returns the atomic form factor for Rayleigh scattering.
+Given an element `Z` and a momentum transfer `q` (expressed in Å<sup>-1</sup>), returns the atomic form factor for Rayleigh scattering.
 
 ```c
 double  SF_Compt(int Z, double q);
 ```
 
-Given an element `Z` and a momentum transfer `q` (expressed in Å<sup>-1</sup>), returns the incoherent scattering function for Compton scattering.
+Given an element `Z` and a momentum transfer `q` (expressed in Å<sup>-1</sup>), returns the incoherent scattering function for Compton scattering.
 
 ```c
 double  MomentTransf(double E, double theta);
 ```
 
-Given an energy `E` and a scattering polar angle `theta`, returns the momentum transfer for X-ray photon scattering expressed in Å<sup>-1</sup>.
+Given an energy `E` and a scattering polar angle `theta`, returns the momentum transfer for X-ray photon scattering expressed in Å<sup>-1</sup>.
 
 ```c
 double Fi(int Z, double E);
@@ -626,4 +626,3 @@ int GetErrorMessages(void);
 ```
 
 Passing 0 to `SetErrorMessages` suppresses the output of the error messages, while 1 restores it.
-
