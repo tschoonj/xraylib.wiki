@@ -4,6 +4,7 @@
 * **[Windows SDK](#windows-sdk)**
 * **[Windows command-line utility](#windows-command-line-utility)**
 * **[Java JAR with OSGi support](#java-jar-with-osgi-support)**
+* **[Anaconda](#anaconda)**
 
 ## Compilation from source
 
@@ -143,7 +144,20 @@ After the installation, typing in: xraylib.exe at the command prompt will launch
 
 xraylib release 3.2.0 introduces a completely rewritten implementation of the Java bindings. Unlike the previously provided SWIG generated JNI bindings, this new version is rewritten in pure Java and is not linked to the xraylib shared library. The jar comes with an OSGi manifest and can therefore easily be integrated into software projects that support the OSGi standard (e.g. Eclipse).
 
-The jar is distributed separately and requires Java Runtime Enviroment 7 or later. It depends on [Apache Commons Math 3](https://commons.apache.org/proper/commons-math/) for the use of its Complex class, which is used by the diffraction API. 
+The jar is distributed separately and requires Java Runtime Environment 7 or later. It depends on [Apache Commons Math 3](https://commons.apache.org/proper/commons-math/) for the use of its Complex class, which is used by the diffraction API. 
 
 This dependency will be downloaded automatically when building the jar with the configure script: add `--enable-java` to the argument list to do this. It is not shipped with the jar though!
+
+## Anaconda
+
+[Anaconda](https://www.continuum.io/anaconda) is a Python distribution that is particularly popular within the scientific community due to its support for packages that cannot (easily) be made pip-compatible due to the presence of C, C++ and Fortran code.
+
+Though several people have uploaded xraylib packages to their own channels, we are only supporting those provided by [conda-forge](https://github.com/conda-forge/xraylib-feedstock) for the Linux, macOS and Windows operating systems. Users of Windows are especially encouraged to use these packages as the next SDK will no longer include our own built binaries, thereby turning conda-forge into the exclusive distribution channel for xraylib's Python modules on Windows.
+
+In order to install the packages, execute the following command in your shell:
+
+````
+conda install -c conda-forge xraylib=3.2.0
+````
+
 
