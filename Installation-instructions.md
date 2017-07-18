@@ -55,11 +55,11 @@ and for Red Hat EL 7 based distributions:
 
 The *xraylib* packages themselves can then be downloaded using yum:
 
-> `su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl xraylib-lua xraylib-perl xraylib-ruby'`
+> `su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-lua xraylib-perl xraylib-ruby'`
 
 Updates can be installed in a similar way:
 
-> `su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-idl xraylib-lua xraylib-perl xraylib-ruby'`
+> `su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-lua xraylib-perl xraylib-ruby'`
 
 The python packages for Fedora contain bindings to both python2 and python3 interpreters. Since neither RHEL 6 nor 7 offers python3 in its default repository, no python3 bindings are available in the rpm packages.
 
