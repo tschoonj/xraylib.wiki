@@ -86,7 +86,7 @@ To include the xraylib python module in your own scripts add the following line:
 import xraylib
 ```
 
-xraylib 3.1.0 introduced an alternative implementation of the Python bindings, in which the arguments and return values are in fact [numpy](www.numpy.org) arrays (currently not supported on Windows). This is recommended whenever large amounts of calls to xraylib are required and performance becomes critical. This module, generated with [Cython](www.cython.org) may be loaded from your script with:
+xraylib 3.1.0 introduced an alternative implementation of the Python bindings, in which the arguments and return values are in fact [numpy](www.numpy.org) arrays. This is recommended whenever a particular xraylib functions needs to be called a lot and performance becomes critical. This module, generated with [Cython](www.cython.org) may be loaded from your script with:
 
 ```python
 import xraylib_np
