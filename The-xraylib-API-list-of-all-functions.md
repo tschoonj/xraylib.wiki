@@ -466,6 +466,8 @@ struct compoundData {
 	double nAtomsAll;
 	int *Elements;
 	double *massFractions;
+	double *nAtoms;
+	double molarMass;
 };
 ```
 
@@ -475,6 +477,8 @@ with:
 * `nAtomsAll`: number of atoms in the formula. Since indices may be real numbers, this member variable is of type double
 * `Elements`: a dynamically allocated array (length = `nElements`) containing the elements, in ascending order
 * `massFractions`: a dynamically allocated array (length = `nElements`) containing the mass fractions of the elements in Elements
+* `nAtoms`: a dynamically allocated array (length = `nElements`) containing the number of atoms each element has in the compound.
+* `molarMass`: the molar mass of the compound, in g/mol
 
 
 ```c

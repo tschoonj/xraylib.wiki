@@ -68,46 +68,39 @@ The python packages for Fedora contain bindings to both python2 and python3 inte
 Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Jessie and Stretch, as well as a number of Ubuntu releases. For now only the python, fortran and perl bindings are supported. More bindings will be packaged in the future.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
 
-> `curl http://lvserver.ugent.be/apt/xmi.packages.key | sudo apt-key add -`
+> `curl http://xmi-apt.tomschoonjans.eu/xmi.packages.key | sudo apt-key add -`
 
 Next, add the package download location corresponding to your distribution to the /etc/apt/sources.list file (as root):
 
 Debian Jessie:
 
-      deb http://lvserver.ugent.be/apt/debian jessie stable
-      deb-src http://lvserver.ugent.be/apt/debian jessie stable
+      deb http://xmi-apt.tomschoonjans.eu/debian jessie stable
+      deb-src http://xmi-apt.tomschoonjans.eu/debian jessie stable
 
 Debian Stretch:
 
-      deb http://lvserver.ugent.be/apt/debian stretch stable
-      deb-src http://lvserver.ugent.be/apt/debian stretch stable
-
-Ubuntu Precise 12.04:
-
-      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu precise stable
-      deb-src http://lvserver.ugent.be/apt/ubuntu precise stable
+      deb http://xmi-apt.tomschoonjans.eu/debian stretch stable
+      deb-src http://xmi-apt.tomschoonjans.eu/debian stretch stable
 
 Ubuntu Trusty 14.04:
 
-      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu trusty stable
-      deb-src http://lvserver.ugent.be/apt/ubuntu trusty stable
+      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu trusty stable
+      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu trusty stable
 
 Ubuntu Xenial 16.04:
 
-      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu xenial stable
-      deb-src http://lvserver.ugent.be/apt/ubuntu xenial stable
-
+      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu xenial stable
+      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu xenial stable
 
 Ubuntu Yakkety 16.10:
 
-      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu yakkety stable
-      deb-src http://lvserver.ugent.be/apt/ubuntu yakkety stable
-
+      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu yakkety stable
+      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu yakkety stable
 
 Ubuntu Zesty 17.04:
 
-      deb [arch=amd64] http://lvserver.ugent.be/apt/ubuntu zesty stable
-      deb-src http://lvserver.ugent.be/apt/ubuntu zesty stable
+      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu zesty stable
+      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu zesty stable
 
 When the sources.list file contains the correct download locations, update the apt cache by running:
 
@@ -134,10 +127,7 @@ We have also released a universal framework (32/64-bit Intel) for inclusion in X
 We have created two xraylib SDKs (32- and 64-bit) for the Windows operating system. To install, download the xraylib-{version}-win32.exe or xraylib-{version}-win64.exe file from the **[Downloads](http://lvserver.ugent.be/xraylib) repository** and double-click to activate the installation wizard.
 Depending on the selected options, this will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++ (32-bit only). For this last compiler use the libxrl-{version}-bcc.lib file to link.
 
-The SDK also contains bindings for IDL and Python , as well as bindings for the .NET framework.
-The PYTHONPATH, IDL\_PATH and IDL\_DLM\_PATH environment variables will be set correctly during installation making the bindings immediately available to the user. 
-When activating the Python bindings, the xraylib command-line utility will also be installed (called `xraylib-cli.py`), and its location will be added to the PATH environment variable.
-The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package, as well as some advice on how to use it. The Visual C++ 2008 and 2010 Redistributable libraries will be installed if necessary.
+The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package, as well as some advice on how to use it.
 
 It should be noted that both 32-bit and 64-bit SDKs can be installed alongside each other.
 
@@ -159,12 +149,12 @@ This dependency will be downloaded automatically when building the jar with the 
 
 [Anaconda](https://www.continuum.io/anaconda) is a Python distribution that is particularly popular within the scientific community due to its support for packages that cannot (easily) be made pip-compatible due to the presence of C, C++ and Fortran code.
 
-Though several people have uploaded xraylib packages to their own channels, we are only supporting those provided by [conda-forge](https://github.com/conda-forge/xraylib-feedstock) for the Linux, macOS and Windows operating systems. Users of Windows are especially encouraged to use these packages as the next SDK will no longer include our own built binaries, thereby turning conda-forge into the exclusive distribution channel for xraylib's Python modules on Windows.
+Though several people have uploaded xraylib packages to their own channels, we are only supporting those provided by [conda-forge](https://github.com/conda-forge/xraylib-feedstock) for the Linux, macOS and Windows operating systems. Users of Windows are especially encouraged to use these packages as the SDK no longer ships the xraylib Python modules, thereby turning conda-forge into the exclusive distribution channel for xraylib's Python modules on Windows.
 
 In order to install the packages, execute the following command in your shell:
 
 ````
-conda install -c conda-forge xraylib=3.2.0
+conda install -c conda-forge xraylib=3.3.0
 ````
 
 

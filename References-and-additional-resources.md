@@ -1,4 +1,4 @@
-Our work on _xraylib_ has been published in two peer-reviewed journals and has been presented at several conferences. Additional information can be found in the following resources.
+Our work on _xraylib_ has been published in two peer-reviewed journal manuscripts and has been presented at several conferences. Additional information can be found in the following resources.
 
 ## Papers
 

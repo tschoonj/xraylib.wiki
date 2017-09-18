@@ -7,7 +7,7 @@ OBJECTS = Home.tex Installation-instructions.tex References-and-additional-resou
 		Code-examples.tex Appendix-xraylib-macros.tex
 
 
-xraylib-manual.pdf: $(SOURCES) $(OBJECTS)
+xraylib-manual.pdf: $(SOURCES) $(OBJECTS) xraylib-manual.tex
 	@echo "Building documentation"	
 	xelatex xraylib-manual.tex
 	xelatex xraylib-manual.tex
@@ -30,7 +30,7 @@ xraylib-manual.pdf: $(SOURCES) $(OBJECTS)
 	    -e 's/](\.\.\/wiki\/\(.\{1,\}\)#/](#/g' \
 	    -e 's/](\.\.\/wiki\/\(.\{1,\}\))/](#\1)/g' \
 	    $< > $<.bkp
-	pandoc --wrap=none -f markdown_github -t latex -o $@.bkp $<.bkp
+	pandoc --metadata link-citations --wrap=none -f markdown_github -t latex -o $@.bkp $<.bkp
 	gsed -e 's/\\includegraphics\(.\{1,\}\)/\\begin{center}\\includegraphics[width=1.0\\textwidth]\1\\end{center}/' \
 	    -e 's/LABEL\(.\{1,\}\)/\\label{\1}/' \
             -e 's/BEGINSUB/$$_{/g' \
