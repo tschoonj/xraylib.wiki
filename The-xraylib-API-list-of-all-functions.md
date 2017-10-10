@@ -349,7 +349,7 @@ double Refractive_Index_Im(const char compound[], double E, double rho);
 xrlComplex Refractive_Index(const char compound[], double E, double rho);
 ```
 
-Given a chemical formula `compound`, energy `E` and a density `rho`, return respectively the real, the imaginary or both parts of the refractive index. For a definition of `xrlComplex`, see the [crystal diffraction section](#crystal-diffraction).
+Given a chemical formula `compound`, energy `E` and a density `rho` (expressed in g/cm3), return respectively the real, the imaginary or both parts of the refractive index. For a definition of `xrlComplex`, see the [crystal diffraction section](#crystal-diffraction).
 
 ## Compton profiles
 
