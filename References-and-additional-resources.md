@@ -12,6 +12,8 @@ Our work on _xraylib_ has been published in two peer-reviewed journal manuscript
 * The xraylib library for X- ray—matter interactions: recent developments. Tom Schoonjans, Antonio Brunetti, Bruno Golosio, Manuel Sanchez Del Rio, Vicente Armando Solé, Claudio Ferrero and Laszlo Vincze. European Conference on X-Ray Spectrometry, IAEA, Vienna, Austria, 18-22 June 2012
 * The xraylib library for X-ray-matter interactions. Tom Schoonjans, Antonio Brunetti, Bruno Golosio, Manuel Sanchez del Rio, Vicente Armando Solé, Claudio Ferrero and Laszlo Vincze. European Conference on X-Ray Spectrometry, Alma Mater Studiorum Università di Bologna, Italy, 15-20 June 2014 
 * The xraylib library for X-ray-matter interactions. Tom Schoonjans, Antonio Brunetti, Bruno Golosio, Manuel Sanchez del Rio, Vicente Armando Solé, Claudio Ferrero and Laszlo Vincze. European Conference on X-Ray Spectrometry, University of Gothenburg, Sweden, 19-24 June 2016 [PDF](http://lvserver.ugent.be/xraylib/poster_EXRS2016.pdf)
+* The xraylib library for X-ray-matter interactions. Tom Schoonjans, Antonio Brunetti, Bruno Golosio, Manuel Sanchez del Rio, Vicente Armando Solé, Claudio Ferrero and Laszlo Vincze. EXSA Workshop on Quantitative methods in X-Ray Spectrometry, Berlin, Sweden, 11-12 October 2017
+
 
 ## Oral presentation
 
