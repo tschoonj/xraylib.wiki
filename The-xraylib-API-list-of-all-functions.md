@@ -385,6 +385,16 @@ If not found, `NULL` is returned.
 The `c_array` argument is only used in C, C++ and Fortran. The other bindings support only the internal array.
 
 ```c
+char **Crystal_GetCrystalsList(Crystal_Array *c_array, int *nCrystals);
+```
+
+Get a `NULL`-terminated array of the names of the crystals in `c_array`. If `c_array` is `NULL`, the internal array of crystals will be used.
+If `nCrystals` is not NULL, it shall receive the number of crystalnames in the array.
+The returned array should be freed firstly by using xrlFree to deallocate all individual strings, and subsequently by using xrlFree to deallocate the array itself. 
+The `c_array` argument is only used in C, C++ and Fortran. The other bindings support only the internal array.
+The `nCrystals` argument is used only in C and C++.
+
+```c
 double Bragg_angle (Crystal_Struct* cryst, double E, int i_miller, int j_miller, int k_miller);
 ```
 
