@@ -106,7 +106,7 @@ True fraction: 0.233201
 
 ## More examples
 
-The xraylib example folder contains example files for all the languages that are officially supported. Click on the following to links to access them directly.
+The xraylib [example folder](https://github.com/tschoonj/xraylib/tree/master/example) contains example files for all the languages that are officially supported. Click on the following to links to access them directly.
 
 * [C](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample1.c)
 * [Perl](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample2.pl)
@@ -120,3 +120,4 @@ The xraylib example folder contains example files for all the languages that are
 * [Ruby](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample10.rb)
 * [PHP](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample12.php)
 * [Python-Numpy](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample13.py)
+* [Pascal](https://github.com/tschoonj/xraylib/blob/master/example/xrlexample14.pas)
