@@ -102,6 +102,11 @@ Ubuntu Artful 17.10:
     deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu artful stable
     deb-src http://xmi-apt.tomschoonjans.eu/ubuntu artful stable
 
+Ubuntu Bionic 18.04:
+
+    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
+    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
+
 When the sources.list file contains the correct download locations, update the apt cache by running:
 
 > `sudo apt-get update`
@@ -156,5 +161,4 @@ In order to install the packages, execute the following command in your shell:
 ````
 conda install -c conda-forge xraylib=3.3.0
 ````
-
 
