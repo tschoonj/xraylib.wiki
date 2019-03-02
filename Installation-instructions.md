@@ -92,20 +92,15 @@ Ubuntu Xenial 16.04:
       deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu xenial stable
       deb-src http://xmi-apt.tomschoonjans.eu/ubuntu xenial stable
 
-Ubuntu Zesty 17.04:
-
-      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu zesty stable
-      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu zesty stable
-
-Ubuntu Artful 17.10:
-
-    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu artful stable
-    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu artful stable
-
 Ubuntu Bionic 18.04:
 
     deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
     deb-src http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
+
+Ubuntu Cosmic 18.10:
+
+    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu cosmic stable
+    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu cosmic stable
 
 When the sources.list file contains the correct download locations, update the apt cache by running:
 
@@ -119,11 +114,11 @@ After this, one can install *xraylib* by executing the following command:
 
 The recommended way to install *xraylib* on Mac OS X is through [Homebrew](http://brew.sh). In a terminal type in the following command:
 
-> `brew install homebrew/science/xraylib`
+> `brew install tschoonj/tap/xraylib`
 
 Most bindings are supported, as can be seen when invoking the `info` option:
 
-> `brew info homebrew/science/xraylib`
+> `brew info tschoonj/tap/xraylib
 
 We have also released a universal framework (32/64-bit Intel) for inclusion in Xcode projects. A zipfile containing the framework can be found in the [Downloads](http://lvserver.ugent.be/xraylib) folder. After unpacking, either drag it straight into your Xcode project or copy it into /Library/Frameworks.
 
@@ -161,4 +156,3 @@ In order to install the packages, execute the following command in your shell:
 ````
 conda install -c conda-forge xraylib=3.3.0
 ````
-
