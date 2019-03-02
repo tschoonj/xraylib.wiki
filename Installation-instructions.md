@@ -118,7 +118,7 @@ The recommended way to install *xraylib* on Mac OS X is through [Homebrew](http:
 
 Most bindings are supported, as can be seen when invoking the `info` option:
 
-> `brew info tschoonj/tap/xraylib
+> `brew info tschoonj/tap/xraylib`
 
 We have also released a universal framework (32/64-bit Intel) for inclusion in Xcode projects. A zipfile containing the framework can be found in the [Downloads](http://lvserver.ugent.be/xraylib) folder. After unpacking, either drag it straight into your Xcode project or copy it into /Library/Frameworks.
 
