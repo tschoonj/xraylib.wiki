@@ -54,7 +54,7 @@ double CS_Rayl(int Z, double E);
 double CS_Compt(int Z, double E);
 ```
 
-Given an element `Z` and an energy `E` , these functions will return respectively the total absorption cross section, the photoionization cross section, the Rayleigh scattering cross section and the Compton scattering cross section, expressed in cm<sup>2</sup>/g.
+Given an element `Z` and an energy `E` , these functions will return respectively the total attenuation cross section, the photoionization cross section, the Rayleigh scattering cross section and the Compton scattering cross section, expressed in cm<sup>2</sup>/g.
 
 ```c
 double CSb_Total(int Z, double E);
