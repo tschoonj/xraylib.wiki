@@ -82,10 +82,10 @@ Debian Stretch:
       deb http://xmi-apt.tomschoonjans.eu/debian stretch stable
       deb-src http://xmi-apt.tomschoonjans.eu/debian stretch stable
 
-Ubuntu Trusty 14.04:
+Debian Buster:
 
-      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu trusty stable
-      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu trusty stable
+      deb http://xmi-apt.tomschoonjans.eu/debian buster stable
+      deb-src http://xmi-apt.tomschoonjans.eu/debian buster stable
 
 Ubuntu Xenial 16.04:
 
