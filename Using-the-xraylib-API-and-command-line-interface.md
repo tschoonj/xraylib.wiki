@@ -215,6 +215,18 @@ function A = atomicweight(Z)
     A = calllib('libxrl','AtomicWeight',Z);
 end
 ```
+### Mac:
+
+```Matlab
+function A = atomicweight(Z)
+    if libisloaded('libxrl') == 0
+    loadlibrary('/usr/local/lib/libxrl.dylib',...
+                '/usr/local/include/xraylib/xraylib.h')
+    end
+    A = calllib('libxrl','AtomicWeight',Z);
+end
+```
+
 
 ### Windows
 
@@ -228,6 +240,7 @@ function A = atomicweight(Z)
     A = calllib('libxrl','AtomicWeight',Z);
 end
 ```
+
 
 On both platforms one can query the available functions using:
 
