@@ -10,7 +10,7 @@
 * **[.NET bindings (Windows only)](#net-bindings-windows-only)**
 * **[Ruby bindings (Linux and Mac OS X)](#ruby-bindings-linux-and-mac-os-x)**
 * **[PHP bindings (Linux and Mac OS X)](#php-bindings-linux-and-mac-os-x)**
-* **[Matlab bindings (Linux and Windows)](#matlab-bindings-linux-and-windows)**
+* **[Matlab bindings](#matlab-bindings)**
 * **[Mathematica bindings](#mathematica-bindings)**
 * **[Command-line interface](#command-line-interface)**
 * **[Using xraylib: examples](#using-xraylib-examples)**
@@ -200,9 +200,9 @@ include_path=<path_to_xraylib.php>
 
 The PHP bindings have been used to generate the [online calculator](http://lvserver.ugent.be/xraylib-web).
 
-## Matlab bindings (Linux and Windows)
+## Matlab bindings
 
-It was reported that xraylib can be called on Linux and Windows by defining functions as in the following examples.
+It has been reported that xraylib can be called on Mac, Linux and Windows by defining functions as in the following examples.
 
 ### Linux:
 
@@ -242,7 +242,7 @@ end
 ```
 
 
-On both platforms one can query the available functions using:
+One can query the available functions using:
 
 ```Matlab
 libfunctions('libxrl', '-full')
