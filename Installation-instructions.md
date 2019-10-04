@@ -41,7 +41,7 @@ More information can be found in the README and INSTALL files that are included 
 
 ### Fedora, Centos, Scientific Linux
 
-To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of *xraylib* for the officially supported Fedora and Redhat EL/CentOS/Scientific Linux 6/7 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
+To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of *xraylib* for the officially supported Fedora and Redhat EL/CentOS/Scientific Linux 6/7/8 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
 
 > `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-fedora.noarch.rpm'`
 
@@ -53,6 +53,10 @@ and for Red Hat EL 7 based distributions:
 
 > `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-7.0-1.el7.noarch.rpm'`
 
+and for Red Hat EL 8 based distributions:
+
+> `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-8.0-1.el8.noarch.rpm'`
+
 The *xraylib* packages themselves can then be downloaded using yum:
 
 > `su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-lua xraylib-perl xraylib-ruby'`
@@ -61,7 +65,7 @@ Updates can be installed in a similar way:
 
 > `su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-lua xraylib-perl xraylib-ruby'`
 
-The python packages for Fedora contain bindings to both python2 and python3 interpreters. Since neither RHEL 6 nor 7 offers python3 in its default repository, no python3 bindings are available in the rpm packages.
+The python packages for Fedora and RHEL 8 contain bindings to both python2 and python3 interpreters. Since neither RHEL 6 nor 7 offers python3 in their default repositories, no python3 bindings are available in the rpm packages.
 
 ### Debian and Ubuntu
 
