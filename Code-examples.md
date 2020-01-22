@@ -15,6 +15,7 @@ PROGRAM fpm
 
 USE :: xraylib
 USE, INTRINSIC :: ISO_C_BINDING
+USE, INTRINSIC :: ISO_FORTRAN_ENV
 
 IMPLICIT NONE
 
@@ -26,11 +27,18 @@ REAL (C_DOUBLE) :: xrf_intensity, chi
 REAL (C_DOUBLE) :: mu_0, mu_1, w_Ca, A_corr, Q
 REAL (C_DOUBLE) :: alpha = 45.0, beta = 45.0 !degrees
 REAL (C_DOUBLE) :: beam_energy = 20.0 !keV
+TYPE (xrl_error), POINTER :: error => NULL()
 TYPE (compoundData), POINTER :: cd
 CHARACTER (len=50) :: apatite = 'Ca5(PO4)3(OH)0.33F0.33Cl0.33'
 REAL (C_DOUBLE), PARAMETER :: deg2rad = 3.14159265359/180.0
 
-cd => compoundParser(apatite)
+cd => CompoundParser(apatite, error)
+IF (ASSOCIATED(error)) THEN
+	! If the compound is invalid, an error message will be printed
+	WRITE (error_unit, '(A,A)') 'Error message: ', TRIM(error%message)
+	STOP
+ENDIF
+
 w_Ca = cd%massFractions(6) ! fortran array indexing starts at 1!!!!
 
 mu_0 = CS_Total_CP(apatite, beam_energy)
@@ -67,8 +75,6 @@ The Monte Carlo method is often used in the field of X-rays as it can be used to
 require 'xraylib'
 
 compound = "Uranium Monocarbide"
-
-Xraylib.SetErrorMessages(0)
 
 cdn = Xraylib.GetCompoundDataNISTByName(compound)
 density = cdn['density'] #g/cm3

@@ -1,6 +1,6 @@
 * **[Compilation from source](#compilation-from-source)**
 * **[Linux binary packages](#linux): [Fedora, Centos and Scientific Linux](#fedora-centos-scientific-linux) and [Debian and Ubuntu](#debian-and-ubuntu)**
-* **[Mac OS X](#mac-os-x)**
+* **[macOS](#macos)**
 * **[Windows SDK](#windows-sdk)**
 * **[Windows command-line utility](#windows-command-line-utility)**
 * **[Java JAR with OSGi support](#java-jar-with-osgi-support)**
@@ -31,7 +31,7 @@ Depending on the requested install location, it may be necessary to perform the 
 
 > `make install`
 
-configure and make will try to build as many bindings as possible (except for the PHP and Pascal bindings, which will only be built if the `--enable-php` and/or `--enable-pascal` options are passed). If some of these would be considered as redundant, it is possible to disable their compilation using `-—disable-binding` options to configure. See `./configure -—help` for a list of all options. Keep in mind though that for the command-line utility to work, the python bindings are essential.
+configure and make will try to build as many bindings as possible (except for the PHP and Pascal bindings, which will only be built if the `--enable-php` and/or `--enable-pascal` options are passed). If some of these would be considered as redundant, it is possible to disable their compilation using `-—disable-binding` options to configure. See `./configure -—help` for a list of all options.
 
 The default behavior is for the libraries and the bindings to be installed in subdirectories of `--prefix=<your_installation_root>` (default is `/usr/local`). This could cause the user to be forced to define language specific environment variables before the bindings become usable. This problem can be circumvented by forcing the bindings to be installed in the default locations as set when the specific interpreter (Perl, Python etc) was built. For this purpose, the `--enable-perl-integration`, `--enable-python-integration`, `--enable-ruby-integration` and `--enable-php-integration` options were added to the configure script. This is considered an advanced feature and is not recommended for standard installations.
 
@@ -41,15 +41,11 @@ More information can be found in the README and INSTALL files that are included 
 
 ### Fedora, Centos, Scientific Linux
 
-To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of *xraylib* for the officially supported Fedora and Redhat EL/CentOS/Scientific Linux 6/7/8 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
+To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of *xraylib* for the officially supported Fedora and Redhat EL/CentOS/Scientific Linux 7/8 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
 
 > `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-fedora.noarch.rpm'`
 
-for Red Hat EL 6 based distributions:
-
-> `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-6.0-1.el6.noarch.rpm'`
-
-and for Red Hat EL 7 based distributions:
+for Red Hat EL 7 based distributions:
 
 > `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-7.0-1.el7.noarch.rpm'`
 
@@ -59,37 +55,32 @@ and for Red Hat EL 8 based distributions:
 
 The *xraylib* packages themselves can then be downloaded using yum:
 
-> `su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-lua xraylib-perl xraylib-ruby'`
+> `su -c 'yum install xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-lua xraylib-perl xraylib-ruby xraylib-php'`
 
 Updates can be installed in a similar way:
 
 > `su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-lua xraylib-perl xraylib-ruby'`
 
-The python packages for Fedora and RHEL 8 contain bindings to both python2 and python3 interpreters. Since neither RHEL 6 nor 7 offers python3 in their default repositories, no python3 bindings are available in the rpm packages.
+The `xraylib-python` packages for Fedora and RHEL contain bindings for python3. If the python2 bindings are required, install `xraylib-python2`. Note that this package is only available for Fedora 30 and RHEL 7/8. A future xraylib release is expected to drop support for python2, and the user is strongly encouraged to switch to python3.
 
 ### Debian and Ubuntu
 
-Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Jessie and Stretch, as well as a number of Ubuntu releases. For now only the python, fortran and perl bindings are supported. More bindings will be packaged in the future.
+Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Stretch and Buster, as well as a number of Ubuntu releases. For now only the python, fortran and perl bindings are supported. More bindings will be packaged in the future.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
 
 > `curl http://xmi-apt.tomschoonjans.eu/xmi.packages.key | sudo apt-key add -`
 
 Next, add the package download location corresponding to your distribution to the /etc/apt/sources.list file (as root):
 
-Debian Jessie:
+Debian Buster:
 
-      deb http://xmi-apt.tomschoonjans.eu/debian jessie stable
-      deb-src http://xmi-apt.tomschoonjans.eu/debian jessie stable
+      deb http://xmi-apt.tomschoonjans.eu/debian buster stable
+      deb-src http://xmi-apt.tomschoonjans.eu/debian buster stable
 
 Debian Stretch:
 
       deb http://xmi-apt.tomschoonjans.eu/debian stretch stable
       deb-src http://xmi-apt.tomschoonjans.eu/debian stretch stable
-
-Debian Buster:
-
-      deb http://xmi-apt.tomschoonjans.eu/debian buster stable
-      deb-src http://xmi-apt.tomschoonjans.eu/debian buster stable
 
 Ubuntu Xenial 16.04:
 
@@ -100,11 +91,6 @@ Ubuntu Bionic 18.04:
 
     deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
     deb-src http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
-
-Ubuntu Disco 19.04:
-
-    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu disco stable
-    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu disco stable
 
 Ubuntu Eoan 19.10:
 
@@ -117,11 +103,13 @@ When the sources.list file contains the correct download locations, update the a
 
 After this, one can install *xraylib* by executing the following command:
 
-> `sudo apt-get install libxrl7 xraylib libxrl7-dev libxrlf03-7 libxrl-perl`
+> `sudo apt-get install libxrl11 libxrl11-dev libxrlf03-11 libxrl-perl python3-libxrl11`
 
-## Mac OS X
+The python2 bindings can be obtained by installing `python2-libxrl11`. Users are strongly encouraged to use the python3 bindings exclusively, as python2 support will be dropped in a future release.
 
-The recommended way to install *xraylib* on Mac OS X is through [Homebrew](http://brew.sh). In a terminal type in the following command:
+## macOS
+
+The recommended way to install *xraylib* on macOS is through [Homebrew](https://brew.sh). In a terminal type in the following command:
 
 > `brew install tschoonj/tap/xraylib`
 
@@ -133,26 +121,17 @@ We have also released a universal framework (32/64-bit Intel) for inclusion in X
 
 ## Windows SDK
 
-We have created two xraylib SDKs (32- and 64-bit) for the Windows operating system. To install, download the xraylib-{version}-win32.exe or xraylib-{version}-win64.exe file from the **[Downloads](http://lvserver.ugent.be/xraylib) repository** and double-click to activate the installation wizard.
-Depending on the selected options, this will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++ and Borland C++ (32-bit only). For this last compiler use the libxrl-{version}-bcc.lib file to link.
+We have created an xraylib SDK (64-bit) for the Windows operating system. To install, download the xraylib-{version}-win64.exe file from the **[Downloads](http://lvserver.ugent.be/xraylib) repository** and double-click to activate the installation wizard.
+Depending on the selected options, this will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++.
 
 The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package, as well as some advice on how to use it.
-
-It should be noted that both 32-bit and 64-bit SDKs can be installed alongside each other.
-
-## Windows command-line utility
-
-With the release of version 2.14.0, a special version of the *xraylib* command-line utility was created for the Windows platform. The installer xraylib-{version}-win32-cli.exe can be found in the **[Downloads](http://lvserver.ugent.be/xraylib) repository**. It will install the executable xraylib.exe, as well as some auxiliary files and the Visual C++ 2008 Redistributable libraries (if necessary). This executable was constructed using py2exe and contains the *xraylib* dll, Python bindings and scripts as well as the Python interpreter version 2.7.
-
-After the installation, typing in: xraylib.exe at the command prompt will launch the application. The PATH environment variable should pick it up.
 
 ## Java JAR with OSGi support
 
 xraylib release 3.2.0 introduces a completely rewritten implementation of the Java bindings. Unlike the previously provided SWIG generated JNI bindings, this new version is rewritten in pure Java and is not linked to the xraylib shared library. The jar comes with an OSGi manifest and can therefore easily be integrated into software projects that support the OSGi standard (e.g. Eclipse).
 
-The jar is distributed separately and requires Java Runtime Environment 7 or later. It depends on [Apache Commons Math 3](https://commons.apache.org/proper/commons-math/) for the use of its Complex class, which is used by the diffraction API. 
+The jars (bin, sources and javadoc) are distributed via [JFrog](https://bintray.com/tschoonj/maven/xraylib) and [Maven Central](https://search.maven.org/artifact/com.github.tschoonj/xraylib), where instructions can be found to easily include xraylib in your Java projects. The xraylib java implementation has a single dependency: [Apache Commons Math 3](https://commons.apache.org/proper/commons-math/) for the use of its Complex class, which is used by the diffraction API.
 
-This dependency will be downloaded automatically when building the jar with the configure script: add `--enable-java` to the argument list to do this. It is not shipped with the jar though!
 
 ## Anaconda
 
@@ -163,5 +142,5 @@ Though several people have uploaded xraylib packages to their own channels, we a
 In order to install the packages, execute the following command in your shell:
 
 ````
-conda install -c conda-forge xraylib=3.3.0
+conda install -c conda-forge xraylib=4.0.0
 ````
