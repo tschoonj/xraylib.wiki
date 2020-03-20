@@ -49,7 +49,7 @@ Q = CS_FluorLine_Kissel(20, KL3_LINE, beam_energy)
 
 xrf_intensity = flux*G*Q*w_Ca*density*thickness*A_corr
 
-CALL FreeCompoundData(cd)
+DEALLOCATE(cd)
 
 WRITE (*, '(A, ES12.4)') 'xrf_intensity: ', xrf_intensity
 END PROGRAM fpm
