@@ -61,7 +61,7 @@ Updates can be installed in a similar way:
 
 > `su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-lua xraylib-perl xraylib-ruby'`
 
-The `xraylib-python` packages for Fedora and RHEL contain bindings for python3. If the python2 bindings are required, install `xraylib-python2`. Note that this package is only available for Fedora 30 and RHEL 7/8. A future xraylib release is expected to drop support for python2, and the user is strongly encouraged to switch to python3.
+The `xraylib-python` packages for Fedora and RHEL contain bindings for python3. If the python2 bindings are required, install `xraylib-python2`. Note that this package is only available for Fedora 30 and RHEL 7/8. The next xraylib release is expected to drop support for python2, and the user is strongly encouraged to switch to python3.
 
 ### Debian and Ubuntu
 
@@ -77,16 +77,6 @@ Debian Buster:
       deb http://xmi-apt.tomschoonjans.eu/debian buster stable
       deb-src http://xmi-apt.tomschoonjans.eu/debian buster stable
 
-Debian Stretch:
-
-      deb http://xmi-apt.tomschoonjans.eu/debian stretch stable
-      deb-src http://xmi-apt.tomschoonjans.eu/debian stretch stable
-
-Ubuntu Xenial 16.04:
-
-      deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu xenial stable
-      deb-src http://xmi-apt.tomschoonjans.eu/ubuntu xenial stable
-
 Ubuntu Bionic 18.04:
 
     deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
@@ -97,6 +87,12 @@ Ubuntu Eoan 19.10:
     deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu eoan stable
     deb-src http://xmi-apt.tomschoonjans.eu/ubuntu eoan stable
 
+Ubuntu Focal 20.04:
+
+    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu focal stable
+    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu focal stable
+
+
 When the sources.list file contains the correct download locations, update the apt cache by running:
 
 > `sudo apt-get update`
@@ -105,7 +101,7 @@ After this, one can install *xraylib* by executing the following command:
 
 > `sudo apt-get install libxrl11 libxrl11-dev libxrlf03-11 libxrl-perl python3-libxrl11`
 
-The python2 bindings can be obtained by installing `python2-libxrl11`. Users are strongly encouraged to use the python3 bindings exclusively, as python2 support will be dropped in a future release.
+The python2 bindings can be obtained by installing `python2-libxrl11`. Users are strongly encouraged to use the python3 bindings exclusively, as python2 support will be dropped in the next release.
 
 ## macOS
 
