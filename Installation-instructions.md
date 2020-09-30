@@ -2,7 +2,6 @@
 * **[Linux binary packages](#linux): [Fedora, Centos and Scientific Linux](#fedora-centos-scientific-linux) and [Debian and Ubuntu](#debian-and-ubuntu)**
 * **[macOS](#macos)**
 * **[Windows SDK](#windows-sdk)**
-* **[Windows command-line utility](#windows-command-line-utility)**
 * **[Java JAR with OSGi support](#java-jar-with-osgi-support)**
 * **[Anaconda](#anaconda)**
 
