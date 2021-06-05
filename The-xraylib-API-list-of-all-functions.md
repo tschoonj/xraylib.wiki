@@ -311,6 +311,31 @@ Using these functions, it is possible to examine the influence of the two differ
 
 All `CS_FluorLine*` functions offer XRF cross sections for both K- and L-lines (provided the corresponding shells can be excited), but only the `CS_FluorLine_Kissel*` functions offer also the M-line XRF cross sections!
 
+Often one will want to get the XRF production cross sections for multiple lines that result from an excitation of the same shell. If this has to be done many times, it may slow down your code tremendously. To overcome this, we introduced a new family of functions `CS_FluorShell` that return the XRF production cross section for a whole shell, instead of an individual line.
+
+```c
+double CS_FluorShell(int Z, int shell, double E, xrl_error **error);
+double CSb_FluorShell(int Z, int shell, double E, xrl_error **error);
+double CS_FluorShell_Kissel(int Z, int shell, double E, xrl_error **error);
+double CSb_FluorShell_Kissel(int Z, int shell, double E, xrl_error **error);
+double CS_FluorShell_Kissel_Cascade(int Z, int shell, double E, xrl_error **error);
+double CSb_FluorShell_Kissel_Cascade(int Z, int shell, double E, xrl_error **error);
+double CS_FluorShell_Kissel_Nonradiative_Cascade(int Z, int shell, double E, xrl_error **error);
+double CSb_FluorShell_Kissel_Nonradiative_Cascade(int Z, int shell, double E, xrl_error **error);
+double CS_FluorShell_Kissel_Radiative_Cascade(int Z, int shell, double E, xrl_error **error);
+double CSb_FluorShell_Kissel_Radiative_Cascade(int Z, int shell, double E, xrl_error **error);
+double CS_FluorShell_Kissel_no_Cascade(int Z, int shell, double E, xrl_error **error);
+double CSb_FluorShell_Kissel_no_Cascade(int Z, int shell, double E, xrl_error **error);
+```
+
+The relationship between the CS_FluorLine and CS_FluorShell function can be expressed as:
+
+```c
+CS_FluorLine = CS_FluorShell * RadRate
+```
+
+Care needs to be taken to use the correct shell and line macros!
+
 ## Radiative rates
 
 ```c
