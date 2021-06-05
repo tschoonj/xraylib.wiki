@@ -1,14 +1,15 @@
-* **[Compilation from source](#compilation-from-source)**
+* **[Downloading the source](#downloading-the-source)**
+* **[Compilation from source with Meson](#compilation-from-source-with-meson)**
+* **[Compilation from source with GNU Autotools](#compilation-from-source-with-gnu-autotools)**
 * **[Linux binary packages](#linux): [Fedora, Centos and Scientific Linux](#fedora-centos-scientific-linux) and [Debian and Ubuntu](#debian-and-ubuntu)**
 * **[macOS](#macos)**
 * **[Windows SDK](#windows-sdk)**
 * **[Java JAR with OSGi support](#java-jar-with-osgi-support)**
 * **[Anaconda](#anaconda)**
 
-## Compilation from source
+## Downloading the source
 
-**You can download the latest version of the *xraylib* source code from our [Downloads](http://lvserver.ugent.be/xraylib) repository.**
-I would recommend NOT to download the tagged version that is offered by Github, since this version does not come with the configure file. It is still possible though to compile the software based on this package, if you run `autoreconf -i` after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!).
+You can obtain the latest and historical releases of the *xraylib* source code from our [Downloads](http://lvserver.ugent.be/xraylib) repository.
 
 After downloading the tarball, unpack and compile the source code using the following commands:
 
@@ -17,6 +18,38 @@ After downloading the tarball, unpack and compile the source code using the foll
 > `tar xvf xraylib-version.tar`
 
 > `cd xraylib-version`
+
+I would strongly recommend NOT to download the tagged version that is offered by Github, since this version does not come with the `configure` file that is used when building with the GNU Autotools scripts. It is still possible though to compile the software based on this package, if you run `autoreconf -i` after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!).
+
+## Compilation from source with meson
+
+[Meson](https://mesonbuild.com) is a modern and fast build system with excellent support for all major platforms and compilers. xraylib 4.1.0 introduced support for this build system as an alternative to the older GNU Autotools based `configure` script and Makefiles. Since Meson does not need a bash shell to run, it is now possible to build using the Visual Studio compiler suite.
+
+Before proceding, you will need to install a sufficiently recent version of meson (>= 0.56.0) on your machine. Detailed instructions can be found [here](https://mesonbuild.com/Getting-meson.html). Since meson is written in Python, you will also need to install a suitable Python 3 interpreter.
+
+After unpacking the xraylib tarball, run the following commands to build xraylib:
+
+> `meson setup builddir --buildtype=release --prefix=<path-to-installation-dir>`
+
+> `ninja -C builddir`
+
+> `ninja -C builddir test`
+
+> `ninja -C builddir install`
+
+The last command may need to be executed as an administrator or root, depending on the chosen installation prefix.
+
+Several flags can be added to the meson command to tweak its behaviour such as which Python interpreter to use etc.
+
+To see the list of flags run:
+
+> `meson configure`
+
+Note that meson build supports only building the core C library, as well as the Fortran and Python bindings. If you need to build any of the other language bindings, you must use the GNU Autotools `configure` script!
+
+## Compilation from source with GNU Autotools
+
+After unpacking, run the `configure` script:
 
 > `./configure`
 
@@ -60,11 +93,11 @@ Updates can be installed in a similar way:
 
 > `su -c 'yum update xraylib xraylib-python xraylib-devel xraylib-fortran xraylib-lua xraylib-perl xraylib-ruby'`
 
-The `xraylib-python` packages for Fedora and RHEL contain bindings for python3. If the python2 bindings are required, install `xraylib-python2`. Note that this package is only available for Fedora 30 and RHEL 7/8. The next xraylib release is expected to drop support for python2, and the user is strongly encouraged to switch to python3.
+The `xraylib-python` packages for Fedora and RHEL contain bindings for python 3. Python 2 is no longer supported.
 
 ### Debian and Ubuntu
 
-Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Stretch and Buster, as well as a number of Ubuntu releases. For now only the python, fortran and perl bindings are supported. More bindings will be packaged in the future.
+Packages were created for Debian and Ubuntu. Currently the following flavors are supported: Debian Buster, as well as a number of Ubuntu releases. For now only the Python, Fortran and Perl bindings are supported. More bindings will be packaged in the future, depending on demand.
 In order to access these packages using your favorite package manager, execute the following command to import our public key:
 
 > `curl http://xmi-apt.tomschoonjans.eu/xmi.packages.key | sudo apt-key add -`
@@ -81,16 +114,20 @@ Ubuntu Bionic 18.04:
     deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
     deb-src http://xmi-apt.tomschoonjans.eu/ubuntu bionic stable
 
-Ubuntu Eoan 19.10:
-
-    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu eoan stable
-    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu eoan stable
-
 Ubuntu Focal 20.04:
 
     deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu focal stable
     deb-src http://xmi-apt.tomschoonjans.eu/ubuntu focal stable
 
+Ubuntu Groovy 20.10:
+
+    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu groovy stable
+    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu groovy stable
+
+Ubuntu Hirsute 21.04:
+
+    deb [arch=amd64] http://xmi-apt.tomschoonjans.eu/ubuntu hirsute stable
+    deb-src http://xmi-apt.tomschoonjans.eu/ubuntu hirsute stable
 
 When the sources.list file contains the correct download locations, update the apt cache by running:
 
@@ -99,8 +136,6 @@ When the sources.list file contains the correct download locations, update the a
 After this, one can install *xraylib* by executing the following command:
 
 > `sudo apt-get install libxrl11 libxrl11-dev libxrlf03-11 libxrl-perl python3-libxrl11`
-
-The python2 bindings can be obtained by installing `python2-libxrl11`. Users are strongly encouraged to use the python3 bindings exclusively, as python2 support will be dropped in the next release.
 
 ## macOS
 
@@ -137,5 +172,5 @@ Though several people have uploaded xraylib packages to their own channels, we a
 In order to install the packages, execute the following command in your shell:
 
 ````
-conda install -c conda-forge xraylib=4.0.0
+conda install -c conda-forge xraylib=4.1.0
 ````
