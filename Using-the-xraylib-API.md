@@ -2,6 +2,7 @@
 * **[Using the C library in Visual Studio (Windows)](#using-the-c-library-in-visual-studio-windows)**
 * **[Using the framework in macOS](#using-the-framework-in-macOS)**
 * **[Error handling](#error-handling)**
+* **[C++ bindings](#c-bindings)**
 * **[Fortran bindings (Linux and macOS)](#fortran-bindings-linux-and-macos)**
 * **[Python bindings](#python-bindings)**
 * **[Perl bindings (Linux and macOS)](#perl-bindings-linux-and-macos)**
@@ -48,7 +49,7 @@ With this, you should have access to the headers of xraylib when adding the foll
 ```
 
 In order to have successful linking to the xraylib dll, go in the property pages of your project to *Configuration Properties* &rarr; *Linker* &rarr; *General*, and add the location of the Lib folder of your xraylib installation to the *Additional Library Directories* key.
-The library itself can be specified from *Configuration Properties* &rarr; *Linker* &rarr; *Input*: add libxrl-7.lib to *Additional Dependencies*.
+The library itself can be specified from *Configuration Properties* &rarr; *Linker* &rarr; *Input*: add libxrl-11.lib to *Additional Dependencies*.
 
 ## Using the framework in macOS
 
@@ -135,6 +136,51 @@ This is perfectly fine, and is fact recommended if speed execution speed is para
 
 The use of the `xrl_error` argument is only relevant for those coding in C, C++, objC or Fortran. All other language bindings, as well as the Java implementation, provide an API that do not use this argument. Instead the xraylib authors have ensured that the error message gets translated into an exception, or similar depending on how the language deals with error handling. Instructions on how to exploit this feature can be found on a per language basis in the following sections.
 
+## C++ bindings
+
+The xraylib C++ bindings consist of a single header whose methods wrap their counterparts from the core C library, and are mostly meant to introduce C++ exception handling instead of having to use the `xrl_error` based API, even though that works just fine from C++ as well.
+
+Compilation of your software that uses these bindings can be done through:
+
+```bash
+g++ `pkg-config --cflags libxrl` program.cpp `pkg-config --libs libxrl`
+```
+
+On Visual Studio, you will need to add the location of the header to the *Additional IncludeDirectories* key in your project configuration.
+
+The C++ header is included in source code using:
+
+```c++
+#include <xraylib++.h>
+```
+
+Here is a short example that shows how to use these bindings:
+
+```c++
+#include "xraylib++.h"
+#include <cmath>
+#include <cassert>
+
+int main(int argc, char **argv) {
+	double width;
+
+	width = xrlpp::AtomicLevelWidth(26, K_SHELL);
+	assert(fabs(width - 1.19E-3) < 1E-6);
+	
+	width = xrlpp::AtomicLevelWidth(92, N7_SHELL);
+	assert(fabs(width - 0.31E-3) < 1E-8);
+	
+	try {
+		width = xrlpp::AtomicLevelWidth(185, K_SHELL);
+		abort();
+	}
+	catch (std::invalid_argument &e) {
+                // do nothing, exception is expected
+	}
+
+        return 0;
+}
+```
 
 ## Fortran bindings
 
