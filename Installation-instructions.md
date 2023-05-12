@@ -9,7 +9,7 @@
 
 ## Downloading the source
 
-You can obtain the latest and historical releases of the *xraylib* source code from our [Downloads](http://lvserver.ugent.be/xraylib) repository.
+You can obtain the latest and historical releases of the *xraylib* source code from the [Releases](https://github.com/tschoonj/xraylib/releases) section.
 
 After downloading the tarball, unpack and compile the source code using the following commands:
 
@@ -19,7 +19,7 @@ After downloading the tarball, unpack and compile the source code using the foll
 
 > `cd xraylib-version`
 
-I would strongly recommend NOT to download the tagged version that is offered by Github, since this version does not come with the `configure` file that is used when building with the GNU Autotools scripts. It is still possible though to compile the software based on this package, if you run `autoreconf -i` after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!).
+I would strongly recommend NOT to download the _Source code_ tarballs that are created by Github, as these do not come with the `configure` file that is used when building with the GNU Autotools scripts. It is still possible though to compile the software based on this package, if you run `autoreconf -i` after unpacking the tarball, and then following the rest of the steps outlined in the installation section. This requires a complete installation of the GNU build tools Autoconf, Automake and Libtool (at least version 2.0!).
 
 ## Compilation from source with meson
 
