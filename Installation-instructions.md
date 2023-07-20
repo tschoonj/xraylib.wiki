@@ -75,15 +75,15 @@ More information can be found in the README and INSTALL files that are included 
 
 To facilitate the installation on RPM based Linux distributions, the package includes a spec file which can be used to produce RPM packages for linux distributions that support them (Fedora, Red Hat etc). The developers have built 64-bit RPM packages of *xraylib* for the officially supported Fedora and Redhat EL/CentOS/Scientific Linux 7/8 distributions. These can be downloaded from the RPM repository that is hosted by the X-ray Microspectroscopy and Imaging research group of Ghent University. Access to this repository can be obtained as follows for Fedora distros:
 
-> `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-fedora.noarch.rpm'`
+> `su -c 'rpm -Uvh http://xmi-yum.tomschoonjans.eu/xmi-repo-key-fedora.noarch.rpm'`
 
 for Red Hat EL 7 based distributions:
 
-> `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-7.0-1.el7.noarch.rpm'`
+> `su -c 'rpm -Uvh http://xmi-yum.tomschoonjans.eu/xmi-repo-key-7.0-1.el7.noarch.rpm'`
 
 and for Red Hat EL 8 based distributions:
 
-> `su -c 'rpm -Uvh http://lvserver.ugent.be/yum/xmi-repo-key-8.0-1.el8.noarch.rpm'`
+> `su -c 'rpm -Uvh http://xmi-yum.tomschoonjans.eu/xmi-repo-key-8.0-1.el8.noarch.rpm'`
 
 The *xraylib* packages themselves can then be downloaded using yum:
 
@@ -147,11 +147,11 @@ Most bindings are supported, as can be seen when invoking the `info` option:
 
 > `brew info tschoonj/tap/xraylib`
 
-We have also released a universal framework (32/64-bit Intel) for inclusion in Xcode projects. A zipfile containing the framework can be found in the [Downloads](http://lvserver.ugent.be/xraylib) folder. After unpacking, either drag it straight into your Xcode project or copy it into /Library/Frameworks.
+We have also released a universal framework (32/64-bit Intel) for inclusion in Xcode projects. A zipfile containing the framework can be found in the [Releases](https://github.com/tschoonj/xraylib/releases) section. After unpacking, either drag it straight into your Xcode project or copy it into /Library/Frameworks.
 
 ## Windows SDK
 
-We have created an xraylib SDK (64-bit) for the Windows operating system. To install, download the xraylib-{version}-win64.exe file from the **[Downloads](http://lvserver.ugent.be/xraylib) repository** and double-click to activate the installation wizard.
+We have created an xraylib SDK (64-bit) for the Windows operating system. To install, download the xraylib-{version}-win64.exe file from the **[Releases](https://github.com/tschoonj/xraylib/releases) repository** and double-click to activate the installation wizard.
 Depending on the selected options, this will install the headers, examples, static libraries and the dynamic-link library (dll) into the appropriate folders. The SDK has been verified to work with several compilers: mingw32, Microsoft Visual C++, Intel C++.
 
 The README.TXT file in the Lib subdirectory of the xraylib SDK explains the steps we used to create this package, as well as some advice on how to use it.
