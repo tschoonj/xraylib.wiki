@@ -3,14 +3,13 @@ Quantitative estimate of elemental composition by spectroscopic and imaging tech
 xraylib provides access to some of the most respected databases of physical data in the field of X-rays. The core of xraylib is a library, written in ANSI C, containing over 40 functions to be used to retrieve data from these databases. This C library can be directly linked with any program written in C, C++ or Objective-C. Furthermore, the xraylib package contains bindings to several popular programming languages: Fortran 2003, Perl, Python, Java, IDL, Lua, Ruby, PHP and .NET. Although not officially supported, xraylib has been reported to be useable from within Matlab, Mathematica and LabView.  
 
 The source code is known to compile and run on the following platforms: Linux, macOS, Solaris, FreeBSD and Windows. It is very likely that xraylib will also work on other platforms: we would be grateful if you would report your successes in this regard. Please note that not all of the bindings are currently working on all platforms.
+
 A paper was published concerning xraylib by A. Brunetti, M. Sanchez del Rio, B. Golosio, A. Simionovici and A. Somogyi, “A library for X-ray matter interaction cross sections for X-ray fluorescence applications”, [Spectrochimica Acta B 59 (2004) 1725-1731](http://dx.doi.org/10.1016/j.sab.2004.03.014).  
 
 **This paper has been superseded by a new manuscript, covering all features of xraylib upto version 2.15.0, written by T. Schoonjans, A. Brunetti, B. Golosio, M. Sanchez del Rio, V. A. Solé, C. Ferrero and L. Vincze, named [The xraylib library for X-ray—matter interactions. Recent developments](http://dx.doi.org/10.1016/j.sab.2011.09.011)**
 You are kindly requested to include this paper in the reference list of your published work when you would decide to use xraylib for scientific purposes.  
 
 The xraylib source code is distributed under the BSD license. A copy of this license can be found in the source tarball.  
-
-**New: we are currently building a website that allows users to perform simple queries from xraylib. This is possible through the PHP bindings that were added to the version 3.0.0. The code of the website can be found at http://github.com/tschoonj/xraylib-web. If you want to try out the website itself, visit http://lvserver.ugent.be/xraylib-web for a demo.**  
 
 ## Table of contents
 
